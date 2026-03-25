@@ -1,7 +1,14 @@
 import respx
 
 from birdeye._transport import AsyncTransport, SyncTransport
-from birdeye.models.contact import Contact, GetContactRequest, UpsertContactV2Request
+from birdeye.models.contact import (
+    ChangePermissionRequest,
+    CheckinV2Request,
+    Contact,
+    GetContactRequest,
+    OptOutFeedRequest,
+    UpsertContactV2Request,
+)
 from birdeye.resources.contact_v2 import AsyncContactV2Resource, ContactV2Resource
 
 BASE_URL = "https://api.birdeye.com/resources"
@@ -44,12 +51,26 @@ class TestContactV2ResourceSync:
 
     @respx.mock
     def test_get_opted_out(self):
-        from birdeye.models.contact import OptOutFeedRequest
-
         respx.post(f"{BASE_URL}/v1/contact/external/preferences/update-feed").respond(200, json={"contacts": []})
         resource = ContactV2Resource(_sync_transport())
         req = OptOutFeedRequest(start=1693570640000, end=1693657040000, subscription_status=["opted-out"])
         result = resource.get_opted_out(data=req)
+        assert result is not None
+
+    @respx.mock
+    def test_checkin(self):
+        respx.post(f"{BASE_URL}/v1/contact/external/preferences/checkin").respond(200, json={"success": True})
+        resource = ContactV2Resource(_sync_transport())
+        req = CheckinV2Request(name="Test User", email_id="test@example.com")
+        result = resource.checkin(data=req)
+        assert result is not None
+
+    @respx.mock
+    def test_update_preferences(self):
+        respx.post(f"{BASE_URL}/v1/contact/external/preferences/change-permission").respond(200, json={"success": True})
+        resource = ContactV2Resource(_sync_transport())
+        req = ChangePermissionRequest(permission="subscribe", email=["test@example.com"])
+        result = resource.update_preferences(data=req)
         assert result is not None
 
 
@@ -61,3 +82,35 @@ class TestContactV2ResourceAsync:
         req = UpsertContactV2Request(first_name="Alice", last_name="Smith", email="alice@test.com")
         result = await resource.upsert(data=req)
         assert isinstance(result, Contact)
+
+    @respx.mock
+    async def test_retrieve(self):
+        respx.post(f"{BASE_URL}/v1/contact/external/preferences/getCustomer").respond(200, json={"id": 2})
+        resource = AsyncContactV2Resource(_async_transport())
+        req = GetContactRequest(email="async@test.com")
+        result = await resource.retrieve(data=req)
+        assert isinstance(result, Contact)
+
+    @respx.mock
+    async def test_checkin(self):
+        respx.post(f"{BASE_URL}/v1/contact/external/preferences/checkin").respond(200, json={"success": True})
+        resource = AsyncContactV2Resource(_async_transport())
+        req = CheckinV2Request(name="Async User", email_id="async@test.com")
+        result = await resource.checkin(data=req)
+        assert result is not None
+
+    @respx.mock
+    async def test_update_preferences(self):
+        respx.post(f"{BASE_URL}/v1/contact/external/preferences/change-permission").respond(200, json={})
+        resource = AsyncContactV2Resource(_async_transport())
+        req = ChangePermissionRequest(permission="unsubscribe", phone=["555-1234"])
+        result = await resource.update_preferences(data=req)
+        assert result is not None
+
+    @respx.mock
+    async def test_get_opted_out(self):
+        respx.post(f"{BASE_URL}/v1/contact/external/preferences/update-feed").respond(200, json={})
+        resource = AsyncContactV2Resource(_async_transport())
+        req = OptOutFeedRequest(start=0, end=100)
+        result = await resource.get_opted_out(data=req)
+        assert result is not None

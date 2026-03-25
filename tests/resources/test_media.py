@@ -63,3 +63,26 @@ class TestMediaResourceAsync:
         resource = AsyncMediaResource(_async_transport())
         result = await resource.get(business_number="456")
         assert result is not None
+
+    @respx.mock
+    async def test_upload(self):
+        respx.post(f"{BASE_URL}/v1/business/456/upload/media").respond(200, json={"mediaIds": ["m10"]})
+        resource = AsyncMediaResource(_async_transport())
+        req = UploadMediaRequest(media=[MediaItem(url="https://example.com/img.jpg", media_category="EXTERIOR")])
+        result = await resource.upload(business_number="456", data=req)
+        assert result is not None
+
+    @respx.mock
+    async def test_update(self):
+        respx.put(f"{BASE_URL}/v1/business/456/update/media/m10").respond(200, json={})
+        resource = AsyncMediaResource(_async_transport())
+        req = UpdateMediaRequest(media_category="EXTERIOR")
+        result = await resource.update(business_number="456", media_id="m10", data=req)
+        assert result is not None
+
+    @respx.mock
+    async def test_delete(self):
+        respx.delete(f"{BASE_URL}/v1/business/456/media/delete").respond(200, json={})
+        resource = AsyncMediaResource(_async_transport())
+        req = DeleteMediaRequest(media_ids=["m10"])
+        await resource.delete(business_number="456", data=req)

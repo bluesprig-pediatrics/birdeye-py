@@ -48,3 +48,11 @@ class TestCampaignResourceAsync:
         req = CampaignRequestUrlRequest(business_id="100018055", customer_id=12345)
         result = await resource.fetch_request_url(data=req)
         assert result is not None
+
+    @respx.mock
+    async def test_set_default_review_sources(self):
+        respx.post(f"{BASE_URL}/v1/campaign/external/default-review-sources").respond(200, json={"success": True})
+        resource = AsyncCampaignResource(_async_transport())
+        req = DefaultReviewSourcesRequest(business_id="100018055", review_sources=["yelp"])
+        result = await resource.set_default_review_sources(data=req)
+        assert result is not None

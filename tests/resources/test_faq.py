@@ -41,3 +41,11 @@ class TestFAQResourceAsync:
         data = FAQGetAllRequest(business_numbers=[111222])
         result = await resource.get_all_qna(data=data)
         assert result is not None
+
+    @respx.mock
+    async def test_get_all_qna_with_params(self):
+        respx.post(f"{BASE_URL}/v1/quero/external/get-all-qna").respond(200, json={"qna": []})
+        resource = AsyncFAQResource(_async_transport())
+        data = FAQGetAllRequest(business_numbers=[111222])
+        result = await resource.get_all_qna(data=data, s_index=0, count=10, order="asc")
+        assert result is not None

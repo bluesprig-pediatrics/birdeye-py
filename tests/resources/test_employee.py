@@ -39,6 +39,13 @@ class TestEmployeeResourceSync:
         result = resource.get_employees(business_id="999")
         assert result == []
 
+    @respx.mock
+    def test_get_employees_non_list_response(self):
+        respx.get(f"{BASE_URL}/v1/employee/998").respond(200, json={})
+        resource = EmployeeResource(_sync_transport())
+        result = resource.get_employees(business_id="998")
+        assert result == []
+
 
 class TestEmployeeResourceAsync:
     @respx.mock
@@ -48,3 +55,10 @@ class TestEmployeeResourceAsync:
         result = await resource.get_employees(business_id="456")
         assert isinstance(result, list)
         assert result[0].employee_id == "e3"
+
+    @respx.mock
+    async def test_get_employees_empty(self):
+        respx.get(f"{BASE_URL}/v1/employee/999").respond(200, json={})
+        resource = AsyncEmployeeResource(_async_transport())
+        result = await resource.get_employees(business_id="999")
+        assert result == []

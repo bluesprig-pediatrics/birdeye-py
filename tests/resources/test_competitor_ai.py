@@ -39,6 +39,14 @@ class TestCompetitorAIResourceSync:
         assert result is not None
 
     @respx.mock
+    def test_get_metrics_with_pagination(self):
+        respx.post(f"{BASE_URL}/v1/competitors/review/metrics").respond(200, json={"metrics": {}})
+        resource = CompetitorAIResource(_sync_transport())
+        data = CompetitorAIReviewMetricsRequest()
+        result = resource.get_metrics(data=data, start_index=0, page_size=25, sort_order="desc")
+        assert result is not None
+
+    @respx.mock
     def test_get_reviews_with_pagination(self):
         respx.post(f"{BASE_URL}/v1/competitors/review").respond(200, json={"reviews": []})
         resource = CompetitorAIResource(_sync_transport())
@@ -54,4 +62,28 @@ class TestCompetitorAIResourceAsync:
         resource = AsyncCompetitorAIResource(_async_transport())
         data = CompetitorAIReviewRequest()
         result = await resource.get_reviews(data=data)
+        assert result is not None
+
+    @respx.mock
+    async def test_get_reviews_with_all_params(self):
+        respx.post(f"{BASE_URL}/v1/competitors/review").respond(200, json={"reviews": []})
+        resource = AsyncCompetitorAIResource(_async_transport())
+        data = CompetitorAIReviewRequest(from_date="01/01/2024", to_date="12/31/2024")
+        result = await resource.get_reviews(data=data, start_index=5, page_size=10, sort_order="asc")
+        assert result is not None
+
+    @respx.mock
+    async def test_get_metrics(self):
+        respx.post(f"{BASE_URL}/v1/competitors/review/metrics").respond(200, json={"metrics": {}})
+        resource = AsyncCompetitorAIResource(_async_transport())
+        data = CompetitorAIReviewMetricsRequest(from_date="01/01/2024", to_date="12/31/2024")
+        result = await resource.get_metrics(data=data)
+        assert result is not None
+
+    @respx.mock
+    async def test_get_metrics_with_params(self):
+        respx.post(f"{BASE_URL}/v1/competitors/review/metrics").respond(200, json={"metrics": {}})
+        resource = AsyncCompetitorAIResource(_async_transport())
+        data = CompetitorAIReviewMetricsRequest()
+        result = await resource.get_metrics(data=data, start_index=0, page_size=25, sort_order="desc")
         assert result is not None

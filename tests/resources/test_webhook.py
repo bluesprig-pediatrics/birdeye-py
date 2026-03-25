@@ -43,3 +43,15 @@ class TestWebhookResourceAsync:
         resource = AsyncWebhookResource(_async_transport())
         result = await resource.list_events()
         assert result is not None
+
+    @respx.mock
+    async def test_create_subscription(self):
+        respx.post(f"{BASE_URL}/v1/messenger/subscribe/webhook/event").respond(200, json={"status": "ok"})
+        resource = AsyncWebhookResource(_async_transport())
+        data = CreateWebhookSubscriptionRequest(
+            business_number="755009344",
+            events=["message.added"],
+            endpoint="https://webhook.site/async-test",
+        )
+        result = await resource.create_subscription(data=data)
+        assert result is not None

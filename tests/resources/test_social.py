@@ -3,6 +3,8 @@ import respx
 from birdeye._transport import AsyncTransport, SyncTransport
 from birdeye.models.social import (
     DeleteSocialPostRequest,
+    EditPublishedPostRequest,
+    EditScheduledPostRequest,
     ScheduleSocialPostRequest,
     SocialPerformanceReportRequest,
 )
@@ -52,6 +54,23 @@ class TestSocialResourceSync:
         assert result is not None
 
 
+    @respx.mock
+    def test_edit_scheduled_post(self):
+        respx.post(f"{BASE_URL}/v1/social/post/public/scheduled/edit/123").respond(200, json={"status": "updated"})
+        resource = SocialResource(_sync_transport())
+        req = EditScheduledPostRequest(tracking_id="t123", text="Updated text")
+        result = resource.edit_scheduled_post(account_number="123", data=req)
+        assert result is not None
+
+    @respx.mock
+    def test_edit_published_post(self):
+        respx.post(f"{BASE_URL}/v1/social/post/public/published/edit/123").respond(200, json={"status": "updated"})
+        resource = SocialResource(_sync_transport())
+        req = EditPublishedPostRequest(tracking_id="t123", text="Edited text")
+        result = resource.edit_published_post(account_number="123", data=req)
+        assert result is not None
+
+
 class TestSocialResourceAsync:
     @respx.mock
     async def test_schedule_post(self):
@@ -59,4 +78,43 @@ class TestSocialResourceAsync:
         resource = AsyncSocialResource(_async_transport())
         req = ScheduleSocialPostRequest(text="Async post", social_site="FACEBOOK")
         result = await resource.schedule_post(account_number="456", data=req)
+        assert result is not None
+
+    @respx.mock
+    async def test_edit_scheduled_post(self):
+        respx.post(f"{BASE_URL}/v1/social/post/public/scheduled/edit/456").respond(200, json={})
+        resource = AsyncSocialResource(_async_transport())
+        req = EditScheduledPostRequest(tracking_id="t456", text="Async edited")
+        result = await resource.edit_scheduled_post(account_number="456", data=req)
+        assert result is not None
+
+    @respx.mock
+    async def test_edit_published_post(self):
+        respx.post(f"{BASE_URL}/v1/social/post/public/published/edit/456").respond(200, json={})
+        resource = AsyncSocialResource(_async_transport())
+        req = EditPublishedPostRequest(tracking_id="t456", text="Async published edited")
+        result = await resource.edit_published_post(account_number="456", data=req)
+        assert result is not None
+
+    @respx.mock
+    async def test_delete_post(self):
+        respx.post(f"{BASE_URL}/v1/social/post/public/delete/456").respond(200, json={})
+        resource = AsyncSocialResource(_async_transport())
+        req = DeleteSocialPostRequest(tracking_id="t456")
+        result = await resource.delete_post(account_number="456", data=req)
+        assert result is not None
+
+    @respx.mock
+    async def test_track_post(self):
+        respx.get(f"{BASE_URL}/v1/social/456/post/track/t456").respond(200, json={"status": "published"})
+        resource = AsyncSocialResource(_async_transport())
+        result = await resource.track_post(account_number="456", tracking_id="t456")
+        assert result is not None
+
+    @respx.mock
+    async def test_get_performance_report(self):
+        respx.post(f"{BASE_URL}/v1/social/open-url/performance/report").respond(200, json={"data": []})
+        resource = AsyncSocialResource(_async_transport())
+        req = SocialPerformanceReportRequest(start_date="01/01/2024", end_date="12/31/2024")
+        result = await resource.get_performance_report(data=req)
         assert result is not None

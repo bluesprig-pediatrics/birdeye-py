@@ -45,3 +45,11 @@ class TestInsightAIResourceAsync:
         data = InsightExperienceRequest()
         result = await resource.score_benchmark(data=data)
         assert result is not None
+
+    @respx.mock
+    async def test_location_info(self):
+        respx.post(f"{BASE_URL}/v1/insight/experience/locationInfo").respond(200, json={"locations": []})
+        resource = AsyncInsightAIResource(_async_transport())
+        data = InsightExperienceRequest(business_numbers=[789])
+        result = await resource.location_info(data=data)
+        assert result is not None

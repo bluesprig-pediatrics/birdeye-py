@@ -52,3 +52,24 @@ class TestAggregationResourceAsync:
         resource = AsyncAggregationResource(_async_transport())
         result = await resource.get_sources(business_id="456")
         assert result is not None
+
+    @respx.mock
+    async def test_get_sources_lite(self):
+        respx.get(f"{BASE_URL}/v1/survey/reviewsites-alias").respond(200, json=[{"alias": "yelp"}])
+        resource = AsyncAggregationResource(_async_transport())
+        result = await resource.get_sources_lite(business_id="456")
+        assert result is not None
+
+    @respx.mock
+    async def test_add_url(self):
+        respx.post(f"{BASE_URL}/v1/aggregation/business/456").respond(200, json={"aggregationId": "new2"})
+        resource = AsyncAggregationResource(_async_transport())
+        req = AddAggregationLinkRequest(source_alias="yelp", url="http://yelp.com/biz/test")
+        result = await resource.add_url(business_id="456", data=req)
+        assert result is not None
+
+    @respx.mock
+    async def test_delete_url(self):
+        respx.delete(f"{BASE_URL}/v1/aggregation/business/456/aggregation/agg2").respond(200, json={})
+        resource = AsyncAggregationResource(_async_transport())
+        await resource.delete_url(business_id="456", aggregation_id="agg2")
