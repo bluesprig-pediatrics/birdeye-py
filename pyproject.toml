@@ -2,9 +2,22 @@
 name = "birdeye-py"
 version = "0.1.0"
 description = "Typed Python client for the BirdEye REST API"
+authors = [{ name = "Michelle Pellon" }]
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
+keywords = ["birdeye", "api", "client", "reviews", "reputation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
 dependencies = [
     "httpx>=0.27",
     "pydantic>=2.0",
