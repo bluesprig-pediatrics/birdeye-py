@@ -3,8 +3,8 @@
 [![PyPI version](https://img.shields.io/pypi/v/birdeye-py?color=blue)](https://pypi.org/project/birdeye-py/)
 [![Python versions](https://img.shields.io/pypi/pyversions/birdeye-py)](https://pypi.org/project/birdeye-py/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
-[![Tests](https://img.shields.io/github/actions/workflow/status/OWNER/birdeye.py/tests.yml?label=tests)](https://github.com/OWNER/birdeye.py/actions)
-[![Coverage](https://img.shields.io/badge/coverage-99%25-brightgreen)](https://github.com/OWNER/birdeye.py)
+[![Tests](https://img.shields.io/github/actions/workflow/status/michellepellon/birdeye-py/ci.yml?label=tests)](https://github.com/michellepellon/birdeye-py/actions)
+[![Coverage](https://img.shields.io/badge/coverage-99%25-brightgreen)](https://github.com/michellepellon/birdeye-py)
 
 A fully typed Python REST API client for the [BirdEye](https://birdeye.com) reputation management platform.
 
@@ -287,7 +287,7 @@ client = birdeye.BirdEye(
 ### Setup
 
 ```bash
-git clone https://github.com/OWNER/birdeye.py.git
+git clone https://github.com/michellepellon/birdeye-py.git
 cd birdeye.py
 python -m venv .venv
 source .venv/bin/activate       # Windows: .venv\Scripts\activate
@@ -297,7 +297,7 @@ pip install -e ".[dev]"
 Or with [uv](https://docs.astral.sh/uv/):
 
 ```bash
-git clone https://github.com/OWNER/birdeye.py.git
+git clone https://github.com/michellepellon/birdeye-py.git
 cd birdeye.py
 uv sync --extra dev
 ```
