@@ -35,9 +35,7 @@ class ReviewsResource(SyncResource):
         if include_non_aggregated is not None:
             params["includeNonAggregatedReviews"] = include_non_aggregated
         body = data.model_dump(by_alias=True, exclude_none=True) if data else {}
-        return ReviewsResult.model_validate(
-            self._post(f"/v1/review/businessId/{business_id}", params=params or None, json=body)
-        )
+        return ReviewsResult.model_validate(self._post(f"/v1/review/businessId/{business_id}", params=params or None, json=body))
 
     def get_summary(self, *, business_id: str, statuses: str | None = None) -> Any:
         params: dict[str, Any] = {}

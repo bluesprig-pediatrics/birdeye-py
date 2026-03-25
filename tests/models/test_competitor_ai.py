@@ -1,4 +1,7 @@
-from birdeye.models.competitor_ai import CompetitorAIReviewMetricsRequest, CompetitorAIReviewRequest
+from birdeye.models.competitor_ai import (
+    CompetitorAIReviewMetricsRequest,
+    CompetitorAIReviewRequest,
+)
 
 
 def test_competitor_ai_review_request():

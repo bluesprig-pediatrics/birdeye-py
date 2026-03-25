@@ -3,7 +3,6 @@ import respx
 
 from birdeye import AsyncBirdEye, BirdEye
 
-
 BASE_URL = "https://api.birdeye.com/resources"
 
 

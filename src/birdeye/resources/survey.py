@@ -22,9 +22,7 @@ class SurveyResource(SyncResource):
             params["businessId"] = business_id
         if lang:
             params["lang"] = lang
-        return Survey.model_validate(
-            self._get(f"/v1/survey/{survey_id}", params=params or None)
-        )
+        return Survey.model_validate(self._get(f"/v1/survey/{survey_id}", params=params or None))
 
     def submit(self, *, survey_id: str, business_id: str | None = None, data: dict[str, Any] | None = None) -> Any:
         params: dict[str, Any] = {}
@@ -32,11 +30,18 @@ class SurveyResource(SyncResource):
             params["businessId"] = business_id
         return self._post(f"/v1/survey/{survey_id}/submit", params=params or None, json=data)
 
-    def list_responses(self, *, survey_id: str, business_number: str | None = None,
-                        page: int | None = None, size: int | None = None,
-                        sortby: str | None = None, sorder: str | None = None,
-                        include_ticket_id: bool | None = None,
-                        data: SurveyListResponsesRequest | None = None) -> Any:
+    def list_responses(
+        self,
+        *,
+        survey_id: str,
+        business_number: str | None = None,
+        page: int | None = None,
+        size: int | None = None,
+        sortby: str | None = None,
+        sorder: str | None = None,
+        include_ticket_id: bool | None = None,
+        data: SurveyListResponsesRequest | None = None,
+    ) -> Any:
         params: dict[str, Any] = {}
         if business_number:
             params["businessNumber"] = business_number
@@ -53,8 +58,9 @@ class SurveyResource(SyncResource):
         body = data.model_dump(by_alias=True, exclude_none=True) if data else {}
         return self._post(f"/v1/survey/ext/list/responses/{survey_id}", params=params or None, json=body or None)
 
-    def get_all(self, *, business_id: str, sortby: str | None = None, sorder: str | None = None,
-                 search_str: str | None = None) -> Any:
+    def get_all(
+        self, *, business_id: str, sortby: str | None = None, sorder: str | None = None, search_str: str | None = None
+    ) -> Any:
         params: dict[str, Any] = {}
         if sortby:
             params["sortby"] = sortby
@@ -70,8 +76,9 @@ class SurveyResource(SyncResource):
             json=data.model_dump(by_alias=True, exclude_none=True),
         )
 
-    def update_settings(self, *, survey_id: str, business_id: str | None = None,
-                         data: UpdateSurveySettingsRequest | None = None) -> Any:
+    def update_settings(
+        self, *, survey_id: str, business_id: str | None = None, data: UpdateSurveySettingsRequest | None = None
+    ) -> Any:
         params: dict[str, Any] = {}
         if business_id:
             params["businessId"] = business_id
@@ -88,9 +95,7 @@ class AsyncSurveyResource(AsyncResource):
             params["businessId"] = business_id
         if lang:
             params["lang"] = lang
-        return Survey.model_validate(
-            await self._get(f"/v1/survey/{survey_id}", params=params or None)
-        )
+        return Survey.model_validate(await self._get(f"/v1/survey/{survey_id}", params=params or None))
 
     async def submit(self, *, survey_id: str, business_id: str | None = None, data: dict[str, Any] | None = None) -> Any:
         params: dict[str, Any] = {}
@@ -98,11 +103,18 @@ class AsyncSurveyResource(AsyncResource):
             params["businessId"] = business_id
         return await self._post(f"/v1/survey/{survey_id}/submit", params=params or None, json=data)
 
-    async def list_responses(self, *, survey_id: str, business_number: str | None = None,
-                              page: int | None = None, size: int | None = None,
-                              sortby: str | None = None, sorder: str | None = None,
-                              include_ticket_id: bool | None = None,
-                              data: SurveyListResponsesRequest | None = None) -> Any:
+    async def list_responses(
+        self,
+        *,
+        survey_id: str,
+        business_number: str | None = None,
+        page: int | None = None,
+        size: int | None = None,
+        sortby: str | None = None,
+        sorder: str | None = None,
+        include_ticket_id: bool | None = None,
+        data: SurveyListResponsesRequest | None = None,
+    ) -> Any:
         params: dict[str, Any] = {}
         if business_number:
             params["businessNumber"] = business_number
@@ -119,8 +131,9 @@ class AsyncSurveyResource(AsyncResource):
         body = data.model_dump(by_alias=True, exclude_none=True) if data else {}
         return await self._post(f"/v1/survey/ext/list/responses/{survey_id}", params=params or None, json=body or None)
 
-    async def get_all(self, *, business_id: str, sortby: str | None = None, sorder: str | None = None,
-                       search_str: str | None = None) -> Any:
+    async def get_all(
+        self, *, business_id: str, sortby: str | None = None, sorder: str | None = None, search_str: str | None = None
+    ) -> Any:
         params: dict[str, Any] = {}
         if sortby:
             params["sortby"] = sortby
@@ -136,8 +149,9 @@ class AsyncSurveyResource(AsyncResource):
             json=data.model_dump(by_alias=True, exclude_none=True),
         )
 
-    async def update_settings(self, *, survey_id: str, business_id: str | None = None,
-                               data: UpdateSurveySettingsRequest | None = None) -> Any:
+    async def update_settings(
+        self, *, survey_id: str, business_id: str | None = None, data: UpdateSurveySettingsRequest | None = None
+    ) -> Any:
         params: dict[str, Any] = {}
         if business_id:
             params["businessId"] = business_id

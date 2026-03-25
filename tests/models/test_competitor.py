@@ -1,5 +1,4 @@
 from birdeye.models.competitor import (
-    AggregationUrlRequest,
     CompetitorInfo,
     CompetitorInsightRequest,
     CompetitorReviewRequest,

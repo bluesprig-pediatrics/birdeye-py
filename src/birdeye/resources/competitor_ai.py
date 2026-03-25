@@ -4,7 +4,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from birdeye.models.competitor_ai import CompetitorAIReviewMetricsRequest, CompetitorAIReviewRequest
+from birdeye.models.competitor_ai import (
+    CompetitorAIReviewMetricsRequest,
+    CompetitorAIReviewRequest,
+)
 from birdeye.resources._base import AsyncResource, SyncResource
 
 

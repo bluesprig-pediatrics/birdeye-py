@@ -1,7 +1,6 @@
 from birdeye.models.listing import (
     ListingDatapointsRequest,
     ListingInsightsRequest,
-    ListingKeywordsRequest,
     MenuDetailsRequest,
 )
 

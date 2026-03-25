@@ -1,9 +1,11 @@
 import respx
 
 from birdeye._transport import AsyncTransport, SyncTransport
-from birdeye.models.report import ReportRequest, ResponseRateReportRequest, ReviewSiteReportRequest
+from birdeye.models.report import (
+    ResponseRateReportRequest,
+    ReviewSiteReportRequest,
+)
 from birdeye.resources.report import AsyncReportResource, ReportResource
-
 
 BASE_URL = "https://api.birdeye.com/resources"
 
@@ -26,9 +28,7 @@ class TestReportResourceSync:
 
     @respx.mock
     def test_get_nps_over_time(self):
-        respx.post(f"{BASE_URL}/v1/reports/nps/time/elst").respond(
-            200, json={"nps": [{"date": "01/2020", "score": 45}]}
-        )
+        respx.post(f"{BASE_URL}/v1/reports/nps/time/elst").respond(200, json={"nps": [{"date": "01/2020", "score": 45}]})
         resource = ReportResource(_sync_transport())
         req = ReviewSiteReportRequest(start_date="10/08/2019", end_date="01/15/2020")
         result = resource.get_nps_over_time(business_id="123", data=req)
@@ -36,9 +36,7 @@ class TestReportResourceSync:
 
     @respx.mock
     def test_get_response_rate_over_time(self):
-        respx.post(f"{BASE_URL}/v1/review/report/response-rate/time/rate-over-time").respond(
-            200, json={"data": []}
-        )
+        respx.post(f"{BASE_URL}/v1/review/report/response-rate/time/rate-over-time").respond(200, json={"data": []})
         resource = ReportResource(_sync_transport())
         req = ResponseRateReportRequest(
             business_numbers=[172957184851864],

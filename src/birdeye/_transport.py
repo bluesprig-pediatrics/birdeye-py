@@ -32,9 +32,7 @@ def _raise_for_status(response: httpx.Response) -> None:
     status = response.status_code
 
     if status == 401 or code == 88:
-        raise AuthenticationError(
-            message=message, status_code=status, error_code=code
-        )
+        raise AuthenticationError(message=message, status_code=status, error_code=code)
     if status == 429 or code == 89:
         retry_after_raw = response.headers.get("Retry-After")
         retry_after = float(retry_after_raw) if retry_after_raw else None
@@ -47,9 +45,7 @@ def _raise_for_status(response: httpx.Response) -> None:
     if status == 404:
         raise NotFoundError(message=message, status_code=status, error_code=code)
     if status == 400:
-        raise ValidationError(
-            message=message, status_code=status, error_code=code
-        )
+        raise ValidationError(message=message, status_code=status, error_code=code)
 
     raise APIError(message=message, status_code=status, error_code=code)
 
@@ -86,9 +82,7 @@ class SyncTransport:
         last_exc: Exception | None = None
         for attempt in range(self._max_retries + 1):
             try:
-                response = self._client.request(
-                    method, path, params=params, json=json, headers=headers
-                )
+                response = self._client.request(method, path, params=params, json=json, headers=headers)
                 _raise_for_status(response)
                 if not response.content:
                     return None
@@ -147,9 +141,7 @@ class AsyncTransport:
         last_exc: Exception | None = None
         for attempt in range(self._max_retries + 1):
             try:
-                response = await self._client.request(
-                    method, path, params=params, json=json, headers=headers
-                )
+                response = await self._client.request(method, path, params=params, json=json, headers=headers)
                 _raise_for_status(response)
                 if not response.content:
                     return None

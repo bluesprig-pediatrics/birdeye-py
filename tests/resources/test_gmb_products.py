@@ -6,7 +6,6 @@ from birdeye.models.gmb_products import (
     DeleteProductsRequest,
     ListProductsRequest,
     ProductLocationRequest,
-    UpdateProductRequest,
 )
 from birdeye.resources.gmb_products import AsyncGmbProductsResource, GmbProductsResource
 

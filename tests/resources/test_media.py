@@ -1,9 +1,13 @@
 import respx
 
 from birdeye._transport import AsyncTransport, SyncTransport
-from birdeye.models.media import DeleteMediaRequest, MediaItem, UpdateMediaRequest, UploadMediaRequest
+from birdeye.models.media import (
+    DeleteMediaRequest,
+    MediaItem,
+    UpdateMediaRequest,
+    UploadMediaRequest,
+)
 from birdeye.resources.media import AsyncMediaResource, MediaResource
-
 
 BASE_URL = "https://api.birdeye.com/resources"
 
@@ -19,9 +23,7 @@ def _async_transport() -> AsyncTransport:
 class TestMediaResourceSync:
     @respx.mock
     def test_upload(self):
-        respx.post(f"{BASE_URL}/v1/business/123/upload/media").respond(
-            200, json={"mediaIds": ["m1", "m2"]}
-        )
+        respx.post(f"{BASE_URL}/v1/business/123/upload/media").respond(200, json={"mediaIds": ["m1", "m2"]})
         resource = MediaResource(_sync_transport())
         req = UploadMediaRequest(
             media=[MediaItem(url="https://example.com/photo.jpg", media_category="TEAMS", media_format="PHOTO")]
@@ -40,9 +42,7 @@ class TestMediaResourceSync:
 
     @respx.mock
     def test_update(self):
-        respx.put(f"{BASE_URL}/v1/business/123/update/media/m1").respond(
-            200, json={"mediaId": "m1", "mediaCategory": "INTERIOR"}
-        )
+        respx.put(f"{BASE_URL}/v1/business/123/update/media/m1").respond(200, json={"mediaId": "m1", "mediaCategory": "INTERIOR"})
         resource = MediaResource(_sync_transport())
         req = UpdateMediaRequest(media_category="INTERIOR")
         result = resource.update(business_number="123", media_id="m1", data=req)
@@ -59,9 +59,7 @@ class TestMediaResourceSync:
 class TestMediaResourceAsync:
     @respx.mock
     async def test_get(self):
-        respx.get(f"{BASE_URL}/v1/business/456/media/get").respond(
-            200, json=[{"mediaId": "m5"}]
-        )
+        respx.get(f"{BASE_URL}/v1/business/456/media/get").respond(200, json=[{"mediaId": "m5"}])
         resource = AsyncMediaResource(_async_transport())
         result = await resource.get(business_number="456")
         assert result is not None

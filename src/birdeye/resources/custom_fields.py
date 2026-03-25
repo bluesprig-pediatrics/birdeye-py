@@ -34,9 +34,7 @@ class CustomFieldsResource(SyncResource):
         params: dict[str, Any] = {}
         if location_biz_number:
             params["locationBizNumber"] = location_biz_number
-        return CustomField.model_validate(
-            self._get(f"/v1/business/public/custom-fields/get/{field_id}", params=params or None)
-        )
+        return CustomField.model_validate(self._get(f"/v1/business/public/custom-fields/get/{field_id}", params=params or None))
 
     def list(self, *, location_biz_number: str | None = None, data: CustomFieldListRequest | None = None) -> Any:
         params: dict[str, Any] = {}

@@ -1,4 +1,8 @@
-from birdeye.models.subscription import CreateSubscriptionRequest, Subscription, SubscriptionAuth
+from birdeye.models.subscription import (
+    CreateSubscriptionRequest,
+    Subscription,
+    SubscriptionAuth,
+)
 
 
 def test_subscription_from_api_response():

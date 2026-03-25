@@ -34,9 +34,10 @@ asyncio_mode = "auto"
 [tool.ruff]
 target-version = "py310"
 src = ["src"]
+line-length = 130
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B", "SIM", "TCH"]
+select = ["E", "F", "I", "UP", "B", "SIM"]
 
 [tool.pyright]
 pythonVersion = "3.10"

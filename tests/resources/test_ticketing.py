@@ -5,8 +5,8 @@ from birdeye.models.ticketing import (
     AddTicketCommentRequest,
     CreateTicketRequest,
     GetAllTicketsRequest,
-    UpdateTicketRequest,
     TicketUpdateMessage,
+    UpdateTicketRequest,
 )
 from birdeye.resources.ticketing import AsyncTicketingResource, TicketingResource
 

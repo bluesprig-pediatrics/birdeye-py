@@ -2,7 +2,10 @@ import respx
 
 from birdeye._transport import AsyncTransport, SyncTransport
 from birdeye.models.subscription import CreateSubscriptionRequest
-from birdeye.resources.subscription import AsyncSubscriptionResource, SubscriptionResource
+from birdeye.resources.subscription import (
+    AsyncSubscriptionResource,
+    SubscriptionResource,
+)
 
 BASE_URL = "https://api.birdeye.com/resources"
 

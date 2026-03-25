@@ -1,4 +1,8 @@
-from birdeye.models.conversation import Conversation, ConversationContact, ListConversationsRequest
+from birdeye.models.conversation import (
+    Conversation,
+    ConversationContact,
+    ListConversationsRequest,
+)
 
 
 def test_conversation_from_api_response():

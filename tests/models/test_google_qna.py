@@ -1,7 +1,6 @@
 from birdeye.models.google_qna import (
     CreateAnswerRequest,
     CreateQuestionRequest,
-    DeleteAnswerRequest,
     QnAListRequest,
     UpdateQuestionRequest,
 )

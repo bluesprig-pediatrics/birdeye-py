@@ -2,8 +2,10 @@ import respx
 
 from birdeye._transport import AsyncTransport, SyncTransport
 from birdeye.models.conversation import ConversationContact, ListConversationsRequest
-from birdeye.resources.conversation import AsyncConversationResource, ConversationResource
-
+from birdeye.resources.conversation import (
+    AsyncConversationResource,
+    ConversationResource,
+)
 
 BASE_URL = "https://api.birdeye.com/resources"
 
@@ -43,9 +45,7 @@ class TestConversationResourceSync:
 
     @respx.mock
     def test_list_conversations_with_contact_filter(self):
-        respx.post(f"{BASE_URL}/v1/messenger/export").respond(
-            200, json={"conversations": [], "total": 0}
-        )
+        respx.post(f"{BASE_URL}/v1/messenger/export").respond(200, json={"conversations": [], "total": 0})
         resource = ConversationResource(_sync_transport())
         req = ListConversationsRequest(
             business_number="755009344",
@@ -61,9 +61,7 @@ class TestConversationResourceSync:
 class TestConversationResourceAsync:
     @respx.mock
     async def test_list_conversations(self):
-        respx.post(f"{BASE_URL}/v1/messenger/export").respond(
-            200, json={"conversations": [], "total": 0}
-        )
+        respx.post(f"{BASE_URL}/v1/messenger/export").respond(200, json={"conversations": [], "total": 0})
         resource = AsyncConversationResource(_async_transport())
         req = ListConversationsRequest(business_number="755009344")
         result = await resource.list_conversations(data=req)

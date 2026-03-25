@@ -1,4 +1,9 @@
-from birdeye.models.media import DeleteMediaRequest, Media, MediaItem, UpdateMediaRequest, UploadMediaRequest
+from birdeye.models.media import (
+    DeleteMediaRequest,
+    Media,
+    MediaItem,
+    UploadMediaRequest,
+)
 
 
 def test_media_from_api_response():

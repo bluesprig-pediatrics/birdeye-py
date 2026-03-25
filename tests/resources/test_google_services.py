@@ -5,9 +5,11 @@ from birdeye.models.google_services import (
     CreateServiceRequest,
     DeleteServicesRequest,
     GetServicesRequest,
-    UpdateServiceRequest,
 )
-from birdeye.resources.google_services import AsyncGoogleServicesResource, GoogleServicesResource
+from birdeye.resources.google_services import (
+    AsyncGoogleServicesResource,
+    GoogleServicesResource,
+)
 
 BASE_URL = "https://api.birdeye.com/resources"
 

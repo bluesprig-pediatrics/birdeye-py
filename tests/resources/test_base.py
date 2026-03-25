@@ -3,7 +3,6 @@ import respx
 from birdeye._transport import SyncTransport
 from birdeye.resources._base import SyncResource
 
-
 BASE_URL = "https://api.birdeye.com/resources"
 
 

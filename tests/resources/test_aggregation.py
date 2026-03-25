@@ -4,7 +4,6 @@ from birdeye._transport import AsyncTransport, SyncTransport
 from birdeye.models.aggregation import AddAggregationLinkRequest
 from birdeye.resources.aggregation import AggregationResource, AsyncAggregationResource
 
-
 BASE_URL = "https://api.birdeye.com/resources"
 
 
@@ -19,18 +18,14 @@ def _async_transport() -> AsyncTransport:
 class TestAggregationResourceSync:
     @respx.mock
     def test_get_sources(self):
-        respx.get(f"{BASE_URL}/v1/aggregation/business/123").respond(
-            200, json=[{"aggregationId": "a1", "sourceAlias": "google"}]
-        )
+        respx.get(f"{BASE_URL}/v1/aggregation/business/123").respond(200, json=[{"aggregationId": "a1", "sourceAlias": "google"}])
         resource = AggregationResource(_sync_transport())
         result = resource.get_sources(business_id="123")
         assert result is not None
 
     @respx.mock
     def test_get_sources_lite(self):
-        respx.get(f"{BASE_URL}/v1/survey/reviewsites-alias").respond(
-            200, json=[{"alias": "google", "name": "Google"}]
-        )
+        respx.get(f"{BASE_URL}/v1/survey/reviewsites-alias").respond(200, json=[{"alias": "google", "name": "Google"}])
         resource = AggregationResource(_sync_transport())
         result = resource.get_sources_lite(business_id="123")
         assert result is not None
@@ -53,9 +48,7 @@ class TestAggregationResourceSync:
 class TestAggregationResourceAsync:
     @respx.mock
     async def test_get_sources(self):
-        respx.get(f"{BASE_URL}/v1/aggregation/business/456").respond(
-            200, json=[{"sourceAlias": "yelp"}]
-        )
+        respx.get(f"{BASE_URL}/v1/aggregation/business/456").respond(200, json=[{"sourceAlias": "yelp"}])
         resource = AsyncAggregationResource(_async_transport())
         result = await resource.get_sources(business_id="456")
         assert result is not None

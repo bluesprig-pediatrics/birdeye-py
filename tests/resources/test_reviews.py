@@ -4,7 +4,6 @@ from birdeye._transport import AsyncTransport, SyncTransport
 from birdeye.models.reviews import ReviewsResult
 from birdeye.resources.reviews import AsyncReviewsResource, ReviewsResource
 
-
 BASE_URL = "https://api.birdeye.com/resources"
 
 
@@ -29,9 +28,7 @@ class TestReviewsResourceSync:
 
     @respx.mock
     def test_get_summary(self):
-        respx.get(f"{BASE_URL}/v1/review/businessid/123/summary").respond(
-            200, json={"averageRating": 4.5, "totalReviews": 100}
-        )
+        respx.get(f"{BASE_URL}/v1/review/businessid/123/summary").respond(200, json={"averageRating": 4.5, "totalReviews": 100})
         resource = ReviewsResource(_sync_transport())
         result = resource.get_summary(business_id="123")
         assert result is not None
@@ -63,9 +60,7 @@ class TestReviewsResourceSync:
 class TestReviewsResourceAsync:
     @respx.mock
     async def test_get_reviews(self):
-        respx.post(f"{BASE_URL}/v1/review/businessId/456").respond(
-            200, json={"reviews": [], "totalCount": 0}
-        )
+        respx.post(f"{BASE_URL}/v1/review/businessId/456").respond(200, json={"reviews": [], "totalCount": 0})
         resource = AsyncReviewsResource(_async_transport())
         result = await resource.get_reviews(business_id="456")
         assert isinstance(result, ReviewsResult)

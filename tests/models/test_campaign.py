@@ -1,4 +1,7 @@
-from birdeye.models.campaign import CampaignRequestUrlRequest, DefaultReviewSourcesRequest
+from birdeye.models.campaign import (
+    CampaignRequestUrlRequest,
+    DefaultReviewSourcesRequest,
+)
 
 
 def test_campaign_request_url_request():

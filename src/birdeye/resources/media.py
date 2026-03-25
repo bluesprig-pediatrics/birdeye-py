@@ -4,7 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from birdeye.models.media import DeleteMediaRequest, UpdateMediaRequest, UploadMediaRequest
+from birdeye.models.media import (
+    DeleteMediaRequest,
+    UpdateMediaRequest,
+    UploadMediaRequest,
+)
 from birdeye.resources._base import AsyncResource, SyncResource
 
 

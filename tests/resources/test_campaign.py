@@ -1,9 +1,11 @@
 import respx
 
 from birdeye._transport import AsyncTransport, SyncTransport
-from birdeye.models.campaign import CampaignRequestUrlRequest, DefaultReviewSourcesRequest
+from birdeye.models.campaign import (
+    CampaignRequestUrlRequest,
+    DefaultReviewSourcesRequest,
+)
 from birdeye.resources.campaign import AsyncCampaignResource, CampaignResource
-
 
 BASE_URL = "https://api.birdeye.com/resources"
 

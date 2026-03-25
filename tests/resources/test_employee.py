@@ -4,7 +4,6 @@ from birdeye._transport import AsyncTransport, SyncTransport
 from birdeye.models.employee import Employee
 from birdeye.resources.employee import AsyncEmployeeResource, EmployeeResource
 
-
 BASE_URL = "https://api.birdeye.com/resources"
 
 
@@ -44,9 +43,7 @@ class TestEmployeeResourceSync:
 class TestEmployeeResourceAsync:
     @respx.mock
     async def test_get_employees(self):
-        respx.get(f"{BASE_URL}/v1/employee/456").respond(
-            200, json=[{"employeeId": "e3", "firstName": "Bob"}]
-        )
+        respx.get(f"{BASE_URL}/v1/employee/456").respond(200, json=[{"employeeId": "e3", "firstName": "Bob"}])
         resource = AsyncEmployeeResource(_async_transport())
         result = await resource.get_employees(business_id="456")
         assert isinstance(result, list)

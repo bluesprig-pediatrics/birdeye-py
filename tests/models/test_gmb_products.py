@@ -2,9 +2,7 @@ from birdeye.models.gmb_products import (
     CreateProductRequest,
     DeleteProductsRequest,
     ListProductsRequest,
-    ProductLocationRequest,
     ProductPrice,
-    UpdateProductRequest,
 )
 
 

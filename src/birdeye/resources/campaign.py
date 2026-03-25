@@ -4,7 +4,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from birdeye.models.campaign import CampaignRequestUrlRequest, DefaultReviewSourcesRequest
+from birdeye.models.campaign import (
+    CampaignRequestUrlRequest,
+    DefaultReviewSourcesRequest,
+)
 from birdeye.resources._base import AsyncResource, SyncResource
 
 

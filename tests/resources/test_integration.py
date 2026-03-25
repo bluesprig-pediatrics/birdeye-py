@@ -1,7 +1,10 @@
 import respx
 
 from birdeye._transport import AsyncTransport, SyncTransport
-from birdeye.models.integration import AddBusinessIntegrationMappingRequest, IntegrationProperty
+from birdeye.models.integration import (
+    AddBusinessIntegrationMappingRequest,
+    IntegrationProperty,
+)
 from birdeye.resources.integration import AsyncIntegrationResource, IntegrationResource
 
 BASE_URL = "https://api.birdeye.com/resources"

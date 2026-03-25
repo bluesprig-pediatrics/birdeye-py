@@ -2,9 +2,7 @@ import respx
 
 from birdeye._transport import AsyncTransport, SyncTransport
 from birdeye.models.listing import (
-    ListingDatapointsRequest,
     ListingInsightsRequest,
-    ListingKeywordsRequest,
     MenuDetailsRequest,
 )
 from birdeye.resources.listing import AsyncListingResource, ListingResource

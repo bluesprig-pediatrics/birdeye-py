@@ -1,4 +1,7 @@
-from birdeye.models.integration import AddBusinessIntegrationMappingRequest, IntegrationProperty
+from birdeye.models.integration import (
+    AddBusinessIntegrationMappingRequest,
+    IntegrationProperty,
+)
 
 
 def test_integration_property():

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from birdeye.models.subscription import CreateSubscriptionRequest, Subscription
+from birdeye.models.subscription import CreateSubscriptionRequest
 from birdeye.resources._base import AsyncResource, SyncResource
 
 

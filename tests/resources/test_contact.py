@@ -4,7 +4,6 @@ from birdeye._transport import AsyncTransport, SyncTransport
 from birdeye.models.contact import Contact, GetContactRequest, SaveContactRequest
 from birdeye.resources.contact import AsyncContactResource, ContactResource
 
-
 BASE_URL = "https://api.birdeye.com/resources"
 
 
@@ -30,9 +29,7 @@ class TestContactResourceSync:
 
     @respx.mock
     def test_get(self):
-        respx.post(f"{BASE_URL}/v1/customer-v2/external/getCustomer").respond(
-            200, json={"id": 115339282, "firstName": "Michael"}
-        )
+        respx.post(f"{BASE_URL}/v1/customer-v2/external/getCustomer").respond(200, json={"id": 115339282, "firstName": "Michael"})
         resource = ContactResource(_sync_transport())
         req = GetContactRequest(email="michael@test.com")
         result = resource.get(business_id="123", data=req)
@@ -59,9 +56,7 @@ class TestContactResourceSync:
 class TestContactResourceAsync:
     @respx.mock
     async def test_save(self):
-        respx.post(f"{BASE_URL}/v1/customer-v2/external/saveCustomer").respond(
-            200, json={"id": 1, "firstName": "John"}
-        )
+        respx.post(f"{BASE_URL}/v1/customer-v2/external/saveCustomer").respond(200, json={"id": 1, "firstName": "John"})
         resource = AsyncContactResource(_async_transport())
         req = SaveContactRequest(first_name="John", last_name="Doe", email="john@test.com")
         result = await resource.save(business_id="123", data=req)

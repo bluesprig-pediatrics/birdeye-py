@@ -8,7 +8,6 @@ from birdeye.models.social import (
 )
 from birdeye.resources.social import AsyncSocialResource, SocialResource
 
-
 BASE_URL = "https://api.birdeye.com/resources"
 
 
@@ -23,9 +22,7 @@ def _async_transport() -> AsyncTransport:
 class TestSocialResourceSync:
     @respx.mock
     def test_schedule_post(self):
-        respx.post(f"{BASE_URL}/v1/social/123/schedule").respond(
-            200, json={"trackingId": "t123", "status": "scheduled"}
-        )
+        respx.post(f"{BASE_URL}/v1/social/123/schedule").respond(200, json={"trackingId": "t123", "status": "scheduled"})
         resource = SocialResource(_sync_transport())
         req = ScheduleSocialPostRequest(text="Hello world", social_site="GOOGLEMYBUSINESS")
         result = resource.schedule_post(account_number="123", data=req)
@@ -33,9 +30,7 @@ class TestSocialResourceSync:
 
     @respx.mock
     def test_track_post(self):
-        respx.get(f"{BASE_URL}/v1/social/123/post/track/t123").respond(
-            200, json={"trackingId": "t123", "status": "published"}
-        )
+        respx.get(f"{BASE_URL}/v1/social/123/post/track/t123").respond(200, json={"trackingId": "t123", "status": "published"})
         resource = SocialResource(_sync_transport())
         result = resource.track_post(account_number="123", tracking_id="t123")
         assert result is not None
@@ -50,9 +45,7 @@ class TestSocialResourceSync:
 
     @respx.mock
     def test_get_performance_report(self):
-        respx.post(f"{BASE_URL}/v1/social/open-url/performance/report").respond(
-            200, json={"data": []}
-        )
+        respx.post(f"{BASE_URL}/v1/social/open-url/performance/report").respond(200, json={"data": []})
         resource = SocialResource(_sync_transport())
         req = SocialPerformanceReportRequest(start_date="02/03/2021", end_date="02/10/2026")
         result = resource.get_performance_report(data=req)
@@ -62,9 +55,7 @@ class TestSocialResourceSync:
 class TestSocialResourceAsync:
     @respx.mock
     async def test_schedule_post(self):
-        respx.post(f"{BASE_URL}/v1/social/456/schedule").respond(
-            200, json={"trackingId": "t456"}
-        )
+        respx.post(f"{BASE_URL}/v1/social/456/schedule").respond(200, json={"trackingId": "t456"})
         resource = AsyncSocialResource(_async_transport())
         req = ScheduleSocialPostRequest(text="Async post", social_site="FACEBOOK")
         result = await resource.schedule_post(account_number="456", data=req)

@@ -1,5 +1,4 @@
 from birdeye.models.ticketing import (
-    AddTicketCommentRequest,
     CreateTicketRequest,
     GetAllTicketsRequest,
     TicketCustomer,

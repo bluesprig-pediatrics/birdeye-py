@@ -34,13 +34,7 @@ def test_create_survey_request():
         thank_you_message="Thank you!",
         survey_type="traditional",
         owner_email_id="test@test.com",
-        pages=[
-            SurveyPage(
-                questions=[
-                    SurveyQuestion(title="How was your experience?", type="rating")
-                ]
-            )
-        ],
+        pages=[SurveyPage(questions=[SurveyQuestion(title="How was your experience?", type="rating")])],
     )
     data = req.model_dump(by_alias=True, exclude_none=True)
     assert data["surveyName"] == "Experience Survey"

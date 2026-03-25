@@ -1,8 +1,14 @@
 import respx
 
 from birdeye._transport import AsyncTransport, SyncTransport
-from birdeye.models.competitor_ai import CompetitorAIReviewMetricsRequest, CompetitorAIReviewRequest
-from birdeye.resources.competitor_ai import AsyncCompetitorAIResource, CompetitorAIResource
+from birdeye.models.competitor_ai import (
+    CompetitorAIReviewMetricsRequest,
+    CompetitorAIReviewRequest,
+)
+from birdeye.resources.competitor_ai import (
+    AsyncCompetitorAIResource,
+    CompetitorAIResource,
+)
 
 BASE_URL = "https://api.birdeye.com/resources"
 

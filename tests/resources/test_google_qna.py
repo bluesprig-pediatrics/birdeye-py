@@ -2,9 +2,7 @@ import respx
 
 from birdeye._transport import AsyncTransport, SyncTransport
 from birdeye.models.google_qna import (
-    CreateAnswerRequest,
     CreateQuestionRequest,
-    DeleteAnswerRequest,
     DeleteQuestionRequest,
     QnAListRequest,
 )

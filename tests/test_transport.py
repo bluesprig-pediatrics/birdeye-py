@@ -1,4 +1,3 @@
-import httpx
 import pytest
 import respx
 
@@ -10,7 +9,6 @@ from birdeye._exceptions import (
     ValidationError,
 )
 from birdeye._transport import AsyncTransport, SyncTransport
-
 
 BASE_URL = "https://api.birdeye.com/resources"
 
@@ -26,9 +24,7 @@ class TestSyncTransport:
 
     @respx.mock
     def test_get_request(self):
-        route = respx.get(f"{BASE_URL}/v1/business/123").respond(
-            200, json={"businessId": "123", "name": "Test"}
-        )
+        route = respx.get(f"{BASE_URL}/v1/business/123").respond(200, json={"businessId": "123", "name": "Test"})
         transport = self._make_transport()
         result = transport.request("GET", "/v1/business/123")
         assert result == {"businessId": "123", "name": "Test"}
@@ -37,9 +33,7 @@ class TestSyncTransport:
 
     @respx.mock
     def test_post_with_json_body(self):
-        route = respx.post(f"{BASE_URL}/v1/business/456/search").respond(
-            200, json={"results": []}
-        )
+        route = respx.post(f"{BASE_URL}/v1/business/456/search").respond(200, json={"results": []})
         transport = self._make_transport()
         result = transport.request(
             "POST",
@@ -51,9 +45,7 @@ class TestSyncTransport:
 
     @respx.mock
     def test_query_params(self):
-        route = respx.get(f"{BASE_URL}/v1/business/child/all").respond(
-            200, json=[]
-        )
+        route = respx.get(f"{BASE_URL}/v1/business/child/all").respond(200, json=[])
         transport = self._make_transport()
         transport.request("GET", "/v1/business/child/all", params={"pid": "789"})
         assert route.called
@@ -61,9 +53,7 @@ class TestSyncTransport:
 
     @respx.mock
     def test_authentication_error(self):
-        respx.get(f"{BASE_URL}/v1/test").respond(
-            401, json={"code": 88, "message": "Invalid API key"}
-        )
+        respx.get(f"{BASE_URL}/v1/test").respond(401, json={"code": 88, "message": "Invalid API key"})
         transport = self._make_transport()
         with pytest.raises(AuthenticationError) as exc_info:
             transport.request("GET", "/v1/test")
@@ -83,27 +73,21 @@ class TestSyncTransport:
 
     @respx.mock
     def test_not_found_error(self):
-        respx.get(f"{BASE_URL}/v1/test").respond(
-            404, json={"code": 0, "message": "Not found"}
-        )
+        respx.get(f"{BASE_URL}/v1/test").respond(404, json={"code": 0, "message": "Not found"})
         transport = self._make_transport()
         with pytest.raises(NotFoundError):
             transport.request("GET", "/v1/test")
 
     @respx.mock
     def test_validation_error(self):
-        respx.get(f"{BASE_URL}/v1/test").respond(
-            400, json={"code": 1, "message": "Bad request"}
-        )
+        respx.get(f"{BASE_URL}/v1/test").respond(400, json={"code": 1, "message": "Bad request"})
         transport = self._make_transport()
         with pytest.raises(ValidationError):
             transport.request("GET", "/v1/test")
 
     @respx.mock
     def test_generic_api_error(self):
-        respx.get(f"{BASE_URL}/v1/test").respond(
-            500, json={"code": 999, "message": "Server error"}
-        )
+        respx.get(f"{BASE_URL}/v1/test").respond(500, json={"code": 999, "message": "Server error"})
         transport = self._make_transport()
         with pytest.raises(APIError) as exc_info:
             transport.request("GET", "/v1/test")
@@ -121,9 +105,7 @@ class TestAsyncTransport:
 
     @respx.mock
     async def test_get_request(self):
-        route = respx.get(f"{BASE_URL}/v1/business/123").respond(
-            200, json={"businessId": "123"}
-        )
+        route = respx.get(f"{BASE_URL}/v1/business/123").respond(200, json={"businessId": "123"})
         transport = self._make_transport()
         result = await transport.request("GET", "/v1/business/123")
         assert result == {"businessId": "123"}

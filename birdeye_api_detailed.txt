@@ -1,0 +1,1805 @@
+
+================================================================================
+GROUP: Business
+================================================================================
+
+  POST /v1/signup/reseller/subaccount{?rid,email_id}
+  Description: Create Business - Create a business
+  Response Status: 200
+  Query Parameters: rid, email_id
+
+  POST /v1/business/{businessNumber}/search
+  Description: Search - Search Business
+  Request Body Fields:
+    - pageSize: integer (example: 25)
+    - searchStr: string (example: 'Thurston Rosenlund')
+    - sortBy: string (example: 'createdAt')
+    - sortOrder: string (example: 'ASC')
+    - startIndex: integer (example: 0)
+  Response Status: 200
+
+  GET /v1/business/{business_id}
+  Description: Get - Get Business
+  Response Status: 200
+
+  PUT /v1/business/{businessId}
+  Description: Update - Update Business
+  Response Status: 200
+
+  DELETE /v1/business/{business_Id}
+  Description: Delete - Delete Business
+  Response Status: 200
+
+  PUT /v1/business/{business_id}/status{?astatus}
+  Description: Status Update - Update the status
+  Response Status: 200
+  Query Parameters: astatus
+
+  GET /v1/business/child/all{?pid}
+  Description: Child Businesses - Get Child Businesses
+  Response Status: 200
+  Query Parameters: pid
+
+  POST /v1/business/tabs{?businessId}
+  Description: Public profile tabs - Update public profile of Businesses
+  Request Body Fields:
+    - profileTabs: array
+    - profileTabs[].tabType: string (example: 'map')
+    - profileTabs[].label: string (example: 'map location')
+    - profileTabs[].showOnProfile: integer (example: 0)
+    - profileTabs[].showOnWebsite: integer (example: 1)
+    - profileTabs[].showOnFacebook: integer (example: 1)
+    - profileTabs[].url: string (example: 'http://www.mapurl.com')
+  Response Status: 200
+  Query Parameters: businessId
+
+  GET /v1/business/{businessId}/hierarchy
+  Description: Get Hierarchy - Get hierarchy for an enterprise
+  Response Status: 200
+
+  POST /v1/business/business-hierarchy/location/update-mapping/{businessId}
+  Description: Update Hierarchy - Update Hierarchy
+  Request Body Fields:
+    - Division: string (example: 'Division 3')
+    - Region: string (example: 'Region 3')
+    - RD: string (example: 'Richard Steves')
+    - Department: string (example: 'Store 3')
+  Response Status: 200
+
+  GET /v1/business/{businessNumber}/profile/customcard
+  Description: Get Custom card details - Get Custom card details
+  Response Status: 200
+
+  GET /v1/business/{businessNumber}/timezones
+  Description: Get Timezone List - Get Timezone List
+  Response Status: 200
+
+  POST /v1/business/{businessNumber}/birdeye/impressions
+  Description: Get Birdeye Impressions - Get Birdeye Impressions
+  Request Body Fields:
+    - businessNumbers: array
+    - startDate: string (example: '2022-11-23')
+    - endDate: string (example: '2023-11-23')
+    - limit: integer (example: 5)
+    - order: string (example: 'desc')
+    - sortby: string (example: 'location')
+    - startIndex: integer (example: 0)
+  Response Status: 200
+
+================================================================================
+GROUP: Custom Fields
+================================================================================
+
+  POST /v1/business/public/custom-fields/create
+  Description: Create Custom Fields - Create
+  Request Body Fields:
+    - defaultValue: string (example: 'Green')
+    - dropDownOptions: array
+    - fieldDescription: string (example: 'This custom field contains list of colours')
+    - fieldName: string (example: 'colours')
+    - filterable: string (example: 'false')
+    - type: string (example: 'DROPDOWN_MULTI')
+  Response Status: 200
+
+  PUT /v1/business/public/custom-fields/update/{fieldId}
+  Description: Update Custom Fields - Update
+  Request Body Fields:
+    - defaultValue: string (example: 'Green')
+    - dropDownOptions: array
+    - fieldDescription: string (example: 'This custom field contains list of colours')
+    - filterable: string (example: 'false')
+    - isHidden: string (example: 'false')
+  Response Status: 200
+
+  GET /v1/business/public/custom-fields/get/{fieldId}?locationBizNumber={locationBizNumber}
+  Description: Get Custom Fields - Get
+  Response Status: 200
+
+  POST /v1/business/public/custom-fields/getList?locationBizNumber={locationBizNumber}
+  Description: Get Custom Fields List - POST
+  Request Body Fields:
+    - page: integer (example: 0)
+    - size: integer (example: 50)
+    - searchStr: string (example: 'colours')
+    - sortBy: string (example: 'fieldDescription')
+    - orderBy: string (example: 'asc')
+  Response Status: 200
+
+  DELETE /v1/business/public/custom-fields/delete/{fieldId}
+  Description: Delete Custom Fields - Delete
+  Response Status: 200
+
+  PUT /v1/business/public/custom-fields/associate
+  Description: Associate Custom Fields - Associate
+  Request Body Fields:
+    - businessNumber: integer (example: 1234567890)
+    - fieldId: integer (example: 376)
+    - fieldValue: string (example: 'Green')
+  Response Status: 200
+
+  POST /v1/business/public/card
+  Description: Create Custom card - Create Custom card
+  Request Body Fields:
+    - clickURL: string (example: '')
+    - description: string (example: 'custom card test')
+    - imagePosition: integer (example: 1)
+    - imageURL: string (example: 'https://d1py4eyp5hehj0.cloudfront.net/upload/1670003/1759138378356/image12.png')
+    - isPinOnTop: integer (example: 1)
+    - isVisible: integer (example: 0)
+    - title: string (example: 'AKJ test')
+  Response Status: 200
+
+================================================================================
+GROUP: User
+================================================================================
+
+  POST /v1/user/signup/v2
+  Description: Signup - Create User
+  Request Body Fields:
+    - firstName: string (example: 'Rhonda')
+    - lastName: string (example: 'Spears')
+    - userEmailId: string (example: 'rhonda.spears@example.com')
+    - phone: string (example: '408-xxx-xxxx')
+    - userRole: string (example: 'owner')
+    - sendInvite: boolean (example: True)
+  Response Status: 200
+
+  PUT /v1/user/updateUser{?userEmailId,entUser}
+  Description: Update User - Update User
+  Response Status: 200
+  Query Parameters: userEmailId, entUser
+
+  DELETE /v1/user/remove{?bid,email}
+  Description: Delete - Delete a user
+  Response Status: 200
+  Query Parameters: bid, email
+
+  POST /v1/user/forgotpassword{?email}
+  Description: Password - Forgot Password
+  Response Status: 200
+  Query Parameters: email
+
+  GET /v1/user/details{?email}
+  Description: Get - Get details of a user
+  Response Status: 200
+  Query Parameters: email
+
+================================================================================
+GROUP: Reviews
+================================================================================
+
+  POST /v1/review/businessId/{businessId}{?sindex,count,includeNonAggregatedReviews}
+  Description: Get - Get Reviews
+  Request Body Fields:
+    - fromTimestamp: integer (example: 1712986782000)
+    - toTimestamp: integer (example: 1715578782000)
+    - updateFromDate: string (example: '04/01/2013')
+    - updateToDate: string (example: '05/3/2015')
+    - sources: array
+    - ratings: array
+    - searchStr: string (example: 'test string')
+    - subBusinessIds: array
+    - statuses: array
+    - allChild: string (example: 'true')
+    - tags: array
+    - fetchExtraParams: boolean (example: False)
+    - needCustomerInfo: boolean (example: False)
+    - fetchAssitedByDetails: boolean (example: True)
+  Response Status: 200
+  Query Parameters: sindex, count, includeNonAggregatedReviews
+
+  GET /v1/review/businessid/{businessId}/summary{?statuses}
+  Description: Review Summary - Get reviews summary
+  Response Status: 200
+  Query Parameters: statuses
+
+  PUT /v1/review/reply/business/{businessNumber}/review/{reviewId}
+  Description: Review Reply - Post Review Reply
+  Request Body Fields:
+    - response: string (example: 'Enter Reply here')
+    - isPrivateResponse: boolean (example: False)
+  Response Status: 200
+
+  POST /v1/tag{?businessId}
+  Description: Create Tags - Create tags
+  Request Body Fields:
+    - tags: array
+  Response Status: 200
+  Query Parameters: businessId
+
+  DELETE /v1/tag/{tagname}{?businessId}
+  Description: Delete Tag - Delete a tag
+  Response Status: 200
+  Query Parameters: businessId
+
+  GET /v1/tag/all{?businessId}
+  Description: Fetch Tags - Get all tags
+  Response Status: 200
+  Query Parameters: businessId
+
+  POST /v1/tag/add/review{?bid,tag}
+  Description: Search reviews and assign tags - Assign tags to filtered reviews
+  Request Body Fields:
+    - reviewIds: array
+    - fromDate: string (example: '04/01/2013')
+    - toDate: string (example: '05/3/2015')
+    - updateFromDate: string (example: '04/01/2013')
+    - updateToDate: string (example: '05/3/2015')
+    - sources: array
+    - ratings: array
+    - keywords: array
+    - searchStr: string (example: 'Awesome')
+    - subBusinessIds: array
+  Response Status: 200
+  Query Parameters: bid, tag
+
+  POST /v1/tag/remove/review{?bid,tag}
+  Description: Search reviews and remove tags - Remove tags from filtered reviews
+  Request Body Fields:
+    - reviewIds: array
+    - fromDate: string (example: '04/01/2013')
+    - toDate: string (example: '05/3/2015')
+    - updateFromDate: string (example: '04/01/2013')
+    - updateToDate: string (example: '05/3/2015')
+    - sources: array
+    - ratings: array
+    - keywords: array
+    - searchStr: string (example: 'Awesome')
+    - subBusinessIds: array
+  Response Status: 200
+  Query Parameters: bid, tag
+
+  POST /v1/tag/remove/all/review{?bid}
+  Description: Remove tags from all reviews - Remove particular tags from all reviews
+  Request Body Fields:
+    - tags: array
+  Response Status: 200
+  Query Parameters: bid
+
+================================================================================
+GROUP: Contact
+================================================================================
+
+  POST /v1/customer-v2/external/saveCustomer{?businessId}
+  Description: Create or Update Contact - Create or Update Contact
+  Request Body Fields:
+    - id: integer (example: 115339282)
+    - firstName: string (example: 'Michael')
+    - lastName: string (example: 'Scott')
+    - email: string (example: 'michael@test.com')
+    - phone: string (example: '(212) xxx-xxxx')
+    - countryCode: string (example: 'US')
+    - emailOptin: boolean (example: True)
+    - smsOptin: boolean (example: True)
+    - blocked: boolean (example: False)
+    - businessIds: array
+    - tags: array
+    - customFields: array
+    - customFields[].fieldName: string (example: 'Company')
+    - customFields[].type: string (example: 'text')
+    - customFields[].fieldValue: string (example: 'Dunder Mifflin')
+    - externalId: string (example: 'ABC123')
+  Response Status: 200
+  Query Parameters: businessId
+
+  POST /v1/customer-v2/external/getCustomer{?businessId}
+  Description: Get Contact - Get Contact
+  Request Body Fields:
+    - id: integer (example: 115339282)
+    - cid: integer (example: 293847172)
+    - email: string (example: 'test.user@test.com')
+    - phone: string (example: '(212) xxx-xxxx')
+  Response Status: 200
+  Query Parameters: businessId
+
+  POST /v1/customer-v2/external/deleteCustomer{?businessId}
+  Description: Delete Contact - Delete Contact
+  Request Body Fields:
+    - id: integer (example: 115339282)
+    - businessIds: array
+  Response Status: 200
+  Query Parameters: businessId
+
+  POST /v1/customer/checkin{?bid}
+  Description: Check in - Customer Checkin
+  Request Body Fields:
+    - name: string (example: 'Steve Smith')
+    - emailId: string (example: 'steves@abcd.com')
+    - phone: string (example: '408-xxx-xxxx')
+    - smsEnabled: integer (example: 1)
+    - additionalParams: object
+    - additionalParams.Tag Group Name 1: string (example: 'Tag Name 1')
+    - additionalParams.Tag Group Name 2: string (example: 'Tag Name 2')
+    - additionalParams.location: string (example: 'New York')
+    - employees: array
+    - employees[].emailId: string (example: 'sshikha@abcd.com')
+    - externalId: string (example: 'ABC123')
+  Response Status: 200
+  Query Parameters: bid
+
+  GET /v1/customer/history/{customerId}{?businessId,startDate,endDate}
+  Description: Activity log - Customer activity log
+  Response Status: 200
+  Query Parameters: businessId, startDate, endDate
+
+  DELETE /v1/customer/id/{customerId}
+  Description: Delete Customer - Customer Delete
+  Response Status: 200
+
+  POST /v1/customer-v2/change-permission
+  Description: Subscribe/Unsubscribe Customer - Subscribe/Unsubscribe Customer
+  Request Body Fields:
+    - permission: string (example: 'both-unsubscribed')
+    - email: array
+    - phone: array
+    - accountNumber: integer (example: 123456789876543)
+  Response Status: 200
+
+  POST /v2/customer/list{?businessId,page,size,order,sortby}
+  Description: Contacts list - Contact
+  Request Body Fields:
+    - startDate: string (example: '07/01/2019')
+    - endDate: string (example: '07/19/2019')
+  Response Status: 200
+  Query Parameters: businessId, page, size, order, sortby
+
+  POST /v1/contact/details{?tags,customfields}
+  Description: Customer or Lead list - Customer or Lead list
+  Request Body Fields:
+    - sources: array
+    - startDateUtc: string (example: '10/01/2020')
+    - endDateUtc: string (example: '11/01/2021')
+    - contactType: string (example: 'customer')
+    - businessId: integer (example: 158629168202762)
+    - page: integer (example: 0)
+    - size: integer (example: 100)
+  Response Status: 200
+  Query Parameters: tags, customfields
+
+  POST /v1/contactUs/{businessId}
+  Description: Contact Us - Contact Us Request
+  Request Body Fields:
+    - customerComment: string (example: 'What all services do you offer?')
+    - customer: object
+    - customer.name: string (example: 'Dummy Name')
+    - customer.emailId: string (example: 'sam@gmail.com')
+    - customer.phone: string (example: '4424242424')
+    - additionalParams: object
+    - additionalParams.channel: string (example: 'Web')
+    - additionalParams.utm_campiagn: string (example: 'New Year')
+  Response Status: 200
+
+  POST /v1/contact/{businessId}/update-feed
+  Description: Get opt-out Contacts - Get opt-out contact data
+  Request Body Fields:
+    - end: integer (example: 1693657040000)
+    - start: integer (example: 1693570640000)
+    - subscriptionStatus: array
+  Response Status: 200
+
+================================================================================
+GROUP: Contact V2
+================================================================================
+
+  POST /v1/contact/external/preferences/saveCustomer
+  Description: Upsert Contact - Upsert Contact
+  Request Body Fields:
+    - id: integer (example: 115339282)
+    - firstName: string (example: 'Michael')
+    - lastName: string (example: 'Scott')
+    - email: string (example: 'michael@test.com')
+    - phone: string (example: '(212) xxx-xxxx')
+    - countryCode: string (example: 'US')
+    - smsOptin: boolean (example: True)
+    - blocked: boolean (example: False)
+    - businessIds: array
+    - tags: array
+    - customFields: array
+    - customFields[].fieldName: string (example: 'Company')
+    - customFields[].type: string (example: 'text')
+    - customFields[].fieldValue: string (example: 'Dunder Mifflin')
+    - externalId: string (example: 'ABC123')
+    - emailPreferences: object
+    - emailPreferences.marketingOptin: boolean (example: True)
+    - emailPreferences.feedbackOptin: boolean (example: True)
+    - emailPreferences.serviceOptin: boolean (example: True)
+    - smsPreferences: object
+    - smsPreferences.marketingOptin: boolean (example: True)
+    - smsPreferences.feedbackOptin: boolean (example: True)
+    - smsPreferences.serviceOptin: boolean (example: True)
+  Response Status: 200
+
+  POST /v1/contact/external/preferences/getCustomer
+  Description: Retrieve Contact - Retrieve Contact
+  Request Body Fields:
+    - id: integer (example: 115339282)
+    - cid: integer (example: 293847172)
+    - email: string (example: 'test.user@test.com')
+    - phone: string (example: '(212) xxx-xxxx')
+  Response Status: 200
+
+  POST /v1/contact/external/preferences/checkin
+  Description: Customer Check in - Customer Checkin
+  Request Body Fields:
+    - name: string (example: 'Steve Smith')
+    - emailId: string (example: 'steves@abcd.com')
+    - phone: string (example: '408-xxx-xxxx')
+    - smsEnabled: integer (example: 1)
+    - additionalParams: object
+    - additionalParams.Tag Group Name 1: string (example: 'Tag Name 1')
+    - additionalParams.Tag Group Name 2: string (example: 'Tag Name 2')
+    - additionalParams.location: string (example: 'New York')
+    - employees: array
+    - employees[].emailId: string (example: 'sshikha@abcd.com')
+    - externalId: string (example: 'ABC123')
+    - emailPreferences: object
+    - emailPreferences.marketingOptin: boolean (example: True)
+    - emailPreferences.feedbackOptin: boolean (example: True)
+    - emailPreferences.serviceOptin: boolean (example: True)
+    - smsPreferences: object
+    - smsPreferences.marketingOptin: boolean (example: True)
+    - smsPreferences.feedbackOptin: boolean (example: True)
+    - smsPreferences.serviceOptin: boolean (example: True)
+  Response Status: 200
+
+  POST /v1/contact/external/preferences/change-permission
+  Description: Update Communication Preferences - Update Communication Preferences
+  Response Status: 200
+
+  POST /v1/contact/external/preferences/update-feed
+  Description: Retrieve Opted-Out Contacts - Retrieve Opted-Out Contacts
+  Request Body Fields:
+    - end: integer (example: 1693657040000)
+    - start: integer (example: 1693570640000)
+    - subscriptionStatus: array
+  Response Status: 200
+
+================================================================================
+GROUP: Campaign
+================================================================================
+
+  POST /v1/campaign/external/campaign-request-url
+  Description: Fetch Request URL - Fetch Request URL
+  Request Body Fields:
+    - businessId: string (example: '100018055')
+    - customerId: integer (example: 39870987)
+    - surveyId: integer (example: 6102)
+    - templateId: integer (example: 1133204)
+    - checkinId: integer (example: 123456)
+  Response Status: 200
+
+  POST /v1/campaign/external/default-review-sources
+  Description: Set Defaullt Review Sources - Set Defaullt Review Sources
+  Response Status: 200
+
+================================================================================
+GROUP: Aggregation
+================================================================================
+
+  GET /v1/aggregation/business/{businessId}
+  Description: Get source list - Get all aggregation source
+  Response Status: 200
+
+  GET /v1/survey/reviewsites-alias{?businessId}
+  Description: Get Source List-lite - Get all aggregation source
+  Response Status: 200
+  Query Parameters: businessId
+
+  POST /v1/aggregation/business/{business_id}
+  Description: Add Aggregation Link - Add aggregation URL
+  Request Body Fields:
+    - sourceAlias: string (example: 'citysearch ')
+    - url: string (example: 'http://www.citysearch.com/biz/maria-da-vittorio-san-francisco')
+  Response Status: 200
+
+  DELETE /v1/aggregation/business/{businessID}/aggregation/{aggregationID}
+  Description: Delete - Delete aggregation URL
+  Response Status: 200
+
+================================================================================
+GROUP: Report
+================================================================================
+
+  GET /v1/reports/smb{?bid}
+  Description: Dashboard - Get Dashboard data
+  Response Status: 200
+  Query Parameters: bid
+
+  GET /v1/reports/business/analytics/email{?businessId,fromDate,toDate,days,months}
+  Description: Review conversion report - Get Review conversion report
+  Response Status: 200
+  Query Parameters: businessId, fromDate, toDate, days, months
+
+  POST /v1/reports/review/analytic/time{?businessId,sortby,sorder}
+  Description: Review and rating over time - Review and rating over time Report
+  Request Body Fields:
+    - sourceAliases: array
+    - businessNumbers: array
+    - days: integer (example: 12)
+  Response Status: 200
+  Query Parameters: businessId, sortby, sorder
+
+  POST /v1/reports/rating/location{?businessId,sortby,sorder}
+  Description: Reviews & Rating By Location - Reviews & Rating By Location Report
+  Request Body Fields:
+    - sourceAliases: array
+    - businessNumbers: array
+    - months: integer (example: 12)
+  Response Status: 200
+  Query Parameters: businessId, sortby, sorder
+
+  POST /v1/review/report/count-by-rating/{BusinessId}
+  Description: Review Count & Rating - Review Count & Rating
+  Request Body Fields:
+    - businessNumbers: array
+    - sourceAlias: array
+    - fromDate: string (example: '04/01/2013')
+    - toDate: string (example: '05/3/2015')
+  Response Status: 200
+
+  POST /v1/review/report/count-by-rating/employee/{BusinessId}
+  Description: Review Count & Rating By Employee - Review Count & Rating By Employee
+  Request Body Fields:
+    - businessNumbers: array
+    - sourceAlias: array
+    - employees: array
+    - employees[].firstName: string (example: 'David')
+    - employees[].lastName: string (example: 'Wood')
+    - employees[].phone: string (example: '4424242424')
+    - fromDate: string (example: '04/01/2013')
+    - toDate: string (example: '05/3/2015')
+  Response Status: 200
+
+  POST /v1/keywords/opmetric/location{?businessId}
+  Description: Insights Category Report by location - Insights Category Report by location report
+  Request Body Fields:
+    - startDate: string (example: '04/01/2013')
+    - endDate: string (example: '05/3/2015')
+    - reviewSites: array
+    - businessNumbers: array
+  Response Status: 200
+  Query Parameters: businessId
+
+  POST /v2/competitive/ranking{?businessId}
+  Description: Competitive Ranking - Competitive Ranking Report
+  Request Body Fields:
+    - startDate: string (example: '10/08/2019')
+    - endDate: string (example: '01/15/2020')
+    - reviewSites: array
+  Response Status: 200
+  Query Parameters: businessId
+
+  POST /v1/reports/nps/time/elst{?businessId}
+  Description: NPS Over time - NPS Over time Report
+  Request Body Fields:
+    - startDate: string (example: '10/08/2019')
+    - endDate: string (example: '01/15/2020')
+    - reviewSites: array
+  Response Status: 200
+  Query Parameters: businessId
+
+  POST /v1/reports/nps/location/elst{?businessId}
+  Description: NPS By Location - NPS By Location Report
+  Request Body Fields:
+    - startDate: string (example: '10/08/2019')
+    - endDate: string (example: '01/15/2020')
+    - reviewSites: array
+    - businessNumbers: array
+  Response Status: 200
+  Query Parameters: businessId
+
+  POST /v1/reports/count/reviewsite{?businessId}
+  Description: Review By Source - Review By Source Report
+  Request Body Fields:
+    - sourceAliases: array
+    - businessNumbers: array
+    - months: integer (example: 12)
+  Response Status: 200
+  Query Parameters: businessId
+
+  POST /v1/reports/count/visitors{?businessId}
+  Description: Visitor report - Visitor report
+  Request Body Fields:
+    - sourceAliases: array
+    - businessNumbers: array
+    - months: integer (example: 12)
+  Response Status: 200
+  Query Parameters: businessId
+
+  POST /v1/reports/usage{?reportType,sindex,count,business_id}
+  Description: Usage report - Usage report
+  Response Status: 200
+  Query Parameters: reportType, sindex, count, business_id
+
+  POST /v1/review/report/response-rate/time/rate-over-time
+  Description: Review Response Rate Over Time - Review Response Rate Over Time
+  Request Body Fields:
+    - reviewSites: array
+    - ratings: array
+    - businessNumbers: array
+    - startDate: string (example: '02/25/2025')
+    - endDate: string (example: '02/01/2026')
+    - comparisonFilter: object
+    - comparisonFilter.startDate: string (example: '01/01/2025')
+    - comparisonFilter.endDate: string (example: '01/10/2025')
+  Response Status: 200
+
+  POST /v1/review/report/response-rate/by-location/overview{?order,sortBy,startIndex,size}
+  Description: Review Response Rate By Location Overview - Review Response Rate By Location Overview
+  Request Body Fields:
+    - reviewSites: array
+    - ratings: array
+    - businessNumbers: array
+    - startDate: string (example: '02/25/2025')
+    - endDate: string (example: '02/01/2026')
+    - comparisonFilter: object
+    - comparisonFilter.startDate: string (example: '01/01/2025')
+    - comparisonFilter.endDate: string (example: '01/10/2025')
+  Response Status: 200
+  Query Parameters: order, sortBy, startIndex, size
+
+  POST /v1/review/report/avg-response-time/by-location{?order,sortBy,startIndex,size}
+  Description: Average Response Time By Location - Average Response Time By Location
+  Request Body Fields:
+    - reviewSites: array
+    - ratings: array
+    - businessNumbers: array
+    - startDate: string (example: '02/25/2025')
+    - endDate: string (example: '02/01/2026')
+    - comparisonFilter: object
+    - comparisonFilter.startDate: string (example: '01/01/2025')
+    - comparisonFilter.endDate: string (example: '01/10/2025')
+  Response Status: 200
+  Query Parameters: order, sortBy, startIndex, size
+
+  POST /v1/review/report/avg-response-time/time
+  Description: Average Response Time Over Time - Average Response Time Over Time
+  Request Body Fields:
+    - reviewSites: array
+    - ratings: array
+    - businessNumbers: array
+    - startDate: string (example: '02/25/2025')
+    - endDate: string (example: '02/01/2026')
+    - comparisonFilter: object
+    - comparisonFilter.startDate: string (example: '01/01/2025')
+    - comparisonFilter.endDate: string (example: '01/10/2025')
+  Response Status: 200
+
+================================================================================
+GROUP: Survey
+================================================================================
+
+  GET /v1/survey/{survey_id}{?businessId,lang}
+  Description: Get - Get Survey
+  Response Status: 200
+  Query Parameters: businessId, lang
+
+  POST /v1/survey/{survey_id}/submit{?businessId}
+  Description: Submit - Post a survey response
+  Request Body Fields:
+    - surveyId: integer (example: 535)
+    - logoUrl: string (example: 'https://d2xt3xymj142xp.cloudfront.net/145301531829695/logo%2F57db1409813c70.828...)
+    - name: string (example: 'JetBlue Customer Satisfaction Survey')
+    - status: string (example: 'new')
+    - created: integer (example: 1484941995000)
+    - lastModified: integer (example: 1484941995000)
+    - responses: integer (example: 0)
+    - questionCount: integer (example: 4)
+    - pages: array
+    - pages[].name: string (example: 'Introduction')
+    - pages[].id: integer (example: 2316)
+    - pages[].order: integer (example: 0)
+    - pages[].showQuestionNumbers: integer (example: 1)
+    - pages[].visible: boolean (example: False)
+    - pages[].questions: array
+    - pages[].questions[].title: string (example: 'Thank you for traveling with JetBlue Airways! We’d love to hear about your rece...)
+    - pages[].questions[].name: string (example: 'Question name')
+    - pages[].questions[].showQuestionNumbers: integer (example: 1)
+    - pages[].questions[].id: integer (example: 10315)
+    - pages[].questions[].skipQuestion: boolean (example: False)
+    - pages[].questions[].displayQuestion: boolean (example: False)
+    - pages[].questions[].minimumValue: integer (example: 0)
+    - pages[].questions[].maximumValue: integer (example: 0)
+    - pages[].questions[].order: integer (example: 0)
+    - pages[].questions[].visible: boolean (example: True)
+    - pages[].questions[].isRequired: boolean (example: True)
+    - pages[].questions[].type: string (example: 'label')
+    - pages[].questions[].reactElementId: integer (example: 493)
+    - pages[].questions[].value: array
+    - pages[].questions[].choices: array
+    - pages[].questions[].rows: array
+    - pages[].questions[].skipLogic: array
+    - pages[].questions[].displayLogic: array
+    - businessId: integer (example: 145301531829695)
+    - isComplete: integer (example: 1)
+  Response Status: 200
+  Query Parameters: businessId
+
+  POST /v1/survey/ext/list/responses/{survey_id}{?businessNumber,page,size,sortby,sorder,includeTicketId}
+  Description: List Responses - List Responses for a Survey
+  Request Body Fields:
+    - startDate: string (example: '07/03/2018 06:30:00')
+    - endDate: string (example: '07/23/2018 06:45:00')
+  Response Status: 200
+  Query Parameters: businessNumber, page, size, sortby, sorder, includeTicketId
+
+  GET /v1/survey/business/{business_id}/all{?sortby,sorder,searchStr}
+  Description: Get All - Get All Surveys
+  Response Status: 200
+  Query Parameters: sortby, sorder, searchStr
+
+  POST /v1/survey/external/create/{businessId}
+  Description: Create Survey - Create Survey
+  Request Body Fields:
+    - surveyName: string (example: 'Experience Survey')
+    - thankYouMessage: string (example: 'Thank you for taking the survey!')
+    - surveyType: string (example: 'traditional')
+    - ownerEmailId: string (example: 'testmail@gmail.com')
+    - pages: array
+    - pages[].questions: array
+    - pages[].questions[].title: string (example: 'Text1')
+    - pages[].questions[].type: string (example: 'text')
+  Response Status: 200
+
+  POST /v1/survey/{surveyId}/settings/update{?businessId}
+  Description: Update Settings - Update Survey Settings
+  Request Body Fields:
+    - surveySettings: object
+    - surveySettings.showSurveyTitle: boolean (example: False)
+    - surveySettings.showQuestionNumber: boolean (example: False)
+    - surveySettings.showProgressBar: boolean (example: False)
+    - surveySettings.progressbarPosition: string (example: 'Bottom')
+    - surveySettings.showLogo: string (example: 'ON')
+    - surveySettings.showTitle: string (example: 'CUSTOM')
+    - surveySettings.customTitle: string (example: 'Welcome to Tennessee!')
+    - surveySettings.themeColor: string (example: '#1976d2')
+    - surveySettings.themeTextColor: string (example: '#ffffff')
+    - surveySettings.subject: string (example: 'Thank you for taking the survey')
+    - surveySettings.message: string (example: 'Hi , \nThank you for taking the time to give your inputs on the survey.')
+    - surveySettings.signature: string (example: 'Sincerely, \nBMW_Survey \n')
+    - surveySettings.enableThankyouEmail: boolean (example: True)
+    - accessControl: object
+    - accessControl.userAccessList: array
+    - accessControl.userAccessList[].userEmail: string (example: 'abc@test.com')
+    - accessControl.userAccessList[].role: string (example: 'viewer')
+    - accessControl.surveyAccess: object
+    - accessControl.surveyAccess.role: string (example: 'editor')
+  Response Status: 200
+  Query Parameters: businessId
+
+================================================================================
+GROUP: Business Media
+================================================================================
+
+  POST /v1/business/{businessNumber}/upload/media
+  Description: Add Media - Add Media
+  Request Body Fields:
+    - media: array
+    - media[].url: string (example: 'https://images.pexels.com/photos/12128533/pexels-photo-12128533.jpeg?auto=compr...)
+    - media[].mediaCategory: string (example: 'TEAMS')
+    - media[].description: string (example: 'Image of the team')
+    - media[].mediaFormat: string (example: 'PHOTO')
+  Response Status: 200
+
+  GET /v1/business/{businessNumber}/media/get
+  Description: Get Media - Get Media
+  Response Status: 200
+
+  PUT /v1/business/{businessNumber}/update/media/{mediaId}
+  Description: Update Media - Update Media
+  Request Body Fields:
+    - mediaCategory: string (example: 'INTERIOR')
+  Response Status: 200
+
+  DELETE /v1/business/{businessNumber}/media/delete
+  Description: Delete Media - Delete Media
+  Request Body Fields:
+    - mediaIds: array
+  Response Status: 200
+
+================================================================================
+GROUP: Social
+================================================================================
+
+  POST /v1/social/{accountNumber}/schedule
+  Description: Schedule Social Post - Schedule Social Post
+  Request Body Fields:
+    - text: string (example: 'Check out the latest collection')
+    - socialSite: string (example: 'GOOGLEMYBUSINESS')
+    - subBusinessNumbers: array
+    - scheduleTimestamp: integer (example: 1677759962528)
+    - media: array
+    - media[].type: string (example: 'IMAGE')
+    - media[].mediaUrl: string (example: 'https://upload.wikimedia.org/wikipedia/commons/5/53/Google_Logo.png')
+    - additionalMetaData: object
+    - additionalMetaData.callToActionType: string (example: 'LEARN_MORE')
+    - additionalMetaData.callToActionUrl: string (example: 'https://app.birdeye.com/')
+  Response Status: 401
+
+  POST /v1/social/post/public/scheduled/edit/{accountNumber}
+  Description: Edit scheduled Social Post - Edit Scheduled Social Post
+  Request Body Fields:
+    - trackingId: string (example: '4ece211b82162d1101d2d82a24876a92')
+    - text: string (example: 'Check out the latest collection')
+    - socialSite: string (example: 'GOOGLEMYBUSINESS')
+    - subBusinessNumbers: array
+    - scheduleTimestamp: integer (example: 1677759962528)
+    - media: array
+    - media[].type: string (example: 'IMAGE')
+    - media[].mediaUrl: string (example: 'https://upload.wikimedia.org/wikipedia/commons/5/53/Google_Logo.png')
+    - additionalMetaData: object
+    - additionalMetaData.callToActionType: string (example: 'LEARN_MORE')
+    - additionalMetaData.callToActionUrl: string (example: 'https://app.birdeye.com/')
+  Response Status: 401
+
+  POST /v1/social/post/public/published/edit/{accountNumber}
+  Description: Edit published social Post - Edit Published social Post
+  Request Body Fields:
+    - trackingId: string (example: '4ece211b82162d1101d2d82a24876a92')
+    - text: string (example: 'Check out the latest collection')
+    - socialSite: string (example: 'GOOGLEMYBUSINESS')
+    - subBusinessNumbers: array
+  Response Status: 401
+
+  POST /v1/social/post/public/delete/{accountNumber}
+  Description: Delete public social Post - Delete public social Post
+  Request Body Fields:
+    - trackingId: string (example: '4ece211b82162d1101d2d82a24876a92')
+    - subBusinessNumbers: array
+  Response Status: 401
+
+  GET /v1/social/{accountNumber}/post/track/{trackingId}
+  Description: Track Social Post - Track Social Post
+  Response Status: 200
+
+  POST /v1/social/open-url/performance/report
+  Description: Social Open URL Performance Report - Social Open URL Performance Report
+  Request Body Fields:
+    - startDate: string (example: '02/03/2021')
+    - endDate: string (example: '02/10/2026')
+    - sourceNames: array
+    - businessNumbers: array
+    - comparisonFilter: object
+    - comparisonFilter.startDate: string (example: '01/01/2020')
+    - comparisonFilter.endDate: string (example: '01/10/2020')
+    - page: integer (example: 1)
+    - size: integer (example: 50)
+  Response Status: 200
+
+================================================================================
+GROUP: Employee
+================================================================================
+
+  GET /v1/employee/{businessId}
+  Description: Get - Get details of Employees
+  Response Status: 200
+
+================================================================================
+GROUP: Conversation
+================================================================================
+
+  POST /v1/messenger/export
+  Description: List Conversations - List Conversations
+  Request Body Fields:
+    - businessNumber: string (example: '755009344')
+    - apiKey: string (example: 'abcdefgh')
+    - startDate: string (example: '04/06/2020')
+    - endDate: string (example: '05/30/2020')
+    - offset: string (example: '0')
+    - size: string (example: '100')
+    - contact: object
+    - contact.phone: string (example: '(650)492-3456')
+    - contact.email: string (example: 'abc@test.com')
+    - excludeCampaignMessages: integer (example: 1)
+  Response Status: 200
+
+================================================================================
+GROUP: Subscription
+================================================================================
+
+  POST /v1/subscriptions/subscribe{?businessId}
+  Description: Subscribe - Create subscription
+  Request Body Fields:
+    - webhookUrl: string (example: 'https://webhook.site/2036c967-0174-4604-8b38-8d5493ed6d65')
+    - emails: array
+    - eventName: string (example: 'APPOINTMENT_BOOKED')
+    - auth: object
+    - auth.username: string (example: 'testUser')
+    - auth.password: string (example: 'userpassword')
+  Response Status: 200
+  Query Parameters: businessId
+
+  GET /v1/subscriptions/unsubscribe/{subscriptionId}{?businessId}
+  Description: Unsubscribe - Unsubscribe subscription
+  Response Status: 200
+  Query Parameters: businessId
+
+================================================================================
+GROUP: Webhook
+================================================================================
+
+  GET /v1/messenger/webhook/event
+  Description: List webhook events - Get events
+  Response Status: 200
+
+  POST /v1/messenger/subscribe/webhook/event
+  Description: Create webhook subscription - Create webhook subscription
+  Request Body Fields:
+    - businessNumber: string (example: '755009344')
+    - apiKey: string (example: '92bcd6e0-c102-43fd-8a67-1a7be5258451')
+    - events: array
+    - endpoint: string (example: 'https://webhook.site/0c27e14d-f833-4589-b201-86b41a651464')
+  Response Status: 200
+
+================================================================================
+GROUP: Competitor
+================================================================================
+
+  GET /v1/business/{EnterpriseBusinessNumber}/child{?isCompetitor}
+  Description: Competitor of Enterprise Business - Get Competitor Business
+  Response Status: 200
+  Query Parameters: isCompetitor
+
+  GET /v1/business/{EnterpriseCompetitorBusinessId}/child{?isCompetitor}
+  Description: Child Business of Competitor - Get Competitor Child Business
+  Response Status: 200
+  Query Parameters: isCompetitor
+
+  GET /v1/business/{businessId}/competitors
+  Description: Get Competitors - Get Business Competitors
+  Response Status: 200
+
+  POST /v1/signup/competitor/{businessNumber}
+  Description: Create Competitor Enterprise - Create New Competitor Enterprise
+  Request Body Fields:
+    - businessName: string (example: 'Location_compca')
+    - userEmailId: string (example: 'ron@test.com')
+    - countryCode: string (example: 'CA')
+    - phone: string (example: '408-234-5272')
+    - zip: string (example: '95035')
+    - competitorId: integer (example: 100037693)
+    - type: string (example: 'Product')
+  Response Status: 200
+
+  POST /v1/signup/competitor/{businessId}
+  Description: Create Child Business - Create New Child Business in Competitor Enterprise
+  Response Status: 200
+
+  POST /v1/aggregation/competitor/{compAccountId}/{businessNumber}
+  Description: Add Aggregation Link - Add new Competitor Aggregation URL
+  Request Body Fields:
+    - sourceAlias: string (example: 'citysearch ')
+    - url: string (example: 'http://www.citysearch.com/biz/maria-da-vittorio-san-francisco')
+  Response Status: 200
+
+  POST /v1/review/businessId/{CompetitorEnterpriseBusinessId}{?sindex,count,isCompetitor}
+  Description: Get Competitor Review - Get Competitor Reviews
+  Request Body Fields:
+    - fromDate: string (example: '04/01/2013')
+    - toDate: string (example: '05/3/2015')
+    - updateFromDate: string (example: '04/01/2013')
+    - updateToDate: string (example: '05/3/2015')
+    - sources: array
+    - ratings: array
+    - searchStr: string (example: 'test string')
+    - subBusinessIds: array
+    - statuses: array
+  Response Status: 200
+  Query Parameters: sindex, count, isCompetitor
+
+  POST /v1/competitors/competitive-insight/categories/{businessNumber}
+  Description: Competitive Insight Category - Get Score
+  Response Status: 200
+
+  POST /v1/competitors/competitive-insight/themes/{businessNumber}
+  Description: Competitive Insight Themes - Get Theme Statistics
+  Request Body Fields:
+    - sourceType: string (example: 'review')
+    - sources: array
+    - startDate: string (example: '11/02/2020')
+    - endDate: string (example: '01/06/2021')
+    - competitors: array
+    - competitors[].competitorId: integer (example: 530846)
+    - competitors[].compAccountIds: array
+    - topThm: integer (example: 25)
+    - orderBy: string (example: 'occurrence')
+    - sentiment: integer (example: -1)
+  Response Status: 200
+
+  POST /v1/competitors/competitive-insight/keywords/{businessNumber}
+  Description: Competitive Insight Keywords - Get Keyword Statistics
+  Request Body Fields:
+    - sourceType: string (example: 'review')
+    - sources: array
+    - startDate: string (example: '11/02/2020')
+    - endDate: string (example: '01/06/2021')
+    - competitors: array
+    - competitors[].competitorId: integer (example: 530846)
+    - competitors[].compAccountIds: array
+    - topKW: integer (example: 25)
+    - topAd: integer (example: 10)
+    - orderBy: string (example: 'ztoa')
+    - sentiment: integer (example: -1)
+  Response Status: 200
+
+================================================================================
+GROUP: Competitor AI
+================================================================================
+
+  POST /v1/competitors/review{?startIndex,pageSize,sortOrder}
+  Description: Retrieve Competitor Reviews - Retrieve Competitor Reviews
+  Request Body Fields:
+    - businessNumbers: array
+    - fromDate: string (example: '04/01/2024')
+    - toDate: string (example: '08/03/2025')
+    - sources: array
+    - brandIds: array
+    - competitorLocationIds: array
+  Response Status: 200
+  Query Parameters: startIndex, pageSize, sortOrder
+
+  POST /v1/competitors/review/metrics{?startIndex,pageSize,sortOrder}
+  Description: Retrieve Competitor Review Metrics - Retrieve Competitor Review metrics
+  Request Body Fields:
+    - businessNumbers: array
+    - fromDate: string (example: '04/01/2024')
+    - toDate: string (example: '08/03/2025')
+    - sources: array
+    - brandIds: array
+    - competitorLocationIds: array
+  Response Status: 200
+  Query Parameters: startIndex, pageSize, sortOrder
+
+================================================================================
+GROUP: Insight AI
+================================================================================
+
+  POST /v1/insight/experience/scoreBenchmark
+  Description: Insight Experience Score Benchmark - Get Insight Experience Score Benchmark
+  Request Body Fields:
+    - reviewSources: array
+    - ratings: array
+    - businessNumbers: array
+    - startDate: string (example: '02/25/2025')
+    - endDate: string (example: '02/01/2026')
+  Response Status: 200
+
+  POST /v1/insight/experience/locationInfo
+  Description: Insight Experience Location Info - Get Insight Experience Location Info
+  Request Body Fields:
+    - reviewSources: array
+    - ratings: array
+    - businessNumbers: array
+    - startDate: string (example: '02/25/2025')
+    - endDate: string (example: '02/01/2026')
+  Response Status: 200
+
+================================================================================
+GROUP: Google Q&A
+================================================================================
+
+  POST /v1/qna/question/create{?businessId}
+  Description: Create Question - Create Question
+  Request Body Fields:
+    - question: string (example: 'Enter question here')
+    - answer: string (example: 'Enter answer here')
+  Response Status: 200
+  Query Parameters: businessId
+
+  POST /v1/qna/answer/create{?businessId}
+  Description: Create Answer - Create Answer
+  Request Body Fields:
+    - questionId: integer (example: 7812)
+    - answer: string (example: 'Enter answer here')
+  Response Status: 200
+  Query Parameters: businessId
+
+  PUT /v1/qna/question/update{?businessId}
+  Description: Update Question - Update Question
+  Request Body Fields:
+    - questionId: integer (example: 7812)
+    - question: string (example: 'Enter question here')
+  Response Status: 200
+  Query Parameters: businessId
+
+  PUT /v1/qna/answer/update{?businessId}
+  Description: Update Answer - Update Answer
+  Request Body Fields:
+    - questionId: integer (example: 7812)
+    - answerId: integer (example: 7813)
+    - question: string (example: 'Enter answer here')
+  Response Status: 200
+  Query Parameters: businessId
+
+  POST /v1/qna/question/delete{?businessId}
+  Description: Delete Question - Delete Question
+  Request Body Fields:
+    - questionId: integer (example: 7812)
+  Response Status: 200
+  Query Parameters: businessId
+
+  POST /v1/qna/answer/delete{?businessId}
+  Description: Delete Answer - Delete Answer
+  Request Body Fields:
+    - questionId: integer (example: 7812)
+    - answerId: integer (example: 7813)
+  Response Status: 200
+  Query Parameters: businessId
+
+  DELETE /v1/qna/question/deleteAll{?businessId}
+  Description: Delete All Questions and Answers - Delete All Questions and Answers
+  Request Body Fields:
+    - questionId: integer (example: 7812)
+    - answerId: integer (example: 7813)
+  Response Status: 200
+  Query Parameters: businessId
+
+  POST /v1/qna/get{?businessId}
+  Description: Get All Questions and Answers - Get All Questions and Answers
+  Request Body Fields:
+    - startIndex: integer (example: 0)
+    - pageSize: integer (example: 25)
+  Response Status: 200
+  Query Parameters: businessId
+
+  POST /v1/qna/unanswered/get{?businessId}
+  Description: Get All Unanswered Q&A - Get All Unanswered Questions and Answers
+  Request Body Fields:
+    - startIndex: integer (example: 0)
+    - pageSize: integer (example: 25)
+  Response Status: 200
+  Query Parameters: businessId
+
+================================================================================
+GROUP: Google Services
+================================================================================
+
+  POST /v1/google-services/service/create{?businessId}
+  Description: Create Service - Create Service
+  Request Body Fields:
+    - name: string (example: 'Customer Service')
+    - currencyCode: string (example: 'USD')
+    - price: number (example: 100.5)
+    - description: string (example: 'We provide 24x7 customer service')
+    - group: string (example: 'Hair Care')
+    - duration: integer (example: 90)
+  Response Status: 200
+  Query Parameters: businessId
+
+  POST /v1/google-services/services{?businessId,startIndex,pageSize,sortBy,sortOrder}
+  Description: Get All Services - Get All Services
+  Request Body Fields:
+    - search: string (example: 'Customer Service')
+  Response Status: 200
+  Query Parameters: businessId, startIndex, pageSize, sortBy, sortOrder
+
+  POST /v1/google-services/service/update{?businessId}
+  Description: Update Service - Update Service
+  Request Body Fields:
+    - serviceId: string (example: 'SERV10021056')
+    - name: string (example: 'Customer Service')
+    - currencyCode: string (example: 'USD')
+    - price: number (example: 100.5)
+    - description: string (example: 'We provide 24x7 customer service')
+    - group: string (example: 'Hair Care')
+    - duration: integer (example: 90)
+  Response Status: 200
+  Query Parameters: businessId
+
+  POST /v1/google-services/service/delete{?businessId}
+  Description: Delete Services - Delete Services
+  Request Body Fields:
+    - serviceIds: array
+  Response Status: 200
+  Query Parameters: businessId
+
+  GET /v1/google-services/service/location-mapping{?businessId}
+  Description: Get Location Mapping - Get Location Mapping
+  Response Status: 200
+  Query Parameters: businessId
+
+  POST /v1/google-services/services/location-mapping{?businessId}
+  Description: Update Location Mapping - Update Location Mapping
+  Request Body Fields:
+    - Marketing: array
+  Response Status: 200
+  Query Parameters: businessId
+
+================================================================================
+GROUP: FAQ
+================================================================================
+
+  POST /v1/quero/external/get-all-qna{?sIndex,count,order}
+  Description: Get All QnA - Get All QnA
+  Request Body Fields:
+    - businessNumbers: array
+  Response Status: 200
+  Query Parameters: sIndex, count, order
+
+================================================================================
+GROUP: Listing
+================================================================================
+
+  POST /v1/listing/fix{?b_id}
+  Description: Fix Listing - Fix Listing
+  Response Status: 200
+  Query Parameters: b_id
+
+  GET /v1/listing/status/location{?businessNumber}
+  Description: Get Location Status Report - Get Location Status Report
+  Response Status: 200
+  Query Parameters: businessNumber
+
+  POST /v1/listing/insights{?businessId}
+  Description: Listings Insights - Listings Insights
+  Request Body Fields:
+    - businessNumbers: array
+    - startDate: string (example: '2010-02-01')
+    - endDate: string (example: '2022-02-01')
+    - viewMode: array
+  Response Status: 200
+  Query Parameters: businessId
+
+  POST /v1/listing/report/{reportType}/datapoints{?businessId}
+  Description: Listings Insights Datapoints - Listings Insights Datapoints
+  Request Body Fields:
+    - businessNumbers: array
+    - startDate: string (example: '2010-02-01')
+    - endDate: string (example: '2022-02-01')
+    - groupByType: string (example: 'year')
+    - viewMode: array
+  Response Status: 200
+  Query Parameters: businessId
+
+  GET /v1/listing/{businessNumber}/gmb-attributes-list{?categoryId,countryCode}
+  Description: Get GMB Attributes - Get GMB Attributes
+  Response Status: 200
+  Query Parameters: categoryId, countryCode
+
+  GET /v1/listing/{businessNumber}/apple-location-attributes-list
+  Description: Get Apple Attributes - Get Apple Attributes
+  Response Status: 200
+
+  GET /v1/listing/{businessNumber}/apple-action-links
+  Description: Get Apple Action Links - Get Apple Action Links
+  Response Status: 200
+
+  GET /v1/listing/{businessNumber}/category-list{?sourceName,countryCode}
+  Description: Get Category List - Get Category List
+  Response Status: 200
+  Query Parameters: sourceName, countryCode
+
+  POST /v1/listing/{businessNumber}/create
+  Description: Create Listing - Create Listing
+  Request Body Fields:
+    - businessInfo: object
+    - businessInfo.name: string (example: 'Dieci Lifestyle Spa')
+    - businessInfo.phone: string (example: '(973) 716-0007')
+    - businessInfo.websiteUrl: string (example: 'http://www.diecispa.org/')
+    - businessInfo.emailId: string (example: 'example@birdeye.com')
+    - businessInfo.isAddressHidden: string (example: 'No')
+    - businessInfo.isServiceAreaProvider: string (example: 'No')
+    - businessInfo.mainBusinessDescription: string (example: 'A cozy neighborhood café serving freshly roasted coffee, artisan teas, and home...)
+    - businessInfo.serviceAreas: array
+    - businessInfo.serviceAreas[].description: string (example: 'Van An, Berryessa Road, San Jose, CA, USA')
+    - businessInfo.location: object
+    - businessInfo.location.address1: string (example: '90 W Mount Pleasant Ave')
+    - businessInfo.location.address2: string (example: '(btwn Preston Dr. &amp; N. Mitchell Ave.)')
+    - businessInfo.location.city: string (example: 'Livingston')
+    - businessInfo.location.state: string (example: 'NJ')
+    - businessInfo.location.zip: string (example: '07039')
+    - businessInfo.location.countryCode: string (example: 'US')
+    - additionalInfo: object
+    - additionalInfo.establishedYear: string (example: '2022')
+    - additionalInfo.timezone: string (example: 'America/Los_Angeles')
+    - additionalInfo.languages: array
+    - additionalInfo.moreHours: object
+    - additionalInfo.moreHours.Dinner: array
+    - additionalInfo.moreHours.Dinner[].day: integer (example: 0)
+    - additionalInfo.moreHours.Dinner[].isOpen: integer (example: 0)
+    - additionalInfo.moreHours.Dinner[].workingHours: array
+    - additionalInfo.moreHours.Dinner[].workingHours[].startHour: string (example: '')
+    - additionalInfo.moreHours.Dinner[].workingHours[].endHour: string (example: '')
+    - additionalInfo.moreHours.Delivery: array
+    - additionalInfo.moreHours.Delivery[].day: integer (example: 0)
+    - additionalInfo.moreHours.Delivery[].isOpen: integer (example: 0)
+    - additionalInfo.moreHours.Delivery[].workingHours: array
+    - additionalInfo.moreHours.Delivery[].workingHours[].startHour: string (example: '')
+    - additionalInfo.moreHours.Delivery[].workingHours[].endHour: string (example: '')
+    - additionalInfo.appleMoreHours: object
+    - additionalInfo.appleMoreHours.Dining Hours: array
+    - additionalInfo.appleMoreHours.Dining Hours[].day: integer (example: 0)
+    - additionalInfo.appleMoreHours.Dining Hours[].isOpen: integer (example: 1)
+    - additionalInfo.appleMoreHours.Dining Hours[].workingHours: array
+    - additionalInfo.appleMoreHours.Dining Hours[].workingHours[].startHour: string (example: '10:00')
+    - additionalInfo.appleMoreHours.Dining Hours[].workingHours[].endHour: string (example: '16:00')
+    - additionalInfo.wholeWeekOperating: integer (example: 0)
+    - additionalInfo.hoursOfOperations: array
+    - additionalInfo.hoursOfOperations[].day: integer (example: 0)
+    - additionalInfo.hoursOfOperations[].isOpen: integer (example: 1)
+    - additionalInfo.hoursOfOperations[].workingHours: array
+    - additionalInfo.hoursOfOperations[].workingHours[].startHour: string (example: '09:00')
+    - additionalInfo.hoursOfOperations[].workingHours[].endHour: string (example: '13:30')
+    - additionalInfo.specialHours: array
+    - additionalInfo.specialHours[].specialDate: string (example: '12/31/2020')
+    - additionalInfo.specialHours[].startHour: string (example: '09:00')
+    - additionalInfo.specialHours[].endHour: string (example: '12:00')
+    - additionalInfo.specialHours[].isOpen: integer (example: 0)
+    - additionalInfo.businessStatus: string (example: 'Open')
+    - additionalInfo.reopenDate: string (example: '01/01/2021')
+    - additionalInfo.keywords: string (example: 'HairSalons,DaySpas,BeautySalon,BeautySalons,Salons, MassageTherapists')
+    - additionalInfo.services: string (example: 'BeautySalon,HairSpa')
+    - additionalInfo.products: string (example: 'LivingProofDryShampoo,KevinMurphyBlondeAngelWash')
+    - additionalInfo.appointmentLink: string (example: 'http://www.gmail.com')
+    - additionalInfo.reservationLink: string (example: 'http://www.gmail.com')
+    - additionalInfo.menuLink: string (example: 'http://www.gmail.com')
+    - additionalInfo.orderAheadLink: string (example: 'http://www.gmail.com')
+    - additionalInfo.impressum: string (example: 'Thisissampleimpressum')
+    - additionalInfo.paymentTypes: array
+    - additionalInfo.additionalPaymentTypes: string (example: 'Visa,MasterCard,AmericanExpress,DebitCards,Check')
+    - additionalInfo.localPhoneNumber: string (example: '(973)716-0102')
+    - additionalInfo.tollFreePhoneNumber: string (example: '')
+    - additionalInfo.iosAppURL: string (example: 'http://www.gmail.com')
+    - additionalInfo.androidAppURL: string (example: 'http://www.gmail.com')
+    - media: object
+    - media.logoUrl: string (example: 'https://d1py4eyp5hehj0.cloudfront.net/upload/1334812/1718082646457/2816b9001402...)
+    - media.coverImageUrl: string (example: 'https://d1py4eyp5hehj0.cloudfront.net/upload/1334812/1718082720956/GustavKlimtE...)
+    - media.gmbCover: string (example: 'https://d1py4eyp5hehj0.cloudfront.net/upload/1334812/1718082807649/41cdeb014d36...)
+    - media.facebookCover: string (example: 'https://d1py4eyp5hehj0.cloudfront.net/upload/1334812/1718082871068/IJ8Sa5.jpeg')
+    - optOut: object
+    - optOut.gmbCoverOptOut: boolean (example: True)
+    - optOut.gmbLogoOptOut: boolean (example: True)
+    - optOut.fbCoverOptOut: boolean (example: False)
+    - optOut.fbLogoOptOut: boolean (example: False)
+    - optOut.gmbProfileOptOut: boolean (example: False)
+    - optOut.businessProfileOptOut: boolean (example: False)
+    - covidInfo: object
+    - covidInfo.postDescription: string (example: 'SampleCovidDesc')
+    - covidInfo.covid19SupportLink: string (example: 'http://www.covidInfo.com')
+    - covidInfo.virtualCareLink: string (example: 'http://www.covidInfo.com')
+    - bingListing: object
+    - bingListing.primaryCategoryBing: string (example: 'Art Restoration Service')
+    - bingListing.bingDescription: string (example: 'Sample Bing Description')
+    - bingListing.bingCategories: array
+    - bingListing.bingPhoneNumber: string (example: '(415) 673-0868')
+    - internalListing: object
+    - internalListing.description: string (example: 'ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget ...)
+    - internalListing.category: string (example: 'Beauty')
+    - internalListing.subCategories: array
+    - internalListing.displayCategory: string (example: 'Eyelash Service')
+    - facebookListing: object
+    - facebookListing.facebookDescription: string (example: 'This is sample facebook description')
+    - facebookListing.facebookPhoneNumber: string (example: '(415) 673-0868')
+    - facebookListing.categories: array
+    - thirdPartyListing: object
+    - thirdPartyListing.thirdPartyCategory: string (example: 'Towing Service')
+    - thirdPartyListing.thirdPartySubCategories: array
+    - gmbListing: object
+    - gmbListing.googleWebsiteUrl: string (example: 'http://www.gmail.com')
+    - gmbListing.googleStoreId: string (example: '1232133')
+    - gmbListing.googlePhoneNumber: string (example: '(973) 716-0007')
+    - gmbListing.primaryCategoryGmb: string (example: 'Fast Food Restaurant')
+    - gmbListing.googleDescription: string (example: 'This is sample description for google')
+    - gmbListing.additionalCategories: array
+    - gmbListing.attributes: object
+    - gmbListing.attributes.Accessibility: array
+    - gmbListing.attributes.Accessibility[].attributeId: string (example: 'has_wheelchair_accessible_elevator')
+    - gmbListing.attributes.Accessibility[].attributeName: string (example: 'Wheelchair accessible elevator')
+    - gmbListing.attributes.Accessibility[].value: boolean (example: False)
+    - gmbListing.attributes.Crowd: array
+    - gmbListing.attributes.Crowd[].attributeId: string (example: 'welcomes_families')
+    - gmbListing.attributes.Crowd[].attributeName: string (example: 'Family-friendly')
+    - gmbListing.attributes.Crowd[].value: boolean (example: True)
+    - gmbListing.foodDelivery: string (example: 'https://www.ubereats.com')
+    - gmbListing.foodTakeout: string (example: 'https://www.ubereats.com')
+    - gmbListing.whatsappBusinessLink: string (example: 'https://wa.me/9737160007')
+    - gmbListing.textMessageNumber: string (example: '973716-0007')
+    - appleListing: object
+    - appleListing.primaryCategory: string (example: 'health_care.dentistry.dental_clinic.dentist')
+    - appleListing.appleWebsiteUrl: string (example: 'https://www.apple.com')
+    - appleListing.additionalCategories: array
+    - appleListing.appleLocationAttributes: object
+    - appleListing.appleLocationAttributes.crossbusiness.accessibility_features: array
+    - appleListing.appleLocationAttributes.crossbusiness.accessibility_features[].attributeId: string (example: 'accessible_elevator')
+    - appleListing.appleLocationAttributes.crossbusiness.family_kids: array
+    - appleListing.appleLocationAttributes.crossbusiness.family_kids[].attributeId: string (example: 'kidsclub')
+    - appleListing.appleActionLinks: array
+    - appleListing.appleActionLinks[].id: string (example: 'quicklinks.schedule_appointment')
+    - appleListing.appleActionLinks[].deepLinkUrl: string (example: 'https://www.google.com')
+    - appleListing.appleActionLinks[].appStoreUrl: string (example: 'https://apps.apple.com/your_apps_store_url')
+    - appleListing.phoneNumber: string (example: '+1 201-819-7989')
+    - socialProfileURLs: object
+    - socialProfileURLs.googleUrl: string (example: 'http://www.google.com/123')
+    - socialProfileURLs.facebookUrl: string (example: 'http://www.facebook.com/123')
+    - socialProfileURLs.twitterUrl: string (example: 'http://www.twitter.com/123')
+    - socialProfileURLs.youTubeUrl: string (example: 'http://www.youtube.com/12')
+    - socialProfileURLs.linkedinUrl: string (example: 'http://www.linkedin.com/12')
+    - socialProfileURLs.instagramUrl: string (example: 'http://www.instagram.com/12')
+    - socialProfileURLs.pintrestUrl: string (example: 'http://www.pinterest.com/12')
+    - socialProfileURLs.bbbUrl: string (example: 'http://www.bbb.org/12')
+    - socialProfileURLs.lendingtreeUrl: string (example: 'http://www.lendingtree.com/12')
+    - healthcare: object
+    - healthcare.doctorCategories: array
+    - healthcare.isProvider: boolean (example: True)
+    - healthcare.practiceName: string (example: 'General Medicine')
+    - healthcare.firstName: string (example: 'John')
+    - healthcare.middleName: string (example: 'Jack')
+    - healthcare.surName: string (example: 'Doe')
+    - healthcare.npi: string (example: '1245319599')
+    - healthcare.credentials: string (example: 'MD')
+    - healthcare.university: string (example: 'Sample text')
+    - healthcare.hospitalAffiliations: string (example: 'Sample text')
+    - healthcare.insurancesAccepted: string (example: 'Sample text')
+  Response Status: 200
+
+  PUT /v1/listing/{businessNumber}/update
+  Description: Update Listing - Update Listing
+  Request Body Fields:
+    - businessInfo: object
+    - businessInfo.name: string (example: 'Dieci Lifestyle Spa')
+    - businessInfo.phone: string (example: '(973) 716-0007')
+    - businessInfo.websiteUrl: string (example: 'http://www.diecispa.org/')
+    - businessInfo.emailId: string (example: 'example@birdeye.com')
+    - businessInfo.isAddressHidden: string (example: 'No')
+    - businessInfo.isServiceAreaProvider: string (example: 'No')
+    - businessInfo.mainBusinessDescription: string (example: 'A cozy neighborhood café serving freshly roasted coffee, artisan teas, and home...)
+    - businessInfo.serviceAreas: array
+    - businessInfo.serviceAreas[].description: string (example: 'Van An, Berryessa Road, San Jose, CA, USA')
+    - businessInfo.location: object
+    - businessInfo.location.address1: string (example: '90 W Mount Pleasant Ave')
+    - businessInfo.location.address2: string (example: '(btwn Preston Dr. &amp; N. Mitchell Ave.)')
+    - businessInfo.location.city: string (example: 'Livingston')
+    - businessInfo.location.state: string (example: 'NJ')
+    - businessInfo.location.zip: string (example: '07039')
+    - businessInfo.location.countryCode: string (example: 'US')
+    - additionalInfo: object
+    - additionalInfo.establishedYear: string (example: '2022')
+    - additionalInfo.timezone: string (example: 'America/Los_Angeles')
+    - additionalInfo.languages: array
+    - additionalInfo.moreHours: object
+    - additionalInfo.moreHours.Dinner: array
+    - additionalInfo.moreHours.Dinner[].day: integer (example: 0)
+    - additionalInfo.moreHours.Dinner[].isOpen: integer (example: 0)
+    - additionalInfo.moreHours.Dinner[].workingHours: array
+    - additionalInfo.moreHours.Dinner[].workingHours[].startHour: string (example: '')
+    - additionalInfo.moreHours.Dinner[].workingHours[].endHour: string (example: '')
+    - additionalInfo.moreHours.Delivery: array
+    - additionalInfo.moreHours.Delivery[].day: integer (example: 0)
+    - additionalInfo.moreHours.Delivery[].isOpen: integer (example: 0)
+    - additionalInfo.moreHours.Delivery[].workingHours: array
+    - additionalInfo.moreHours.Delivery[].workingHours[].startHour: string (example: '')
+    - additionalInfo.moreHours.Delivery[].workingHours[].endHour: string (example: '')
+    - additionalInfo.appleMoreHours: object
+    - additionalInfo.appleMoreHours.Dining Hours: array
+    - additionalInfo.appleMoreHours.Dining Hours[].day: integer (example: 0)
+    - additionalInfo.appleMoreHours.Dining Hours[].isOpen: integer (example: 1)
+    - additionalInfo.appleMoreHours.Dining Hours[].workingHours: array
+    - additionalInfo.appleMoreHours.Dining Hours[].workingHours[].startHour: string (example: '10:00')
+    - additionalInfo.appleMoreHours.Dining Hours[].workingHours[].endHour: string (example: '16:00')
+    - additionalInfo.wholeWeekOperating: integer (example: 0)
+    - additionalInfo.hoursOfOperations: array
+    - additionalInfo.hoursOfOperations[].day: integer (example: 0)
+    - additionalInfo.hoursOfOperations[].isOpen: integer (example: 1)
+    - additionalInfo.hoursOfOperations[].workingHours: array
+    - additionalInfo.hoursOfOperations[].workingHours[].startHour: string (example: '09:00')
+    - additionalInfo.hoursOfOperations[].workingHours[].endHour: string (example: '13:30')
+    - additionalInfo.specialHours: array
+    - additionalInfo.specialHours[].specialDate: string (example: '12/31/2020')
+    - additionalInfo.specialHours[].startHour: string (example: '09:00')
+    - additionalInfo.specialHours[].endHour: string (example: '12:00')
+    - additionalInfo.specialHours[].isOpen: integer (example: 0)
+    - additionalInfo.businessStatus: string (example: 'Open')
+    - additionalInfo.reopenDate: string (example: '01/01/2021')
+    - additionalInfo.keywords: string (example: 'HairSalons,DaySpas,BeautySalon,BeautySalons,Salons, MassageTherapists')
+    - additionalInfo.services: string (example: 'BeautySalon,HairSpa')
+    - additionalInfo.products: string (example: 'LivingProofDryShampoo,KevinMurphyBlondeAngelWash')
+    - additionalInfo.appointmentLink: string (example: 'http://www.gmail.com')
+    - additionalInfo.reservationLink: string (example: 'http://www.gmail.com')
+    - additionalInfo.menuLink: string (example: 'http://www.gmail.com')
+    - additionalInfo.orderAheadLink: string (example: 'http://www.gmail.com')
+    - additionalInfo.impressum: string (example: 'Thisissampleimpressum')
+    - additionalInfo.paymentTypes: array
+    - additionalInfo.additionalPaymentTypes: string (example: 'Visa,MasterCard,AmericanExpress,DebitCards,Check')
+    - additionalInfo.localPhoneNumber: string (example: '(973)716-0102')
+    - additionalInfo.tollFreePhoneNumber: string (example: '')
+    - additionalInfo.iosAppURL: string (example: 'http://www.gmail.com')
+    - additionalInfo.androidAppURL: string (example: 'http://www.gmail.com')
+    - media: object
+    - media.logoUrl: string (example: 'https://d1py4eyp5hehj0.cloudfront.net/upload/1334812/1718082646457/2816b9001402...)
+    - media.coverImageUrl: string (example: 'https://d1py4eyp5hehj0.cloudfront.net/upload/1334812/1718082720956/GustavKlimtE...)
+    - media.gmbCover: string (example: 'https://d1py4eyp5hehj0.cloudfront.net/upload/1334812/1718082807649/41cdeb014d36...)
+    - media.facebookCover: string (example: 'https://d1py4eyp5hehj0.cloudfront.net/upload/1334812/1718082871068/IJ8Sa5.jpeg')
+    - optOut: object
+    - optOut.gmbCoverOptOut: boolean (example: True)
+    - optOut.gmbLogoOptOut: boolean (example: True)
+    - optOut.fbCoverOptOut: boolean (example: False)
+    - optOut.fbLogoOptOut: boolean (example: False)
+    - optOut.gmbProfileOptOut: boolean (example: False)
+    - optOut.businessProfileOptOut: boolean (example: False)
+    - covidInfo: object
+    - covidInfo.postDescription: string (example: 'SampleCovidDesc')
+    - covidInfo.covid19SupportLink: string (example: 'http://www.covidInfo.com')
+    - covidInfo.virtualCareLink: string (example: 'http://www.covidInfo.com')
+    - bingListing: object
+    - bingListing.primaryCategoryBing: string (example: 'Art Restoration Service')
+    - bingListing.bingDescription: string (example: 'Sample Bing Description')
+    - bingListing.bingCategories: array
+    - bingListing.bingPhoneNumber: string (example: '(415) 673-0868')
+    - internalListing: object
+    - internalListing.description: string (example: 'ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget ...)
+    - internalListing.category: string (example: 'Beauty')
+    - internalListing.subCategories: array
+    - internalListing.displayCategory: string (example: 'Eyelash Service')
+    - facebookListing: object
+    - facebookListing.facebookDescription: string (example: 'This is sample facebook description')
+    - facebookListing.facebookPhoneNumber: string (example: '(415) 673-0868')
+    - facebookListing.categories: array
+    - thirdPartyListing: object
+    - thirdPartyListing.thirdPartyCategory: string (example: 'Towing Service')
+    - thirdPartyListing.thirdPartySubCategories: array
+    - gmbListing: object
+    - gmbListing.googleWebsiteUrl: string (example: 'http://www.gmail.com')
+    - gmbListing.googleStoreId: string (example: '1232133')
+    - gmbListing.googlePhoneNumber: string (example: '(973) 716-0007')
+    - gmbListing.primaryCategoryGmb: string (example: 'Fast Food Restaurant')
+    - gmbListing.googleDescription: string (example: 'This is sample description for google')
+    - gmbListing.additionalCategories: array
+    - gmbListing.attributes: object
+    - gmbListing.attributes.Accessibility: array
+    - gmbListing.attributes.Accessibility[].attributeId: string (example: 'has_wheelchair_accessible_elevator')
+    - gmbListing.attributes.Accessibility[].attributeName: string (example: 'Wheelchair accessible elevator')
+    - gmbListing.attributes.Accessibility[].value: boolean (example: False)
+    - gmbListing.attributes.Crowd: array
+    - gmbListing.attributes.Crowd[].attributeId: string (example: 'welcomes_families')
+    - gmbListing.attributes.Crowd[].attributeName: string (example: 'Family-friendly')
+    - gmbListing.attributes.Crowd[].value: boolean (example: True)
+    - gmbListing.foodDelivery: string (example: 'https://www.ubereats.com')
+    - gmbListing.foodTakeout: string (example: 'https://www.ubereats.com')
+    - gmbListing.whatsappBusinessLink: string (example: 'https://wa.me/9737160007')
+    - gmbListing.textMessageNumber: string (example: '973716-0007')
+    - appleListing: object
+    - appleListing.primaryCategory: string (example: 'health_care.dentistry.dental_clinic.dentist')
+    - appleListing.appleWebsiteUrl: string (example: 'https://www.apple.com')
+    - appleListing.additionalCategories: array
+    - appleListing.appleLocationAttributes: object
+    - appleListing.appleLocationAttributes.crossbusiness.accessibility_features: array
+    - appleListing.appleLocationAttributes.crossbusiness.accessibility_features[].attributeId: string (example: 'accessible_elevator')
+    - appleListing.appleLocationAttributes.crossbusiness.family_kids: array
+    - appleListing.appleLocationAttributes.crossbusiness.family_kids[].attributeId: string (example: 'kidsclub')
+    - appleListing.appleActionLinks: array
+    - appleListing.appleActionLinks[].id: string (example: 'quicklinks.schedule_appointment')
+    - appleListing.appleActionLinks[].deepLinkUrl: string (example: 'https://www.google.com')
+    - appleListing.appleActionLinks[].appStoreUrl: string (example: 'https://apps.apple.com/your_apps_store_url')
+    - appleListing.phoneNumber: string (example: '+1 201-819-7989')
+    - socialProfileURLs: object
+    - socialProfileURLs.googleUrl: string (example: 'http://www.google.com/123')
+    - socialProfileURLs.facebookUrl: string (example: 'http://www.facebook.com/123')
+    - socialProfileURLs.twitterUrl: string (example: 'http://www.twitter.com/123')
+    - socialProfileURLs.youTubeUrl: string (example: 'http://www.youtube.com/12')
+    - socialProfileURLs.linkedinUrl: string (example: 'http://www.linkedin.com/12')
+    - socialProfileURLs.instagramUrl: string (example: 'http://www.instagram.com/12')
+    - socialProfileURLs.pintrestUrl: string (example: 'http://www.pinterest.com/12')
+    - socialProfileURLs.bbbUrl: string (example: 'http://www.bbb.org/12')
+    - socialProfileURLs.lendingtreeUrl: string (example: 'http://www.lendingtree.com/12')
+    - healthcare: object
+    - healthcare.doctorCategories: array
+    - healthcare.isProvider: boolean (example: True)
+    - healthcare.practiceName: string (example: 'General Medicine')
+    - healthcare.firstName: string (example: 'John')
+    - healthcare.middleName: string (example: 'Jack')
+    - healthcare.surName: string (example: 'Doe')
+    - healthcare.npi: string (example: '1245319599')
+    - healthcare.credentials: string (example: 'MD')
+    - healthcare.university: string (example: 'Sample text')
+    - healthcare.hospitalAffiliations: string (example: 'Sample text')
+    - healthcare.insurancesAccepted: string (example: 'Sample text')
+  Response Status: 200
+
+  GET /v1/listing/{businessNumber}/get
+  Description: Get Listing - Get Listing
+  Response Status: 200
+
+  GET /v1/listing/{businessNumber}/more-hours-type{?channel}
+  Description: Get More Hours Type - Get More Hours Type
+  Response Status: 200
+  Query Parameters: channel
+
+  POST /v1/listing/{businessNumber}/gmb/keywords
+  Description: Get Google Keywords Count - Get Google Keywords Count
+  Request Body Fields:
+    - businessNumbers: array
+    - selectedMonth: array
+    - limit: integer (example: 25)
+    - startIndex: integer (example: 0)
+    - selectedkeywords: array
+    - sortby: string (example: 'frequency')
+    - order: string (example: 'desc')
+    - keywordsSearch: string (example: 'prom dresses')
+  Response Status: 200
+
+  POST /v1/listing/{businessNumber}/deactivate
+  Description: Deactivate Listing - Deactivate Listing
+  Response Status: 200
+
+  POST /v1/listing/menu-details
+  Description: Retrieve Menu Details - Retrieve Menu Details
+  Request Body Fields:
+    - businessNumbers: array
+  Response Status: 200
+
+================================================================================
+GROUP: GMB Products
+================================================================================
+
+  POST /v1/listing/public/product/setup/googleMerchant{?merchantId}
+  Description: Onboard Google Merchant Account - Onboard Google Merchant Account
+  Response Status: 200
+  Query Parameters: merchantId
+
+  POST /v1/listing/public/product
+  Description: Create Product Listing - Create Product Listing
+  Request Body Fields:
+    - businessNumbers: array
+    - title: string (example: 'Dental Implant')
+    - description: string (example: 'The dental procedure for replacing missing teeth using implants.')
+    - imageLink: string (example: 'https://example.com/images/dental-implant-main.jpg')
+    - additionalImageLinks: array
+    - brandName: string (example: 'SmileCare')
+    - googleProductCategoryId: string (example: '123')
+    - price: object
+    - price.amount: string (example: '1500.00')
+    - price.currencyCode: string (example: 'USD')
+    - salePrice: object
+    - salePrice.amount: string (example: '1200.00')
+    - salePrice.currencyCode: string (example: 'USD')
+    - productSku: string (example: 'DENTAL-IMPLANT-001')
+    - productTypes: array
+    - productUrl: string (example: 'https://example.com/products/dental-implant')
+    - status: string (example: 'PUBLISH')
+  Response Status: 200
+
+  PUT /v1/listing/public/product/{productId}
+  Description: Update Product Listing - Update Product Listing
+  Request Body Fields:
+    - businessNumbers: array
+    - title: string (example: 'Dental Implant')
+    - description: string (example: 'The dental procedure for replacing missing teeth using implants.')
+    - imageLink: string (example: 'https://example.com/images/dental-implant-main.jpg')
+    - additionalImageLinks: array
+    - brandName: string (example: 'SmileCare')
+    - googleProductCategoryId: string (example: '123')
+    - price: object
+    - price.amount: string (example: '1500.00')
+    - price.currencyCode: string (example: 'USD')
+    - salePrice: object
+    - salePrice.amount: string (example: '1200.00')
+    - salePrice.currencyCode: string (example: 'USD')
+    - productTypes: array
+    - productUrl: string (example: 'https://example.com/products/dental-implant')
+    - status: string (example: 'PUBLISH')
+  Response Status: 200
+
+  GET /v1/listing/public/product/{productIdentifier}
+  Description: Get Product Listing - Get Product Listing
+  Response Status: 200
+
+  POST /v1/listing/public/product/deleteProduct
+  Description: Delete Product Listings - Delete Product Listings
+  Request Body Fields:
+    - productIds: array
+  Response Status: 200
+
+  POST /v1/listing/public/product/getList{?pageSize,pageNumber}
+  Description: Get List Product Listing - Get List Product Listing
+  Request Body Fields:
+    - search: string (example: 'Dental')
+    - status: array
+    - businessNumbers: array
+  Response Status: 200
+  Query Parameters: pageSize, pageNumber
+
+  POST /v1/listing/public/product/addProduct
+  Description: Add Products On a Location - Add Products On a Location
+  Request Body Fields:
+    - productIds: array
+  Response Status: 200
+
+  POST /v1/listing/public/product/removeProduct
+  Description: Remove Products On a Location - Remove Products On a Location
+  Request Body Fields:
+    - productIds: array
+  Response Status: 200
+
+================================================================================
+GROUP: Ticketing
+================================================================================
+
+  PUT /v1/ticket/{businessNumber}/create-ticket
+  Description: Create ticket - Create ticket
+  Request Body Fields:
+    - externalId: integer (example: 3943351204239963055)
+    - assignedTo: string (example: 'pranav.singh@birdeye.com')
+    - ticketType: string (example: 'review')
+    - customer: object
+    - customer.emailId: string (example: 'test+4@yopmail.com')
+    - customer.firstName: string (example: 'Steve')
+    - customer.lastName: string (example: 'Smith')
+    - customer.location: object
+    - customer.location.city: string (example: 'Dallas')
+    - customer.location.state: string (example: 'Texas')
+    - customer.phone: string (example: '')
+    - description: string (example: 'Issue with the Store service')
+    - sourceType: string (example: 'internal')
+  Response Status: 200
+
+  POST /v1/ticket/{businessNumber}/comment-activity
+  Description: Add Ticket Comments - Add Ticket Comments
+  Request Body Fields:
+    - comment: string (example: 'Had a chat with customer, he will visit again.')
+    - ticketId: string (example: '886172')
+    - userEmail: string (example: 'steve@ymail.com')
+  Response Status: 200
+
+  PUT /v1/ticket/{businessNumber}/update
+  Description: Update ticket - Update ticket
+  Request Body Fields:
+    - ticketUpdateMessages: array
+    - ticketUpdateMessages[].assignedTo: string (example: 'steve@ymail.com')
+    - ticketUpdateMessages[].ticketId: string (example: '882382')
+    - ticketUpdateMessages[].ticketStatus: string (example: 'assigned')
+    - userEmail: string (example: 'pranav.singh@birdeye.com')
+  Response Status: 200
+
+  POST /v1/ticket/{businessNumber}/get/all?{?op,sortOrder,count,sIndex,sortBy,totalCount}
+  Description: Get All Ticket Data - Get All Ticket Data
+  Request Body Fields:
+    - assignees: array
+    - businessNumbers: array
+    - fromDate: integer (example: 1581230064000)
+    - sourceAliases: array
+    - sourceTypes: array
+    - tagNames: array
+    - ticketStatuses: array
+    - ticketTypes: array
+    - toDate: integer (example: 1707460464000)
+  Response Status: 200
+  Query Parameters: op, sortOrder, count, sIndex, sortBy, totalCount
+
+================================================================================
+GROUP: Integration
+================================================================================
+
+  PUT /v1/integrations/add/businessintegrationmapping
+  Description: Add Business Integration Mapping - Add locations
+  Request Body Fields:
+    - businessNumber: integer (example: 166015909542313)
+    - integrationGroupId: integer (example: 12345)
+    - active: boolean (example: True)
+    - integrationProperties: array
+    - integrationProperties[].propertyKey: string (example: 'property_key')
+    - integrationProperties[].propertyValue: string (example: '1234567')
+  Response Status: 200
+
+================================================================================
+GROUP: Change Logs
+================================================================================

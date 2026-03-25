@@ -2,8 +2,10 @@ import respx
 
 from birdeye._transport import AsyncTransport, SyncTransport
 from birdeye.models.custom_fields import CustomField
-from birdeye.resources.custom_fields import AsyncCustomFieldsResource, CustomFieldsResource
-
+from birdeye.resources.custom_fields import (
+    AsyncCustomFieldsResource,
+    CustomFieldsResource,
+)
 
 BASE_URL = "https://api.birdeye.com/resources"
 
@@ -35,9 +37,7 @@ class TestCustomFieldsResourceSync:
 
     @respx.mock
     def test_list(self):
-        respx.post(f"{BASE_URL}/v1/business/public/custom-fields/getList").respond(
-            200, json={"items": [], "total": 0}
-        )
+        respx.post(f"{BASE_URL}/v1/business/public/custom-fields/getList").respond(200, json={"items": [], "total": 0})
         resource = CustomFieldsResource(_sync_transport())
         result = resource.list()
         assert result is not None

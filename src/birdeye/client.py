@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 
-from typing import Self
+import sys
+
+if sys.version_info >= (3, 11):
+    from typing import Self
+else:
+    from typing_extensions import Self
 
 from birdeye._base_client import DEFAULT_BASE_URL, DEFAULT_MAX_RETRIES, DEFAULT_TIMEOUT
 from birdeye._transport import AsyncTransport, SyncTransport
@@ -10,16 +15,28 @@ from birdeye.resources.aggregation import AggregationResource, AsyncAggregationR
 from birdeye.resources.business import AsyncBusinessResource, BusinessResource
 from birdeye.resources.campaign import AsyncCampaignResource, CampaignResource
 from birdeye.resources.competitor import AsyncCompetitorResource, CompetitorResource
-from birdeye.resources.competitor_ai import AsyncCompetitorAIResource, CompetitorAIResource
+from birdeye.resources.competitor_ai import (
+    AsyncCompetitorAIResource,
+    CompetitorAIResource,
+)
 from birdeye.resources.contact import AsyncContactResource, ContactResource
 from birdeye.resources.contact_v2 import AsyncContactV2Resource, ContactV2Resource
-from birdeye.resources.conversation import AsyncConversationResource, ConversationResource
-from birdeye.resources.custom_fields import AsyncCustomFieldsResource, CustomFieldsResource
+from birdeye.resources.conversation import (
+    AsyncConversationResource,
+    ConversationResource,
+)
+from birdeye.resources.custom_fields import (
+    AsyncCustomFieldsResource,
+    CustomFieldsResource,
+)
 from birdeye.resources.employee import AsyncEmployeeResource, EmployeeResource
 from birdeye.resources.faq import AsyncFAQResource, FAQResource
 from birdeye.resources.gmb_products import AsyncGmbProductsResource, GmbProductsResource
 from birdeye.resources.google_qna import AsyncGoogleQnAResource, GoogleQnAResource
-from birdeye.resources.google_services import AsyncGoogleServicesResource, GoogleServicesResource
+from birdeye.resources.google_services import (
+    AsyncGoogleServicesResource,
+    GoogleServicesResource,
+)
 from birdeye.resources.insight_ai import AsyncInsightAIResource, InsightAIResource
 from birdeye.resources.integration import AsyncIntegrationResource, IntegrationResource
 from birdeye.resources.listing import AsyncListingResource, ListingResource
@@ -27,7 +44,10 @@ from birdeye.resources.media import AsyncMediaResource, MediaResource
 from birdeye.resources.report import AsyncReportResource, ReportResource
 from birdeye.resources.reviews import AsyncReviewsResource, ReviewsResource
 from birdeye.resources.social import AsyncSocialResource, SocialResource
-from birdeye.resources.subscription import AsyncSubscriptionResource, SubscriptionResource
+from birdeye.resources.subscription import (
+    AsyncSubscriptionResource,
+    SubscriptionResource,
+)
 from birdeye.resources.survey import AsyncSurveyResource, SurveyResource
 from birdeye.resources.ticketing import AsyncTicketingResource, TicketingResource
 from birdeye.resources.user import AsyncUserResource, UserResource
@@ -37,12 +57,18 @@ from birdeye.resources.webhook import AsyncWebhookResource, WebhookResource
 class BirdEye:
     """Synchronous BirdEye API client."""
 
-    def __init__(self, *, api_key: str, base_url: str = DEFAULT_BASE_URL,
-                 timeout: float = DEFAULT_TIMEOUT, max_retries: int = DEFAULT_MAX_RETRIES,
-                 default_headers: dict[str, str] | None = None) -> None:
-        self._transport = SyncTransport(api_key=api_key, base_url=base_url,
-                                         timeout=timeout, max_retries=max_retries,
-                                         default_headers=default_headers)
+    def __init__(
+        self,
+        *,
+        api_key: str,
+        base_url: str = DEFAULT_BASE_URL,
+        timeout: float = DEFAULT_TIMEOUT,
+        max_retries: int = DEFAULT_MAX_RETRIES,
+        default_headers: dict[str, str] | None = None,
+    ) -> None:
+        self._transport = SyncTransport(
+            api_key=api_key, base_url=base_url, timeout=timeout, max_retries=max_retries, default_headers=default_headers
+        )
         self.business = BusinessResource(self._transport)
         self.custom_fields = CustomFieldsResource(self._transport)
         self.user = UserResource(self._transport)
@@ -83,12 +109,18 @@ class BirdEye:
 class AsyncBirdEye:
     """Asynchronous BirdEye API client."""
 
-    def __init__(self, *, api_key: str, base_url: str = DEFAULT_BASE_URL,
-                 timeout: float = DEFAULT_TIMEOUT, max_retries: int = DEFAULT_MAX_RETRIES,
-                 default_headers: dict[str, str] | None = None) -> None:
-        self._transport = AsyncTransport(api_key=api_key, base_url=base_url,
-                                          timeout=timeout, max_retries=max_retries,
-                                          default_headers=default_headers)
+    def __init__(
+        self,
+        *,
+        api_key: str,
+        base_url: str = DEFAULT_BASE_URL,
+        timeout: float = DEFAULT_TIMEOUT,
+        max_retries: int = DEFAULT_MAX_RETRIES,
+        default_headers: dict[str, str] | None = None,
+    ) -> None:
+        self._transport = AsyncTransport(
+            api_key=api_key, base_url=base_url, timeout=timeout, max_retries=max_retries, default_headers=default_headers
+        )
         self.business = AsyncBusinessResource(self._transport)
         self.custom_fields = AsyncCustomFieldsResource(self._transport)
         self.user = AsyncUserResource(self._transport)

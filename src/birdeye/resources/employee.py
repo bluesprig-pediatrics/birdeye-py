@@ -12,7 +12,7 @@ class EmployeeResource(SyncResource):
     def get_employees(self, *, business_id: str) -> list[Employee]:
         data = self._get(f"/v1/employee/{business_id}")
         if isinstance(data, list):
-            return [Employee.model_validate(item) for item in data]
+            return [Employee.model_validate(item) for item in data]  # type: ignore[misc]
         return []
 
 
@@ -22,5 +22,5 @@ class AsyncEmployeeResource(AsyncResource):
     async def get_employees(self, *, business_id: str) -> list[Employee]:
         data = await self._get(f"/v1/employee/{business_id}")
         if isinstance(data, list):
-            return [Employee.model_validate(item) for item in data]
+            return [Employee.model_validate(item) for item in data]  # type: ignore[misc]
         return []

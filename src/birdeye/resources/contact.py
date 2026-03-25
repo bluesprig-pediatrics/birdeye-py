@@ -54,8 +54,9 @@ class ContactResource(SyncResource):
             json=data.model_dump(by_alias=True, exclude_none=True),
         )
 
-    def get_activity_log(self, *, customer_id: str, business_id: str | None = None,
-                         start_date: str | None = None, end_date: str | None = None) -> Any:
+    def get_activity_log(
+        self, *, customer_id: str, business_id: str | None = None, start_date: str | None = None, end_date: str | None = None
+    ) -> Any:
         params: dict[str, Any] = {}
         if business_id:
             params["businessId"] = business_id
@@ -74,9 +75,16 @@ class ContactResource(SyncResource):
             json=data.model_dump(by_alias=True, exclude_none=True),
         )
 
-    def list_contacts(self, *, business_id: str, page: int | None = None, size: int | None = None,
-                      order: str | None = None, sortby: str | None = None,
-                      data: ContactListRequest | None = None) -> Any:
+    def list_contacts(
+        self,
+        *,
+        business_id: str,
+        page: int | None = None,
+        size: int | None = None,
+        order: str | None = None,
+        sortby: str | None = None,
+        data: ContactListRequest | None = None,
+    ) -> Any:
         params: dict[str, Any] = {"businessId": business_id}
         if page is not None:
             params["page"] = page
@@ -89,8 +97,9 @@ class ContactResource(SyncResource):
         body = data.model_dump(by_alias=True, exclude_none=True) if data else {}
         return self._post("/v2/customer/list", params=params, json=body or None)
 
-    def get_details(self, *, tags: str | None = None, customfields: str | None = None,
-                    data: ContactDetailsRequest | None = None) -> Any:
+    def get_details(
+        self, *, tags: str | None = None, customfields: str | None = None, data: ContactDetailsRequest | None = None
+    ) -> Any:
         params: dict[str, Any] = {}
         if tags:
             params["tags"] = tags
@@ -147,8 +156,9 @@ class AsyncContactResource(AsyncResource):
             json=data.model_dump(by_alias=True, exclude_none=True),
         )
 
-    async def get_activity_log(self, *, customer_id: str, business_id: str | None = None,
-                                start_date: str | None = None, end_date: str | None = None) -> Any:
+    async def get_activity_log(
+        self, *, customer_id: str, business_id: str | None = None, start_date: str | None = None, end_date: str | None = None
+    ) -> Any:
         params: dict[str, Any] = {}
         if business_id:
             params["businessId"] = business_id
@@ -167,9 +177,16 @@ class AsyncContactResource(AsyncResource):
             json=data.model_dump(by_alias=True, exclude_none=True),
         )
 
-    async def list_contacts(self, *, business_id: str, page: int | None = None, size: int | None = None,
-                             order: str | None = None, sortby: str | None = None,
-                             data: ContactListRequest | None = None) -> Any:
+    async def list_contacts(
+        self,
+        *,
+        business_id: str,
+        page: int | None = None,
+        size: int | None = None,
+        order: str | None = None,
+        sortby: str | None = None,
+        data: ContactListRequest | None = None,
+    ) -> Any:
         params: dict[str, Any] = {"businessId": business_id}
         if page is not None:
             params["page"] = page
@@ -182,8 +199,9 @@ class AsyncContactResource(AsyncResource):
         body = data.model_dump(by_alias=True, exclude_none=True) if data else {}
         return await self._post("/v2/customer/list", params=params, json=body or None)
 
-    async def get_details(self, *, tags: str | None = None, customfields: str | None = None,
-                          data: ContactDetailsRequest | None = None) -> Any:
+    async def get_details(
+        self, *, tags: str | None = None, customfields: str | None = None, data: ContactDetailsRequest | None = None
+    ) -> Any:
         params: dict[str, Any] = {}
         if tags:
             params["tags"] = tags

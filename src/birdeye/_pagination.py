@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from typing import AsyncIterator, Callable, Generic, Iterator, TypeVar
+from collections.abc import AsyncIterator, Callable, Iterator
+from dataclasses import dataclass
+from typing import Any, Generic, TypeVar
 
 from birdeye.models._base import BirdEyeModel
 
@@ -59,7 +60,7 @@ class AsyncPageIterator(Generic[T]):
         self,
         *,
         first_page: PaginatedResponse[T],
-        fetcher: Callable,  # async callable
+        fetcher: Callable[..., Any],  # async callable returning Awaitable[PaginatedResponse[T]]
         count: int,
     ) -> None:
         self._first_page = first_page

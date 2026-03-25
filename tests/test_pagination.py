@@ -1,6 +1,6 @@
 from unittest.mock import MagicMock
 
-from birdeye._pagination import PaginatedResponse, PageIterator
+from birdeye._pagination import PageIterator, PaginatedResponse
 from birdeye.models._base import BirdEyeModel
 
 

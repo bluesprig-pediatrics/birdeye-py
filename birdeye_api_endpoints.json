@@ -1,0 +1,4708 @@
+{
+  "base_url": "https://api.birdeye.com/resources",
+  "authentication": {
+    "method": "API Key via header",
+    "header": "x-api-key",
+    "description": "All API requests must include x-api-key header. API key obtained from Birdeye dashboard. Make requests from backend server only."
+  },
+  "rate_limiting": {
+    "description": "Rate limit per API key (contact support for current limit)",
+    "error_code": 89,
+    "http_status": 429
+  },
+  "pagination": {
+    "parameters": {
+      "sindex": "start index",
+      "count": "number of records to fetch"
+    },
+    "max_window": 100000,
+    "note": "sindex + count must be <= 100,000"
+  },
+  "http_status_codes": {
+    "200": "OK - Request successful",
+    "202": "Accepted - Request accepted for processing",
+    "400": "Bad Request - Missing or invalid parameter",
+    "404": "Not Found - Resource not found",
+    "429": "Rate Limited - Too many requests",
+    "500": "Internal Server Error"
+  },
+  "groups": {
+    "Business": {
+      "endpoint_count": 13,
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/signup/reseller/subaccount{?rid,email_id}",
+          "clean_path": "/v1/signup/reseller/subaccount",
+          "resource_name": "Create Business",
+          "action_name": "Create a business",
+          "query_parameters": [
+            "rid",
+            "email_id"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/business/{businessNumber}/search",
+          "clean_path": "/v1/business/{businessNumber}/search",
+          "resource_name": "Search",
+          "action_name": "Search Business",
+          "query_parameters": [],
+          "request_body_example": {
+            "pageSize": 25,
+            "searchStr": "Thurston Rosenlund",
+            "sortBy": "createdAt",
+            "sortOrder": "ASC",
+            "startIndex": 0
+          },
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/business/{business_id}",
+          "clean_path": "/v1/business/{business_id}",
+          "resource_name": "Get",
+          "action_name": "Get Business",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/business/{businessId}",
+          "clean_path": "/v1/business/{businessId}",
+          "resource_name": "Update",
+          "action_name": "Update Business",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/business/{business_Id}",
+          "clean_path": "/v1/business/{business_Id}",
+          "resource_name": "Delete",
+          "action_name": "Delete Business",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/business/{business_id}/status{?astatus}",
+          "clean_path": "/v1/business/{business_id}/status",
+          "resource_name": "Status Update",
+          "action_name": "Update the status",
+          "query_parameters": [
+            "astatus"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/business/child/all{?pid}",
+          "clean_path": "/v1/business/child/all",
+          "resource_name": "Child Businesses",
+          "action_name": "Get Child Businesses",
+          "query_parameters": [
+            "pid"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/business/tabs{?businessId}",
+          "clean_path": "/v1/business/tabs",
+          "resource_name": "Public profile tabs",
+          "action_name": "Update public profile of Businesses",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "profileTabs": [
+              {
+                "tabType": "map",
+                "label": "map location",
+                "showOnProfile": 0,
+                "showOnWebsite": 1,
+                "showOnFacebook": 1,
+                "url": "http://www.mapurl.com"
+              },
+              {
+                "tabType": "Feedback",
+                "label": "Feedback",
+                "showOnProfile": 0,
+                "showOnWebsite": 1,
+                "showOnFacebook": 1,
+                "url": "http://www.feedback.com"
+              }
+            ]
+          },
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/business/{businessId}/hierarchy",
+          "clean_path": "/v1/business/{businessId}/hierarchy",
+          "resource_name": "Get Hierarchy",
+          "action_name": "Get hierarchy for an enterprise",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/business/business-hierarchy/location/update-mapping/{businessId}",
+          "clean_path": "/v1/business/business-hierarchy/location/update-mapping/{businessId}",
+          "resource_name": "Update Hierarchy",
+          "action_name": "Update Hierarchy",
+          "query_parameters": [],
+          "request_body_example": {
+            "Division": "Division 3",
+            "Region": "Region 3",
+            "RD": "Richard Steves",
+            "Department": "Store 3"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/business/{businessNumber}/profile/customcard",
+          "clean_path": "/v1/business/{businessNumber}/profile/customcard",
+          "resource_name": "Get Custom card details",
+          "action_name": "Get Custom card details",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/business/{businessNumber}/timezones",
+          "clean_path": "/v1/business/{businessNumber}/timezones",
+          "resource_name": "Get Timezone List",
+          "action_name": "Get Timezone List",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/business/{businessNumber}/birdeye/impressions",
+          "clean_path": "/v1/business/{businessNumber}/birdeye/impressions",
+          "resource_name": "Get Birdeye Impressions",
+          "action_name": "Get Birdeye Impressions",
+          "query_parameters": [],
+          "request_body_example": {
+            "businessNumbers": [
+              147286063579104,
+              147286063579108
+            ],
+            "startDate": "2022-11-23",
+            "endDate": "2023-11-23",
+            "limit": 5,
+            "order": "desc",
+            "sortby": "location",
+            "startIndex": 0
+          },
+          "response_status": 200
+        }
+      ]
+    },
+    "Custom Fields": {
+      "endpoint_count": 7,
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/business/public/custom-fields/create",
+          "clean_path": "/v1/business/public/custom-fields/create",
+          "resource_name": "Create Custom Fields",
+          "action_name": "Create",
+          "query_parameters": [],
+          "request_body_example": {
+            "defaultValue": "Green",
+            "dropDownOptions": [
+              "Blue",
+              "Green",
+              "Red"
+            ],
+            "fieldDescription": "This custom field contains list of colours",
+            "fieldName": "colours",
+            "filterable": "false",
+            "type": "DROPDOWN_MULTI"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/business/public/custom-fields/update/{fieldId}",
+          "clean_path": "/v1/business/public/custom-fields/update/{fieldId}",
+          "resource_name": "Update Custom Fields",
+          "action_name": "Update",
+          "query_parameters": [],
+          "request_body_example": {
+            "defaultValue": "Green",
+            "dropDownOptions": [
+              "Blue",
+              "Green",
+              "Red"
+            ],
+            "fieldDescription": "This custom field contains list of colours",
+            "filterable": "false",
+            "isHidden": "false"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/business/public/custom-fields/get/{fieldId}?locationBizNumber={locationBizNumber}",
+          "clean_path": "/v1/business/public/custom-fields/get/{fieldId}?locationBizNumber={locationBizNumber}",
+          "resource_name": "Get Custom Fields",
+          "action_name": "Get",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/business/public/custom-fields/getList?locationBizNumber={locationBizNumber}",
+          "clean_path": "/v1/business/public/custom-fields/getList?locationBizNumber={locationBizNumber}",
+          "resource_name": "Get Custom Fields List",
+          "action_name": "POST",
+          "query_parameters": [],
+          "request_body_example": {
+            "page": 0,
+            "size": 50,
+            "searchStr": "colours",
+            "sortBy": "fieldDescription",
+            "orderBy": "asc"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/business/public/custom-fields/delete/{fieldId}",
+          "clean_path": "/v1/business/public/custom-fields/delete/{fieldId}",
+          "resource_name": "Delete Custom Fields",
+          "action_name": "Delete",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/business/public/custom-fields/associate",
+          "clean_path": "/v1/business/public/custom-fields/associate",
+          "resource_name": "Associate Custom Fields",
+          "action_name": "Associate",
+          "query_parameters": [],
+          "request_body_example": {
+            "businessNumber": 1234567890,
+            "fieldId": 376,
+            "fieldValue": "Green"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/business/public/card",
+          "clean_path": "/v1/business/public/card",
+          "resource_name": "Create Custom card",
+          "action_name": "Create Custom card",
+          "query_parameters": [],
+          "request_body_example": {
+            "clickURL": "",
+            "description": "custom card test",
+            "imagePosition": 1,
+            "imageURL": "https://d1py4eyp5hehj0.cloudfront.net/upload/1670003/1759138378356/image12.png",
+            "isPinOnTop": 1,
+            "isVisible": 0,
+            "title": "AKJ test"
+          },
+          "response_status": 200
+        }
+      ]
+    },
+    "User": {
+      "endpoint_count": 5,
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/user/signup/v2",
+          "clean_path": "/v1/user/signup/v2",
+          "resource_name": "Signup",
+          "action_name": "Create User",
+          "query_parameters": [],
+          "request_body_example": {
+            "firstName": "Rhonda",
+            "lastName": "Spears",
+            "userEmailId": "rhonda.spears@example.com",
+            "phone": "408-xxx-xxxx",
+            "userRole": "owner",
+            "sendInvite": true
+          },
+          "response_status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/user/updateUser{?userEmailId,entUser}",
+          "clean_path": "/v1/user/updateUser",
+          "resource_name": "Update User",
+          "action_name": "Update User",
+          "query_parameters": [
+            "userEmailId",
+            "entUser"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/user/remove{?bid,email}",
+          "clean_path": "/v1/user/remove",
+          "resource_name": "Delete",
+          "action_name": "Delete a user",
+          "query_parameters": [
+            "bid",
+            "email"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/user/forgotpassword{?email}",
+          "clean_path": "/v1/user/forgotpassword",
+          "resource_name": "Password",
+          "action_name": "Forgot Password",
+          "query_parameters": [
+            "email"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/user/details{?email}",
+          "clean_path": "/v1/user/details",
+          "resource_name": "Get",
+          "action_name": "Get details of a user",
+          "query_parameters": [
+            "email"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        }
+      ]
+    },
+    "Reviews": {
+      "endpoint_count": 9,
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/review/businessId/{businessId}{?sindex,count,includeNonAggregatedReviews}",
+          "clean_path": "/v1/review/businessId/{businessId}",
+          "resource_name": "Get",
+          "action_name": "Get Reviews",
+          "query_parameters": [
+            "sindex",
+            "count",
+            "includeNonAggregatedReviews"
+          ],
+          "request_body_example": {
+            "fromTimestamp": 1712986782000,
+            "toTimestamp": 1715578782000,
+            "updateFromDate": "04/01/2013",
+            "updateToDate": "05/3/2015",
+            "sources": [
+              "google",
+              "citysearch"
+            ],
+            "ratings": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              0
+            ],
+            "searchStr": "test string",
+            "subBusinessIds": [
+              12345678,
+              1232111,
+              1231231321
+            ],
+            "statuses": [
+              "published",
+              "parked"
+            ],
+            "allChild": "true",
+            "tags": [
+              "positive",
+              "negative"
+            ],
+            "fetchExtraParams": false,
+            "needCustomerInfo": false,
+            "fetchAssitedByDetails": true
+          },
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/review/businessid/{businessId}/summary{?statuses}",
+          "clean_path": "/v1/review/businessid/{businessId}/summary",
+          "resource_name": "Review Summary",
+          "action_name": "Get reviews summary",
+          "query_parameters": [
+            "statuses"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/review/reply/business/{businessNumber}/review/{reviewId}",
+          "clean_path": "/v1/review/reply/business/{businessNumber}/review/{reviewId}",
+          "resource_name": "Review Reply",
+          "action_name": "Post Review Reply",
+          "query_parameters": [],
+          "request_body_example": {
+            "response": "Enter Reply here",
+            "isPrivateResponse": false
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/tag{?businessId}",
+          "clean_path": "/v1/tag",
+          "resource_name": "Create Tags",
+          "action_name": "Create tags",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "tags": [
+              "positive",
+              "spam"
+            ]
+          },
+          "response_status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/tag/{tagname}{?businessId}",
+          "clean_path": "/v1/tag/{tagname}",
+          "resource_name": "Delete Tag",
+          "action_name": "Delete a tag",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/tag/all{?businessId}",
+          "clean_path": "/v1/tag/all",
+          "resource_name": "Fetch Tags",
+          "action_name": "Get all tags",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/tag/add/review{?bid,tag}",
+          "clean_path": "/v1/tag/add/review",
+          "resource_name": "Search reviews and assign tags",
+          "action_name": "Assign tags to filtered reviews",
+          "query_parameters": [
+            "bid",
+            "tag"
+          ],
+          "request_body_example": {
+            "reviewIds": [
+              "3901784402334",
+              "3901744402337",
+              "3902344402875"
+            ],
+            "fromDate": "04/01/2013",
+            "toDate": "05/3/2015",
+            "updateFromDate": "04/01/2013",
+            "updateToDate": "05/3/2015",
+            "sources": [
+              "google",
+              "citysearch"
+            ],
+            "ratings": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              0
+            ],
+            "keywords": [
+              "water"
+            ],
+            "searchStr": "Awesome",
+            "subBusinessIds": [
+              134387654345,
+              134387654346,
+              13438765437
+            ]
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/tag/remove/review{?bid,tag}",
+          "clean_path": "/v1/tag/remove/review",
+          "resource_name": "Search reviews and remove tags",
+          "action_name": "Remove tags from filtered reviews",
+          "query_parameters": [
+            "bid",
+            "tag"
+          ],
+          "request_body_example": {
+            "reviewIds": [
+              3901784402334,
+              3901744402337
+            ],
+            "fromDate": "04/01/2013",
+            "toDate": "05/3/2015",
+            "updateFromDate": "04/01/2013",
+            "updateToDate": "05/3/2015",
+            "sources": [
+              "google",
+              "citysearch"
+            ],
+            "ratings": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              0
+            ],
+            "keywords": [
+              "water"
+            ],
+            "searchStr": "Awesome",
+            "subBusinessIds": [
+              134387654345,
+              134387654346,
+              13438765437
+            ]
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/tag/remove/all/review{?bid}",
+          "clean_path": "/v1/tag/remove/all/review",
+          "resource_name": "Remove tags from all reviews",
+          "action_name": "Remove particular tags from all reviews",
+          "query_parameters": [
+            "bid"
+          ],
+          "request_body_example": {
+            "tags": [
+              "happy",
+              "good",
+              "smile"
+            ]
+          },
+          "response_status": 200
+        }
+      ]
+    },
+    "Contact": {
+      "endpoint_count": 11,
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/customer-v2/external/saveCustomer{?businessId}",
+          "clean_path": "/v1/customer-v2/external/saveCustomer",
+          "resource_name": "Create or Update Contact",
+          "action_name": "Create or Update Contact",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "id": 115339282,
+            "firstName": "Michael",
+            "lastName": "Scott",
+            "email": "michael@test.com",
+            "phone": "(212) xxx-xxxx",
+            "countryCode": "US",
+            "emailOptin": true,
+            "smsOptin": true,
+            "blocked": false,
+            "businessIds": [
+              161458406365307,
+              161072537475129
+            ],
+            "tags": [
+              "Tag One",
+              "Tag Two"
+            ],
+            "customFields": [
+              {
+                "fieldName": "Company",
+                "type": "text",
+                "fieldValue": "Dunder Mifflin"
+              },
+              {
+                "fieldName": "Product",
+                "type": "text",
+                "fieldValue": "Paper"
+              }
+            ],
+            "externalId": "ABC123"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/customer-v2/external/getCustomer{?businessId}",
+          "clean_path": "/v1/customer-v2/external/getCustomer",
+          "resource_name": "Get Contact",
+          "action_name": "Get Contact",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "id": 115339282,
+            "cid": 293847172,
+            "email": "test.user@test.com",
+            "phone": "(212) xxx-xxxx"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/customer-v2/external/deleteCustomer{?businessId}",
+          "clean_path": "/v1/customer-v2/external/deleteCustomer",
+          "resource_name": "Delete Contact",
+          "action_name": "Delete Contact",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "id": 115339282,
+            "businessIds": [
+              161322681923726,
+              161322681923727
+            ]
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/customer/checkin{?bid}",
+          "clean_path": "/v1/customer/checkin",
+          "resource_name": "Check in",
+          "action_name": "Customer Checkin",
+          "query_parameters": [
+            "bid"
+          ],
+          "request_body_example": {
+            "name": "Steve Smith",
+            "emailId": "steves@abcd.com",
+            "phone": "408-xxx-xxxx",
+            "smsEnabled": 1,
+            "additionalParams": {
+              "Tag Group Name 1": "Tag Name 1",
+              "Tag Group Name 2": "Tag Name 2",
+              "location": "New York"
+            },
+            "employees": [
+              {
+                "emailId": "sshikha@abcd.com"
+              }
+            ],
+            "externalId": "ABC123"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/customer/history/{customerId}{?businessId,startDate,endDate}",
+          "clean_path": "/v1/customer/history/{customerId}",
+          "resource_name": "Activity log",
+          "action_name": "Customer activity log",
+          "query_parameters": [
+            "businessId",
+            "startDate",
+            "endDate"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/customer/id/{customerId}",
+          "clean_path": "/v1/customer/id/{customerId}",
+          "resource_name": "Delete Customer",
+          "action_name": "Customer Delete",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/customer-v2/change-permission",
+          "clean_path": "/v1/customer-v2/change-permission",
+          "resource_name": "Subscribe/Unsubscribe Customer",
+          "action_name": "Subscribe/Unsubscribe Customer",
+          "query_parameters": [],
+          "request_body_example": {
+            "permission": "both-unsubscribed",
+            "email": [
+              "test1@mail.in"
+            ],
+            "phone": [
+              "2345654326"
+            ],
+            "accountNumber": 123456789876543
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v2/customer/list{?businessId,page,size,order,sortby}",
+          "clean_path": "/v2/customer/list",
+          "resource_name": "Contacts list",
+          "action_name": "Contact",
+          "query_parameters": [
+            "businessId",
+            "page",
+            "size",
+            "order",
+            "sortby"
+          ],
+          "request_body_example": {
+            "startDate": "07/01/2019",
+            "endDate": "07/19/2019"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/contact/details{?tags,customfields}",
+          "clean_path": "/v1/contact/details",
+          "resource_name": "Customer or Lead list",
+          "action_name": "Customer or Lead list",
+          "query_parameters": [
+            "tags",
+            "customfields"
+          ],
+          "request_body_example": {
+            "sources": [
+              "api",
+              "dashboard",
+              "facebook",
+              "integration",
+              "sftp",
+              "bulkupload",
+              "webchat",
+              "crmimport",
+              "other",
+              "referral",
+              "voicecall",
+              "text",
+              "email",
+              "google"
+            ],
+            "startDateUtc": "10/01/2020",
+            "endDateUtc": "11/01/2021",
+            "contactType": "customer",
+            "businessId": 158629168202762,
+            "page": 0,
+            "size": 100
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/contactUs/{businessId}",
+          "clean_path": "/v1/contactUs/{businessId}",
+          "resource_name": "Contact Us",
+          "action_name": "Contact Us Request",
+          "query_parameters": [],
+          "request_body_example": {
+            "customerComment": "What all services do you offer?",
+            "customer": {
+              "name": "Dummy Name",
+              "emailId": "sam@gmail.com",
+              "phone": "4424242424"
+            },
+            "additionalParams": {
+              "channel": "Web",
+              "utm_campiagn": "New Year"
+            }
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/contact/{businessId}/update-feed",
+          "clean_path": "/v1/contact/{businessId}/update-feed",
+          "resource_name": "Get opt-out Contacts",
+          "action_name": "Get opt-out contact data",
+          "query_parameters": [],
+          "request_body_example": {
+            "end": 1693657040000,
+            "start": 1693570640000,
+            "subscriptionStatus": [
+              "blocked",
+              "opted-out"
+            ]
+          },
+          "response_status": 200
+        }
+      ]
+    },
+    "Contact V2": {
+      "endpoint_count": 5,
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/contact/external/preferences/saveCustomer",
+          "clean_path": "/v1/contact/external/preferences/saveCustomer",
+          "resource_name": "Upsert Contact",
+          "action_name": "Upsert Contact",
+          "query_parameters": [],
+          "request_body_example": {
+            "id": 115339282,
+            "firstName": "Michael",
+            "lastName": "Scott",
+            "email": "michael@test.com",
+            "phone": "(212) xxx-xxxx",
+            "countryCode": "US",
+            "smsOptin": true,
+            "blocked": false,
+            "businessIds": [
+              161458406365307,
+              161072537475129
+            ],
+            "tags": [
+              "Tag One",
+              "Tag Two"
+            ],
+            "customFields": [
+              {
+                "fieldName": "Company",
+                "type": "text",
+                "fieldValue": "Dunder Mifflin"
+              },
+              {
+                "fieldName": "Product",
+                "type": "text",
+                "fieldValue": "Paper"
+              }
+            ],
+            "externalId": "ABC123",
+            "emailPreferences": {
+              "marketingOptin": true,
+              "feedbackOptin": true,
+              "serviceOptin": true
+            },
+            "smsPreferences": {
+              "marketingOptin": true,
+              "feedbackOptin": true,
+              "serviceOptin": true
+            }
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/contact/external/preferences/getCustomer",
+          "clean_path": "/v1/contact/external/preferences/getCustomer",
+          "resource_name": "Retrieve Contact",
+          "action_name": "Retrieve Contact",
+          "query_parameters": [],
+          "request_body_example": {
+            "id": 115339282,
+            "cid": 293847172,
+            "email": "test.user@test.com",
+            "phone": "(212) xxx-xxxx"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/contact/external/preferences/checkin",
+          "clean_path": "/v1/contact/external/preferences/checkin",
+          "resource_name": "Customer Check in",
+          "action_name": "Customer Checkin",
+          "query_parameters": [],
+          "request_body_example": {
+            "name": "Steve Smith",
+            "emailId": "steves@abcd.com",
+            "phone": "408-xxx-xxxx",
+            "smsEnabled": 1,
+            "additionalParams": {
+              "Tag Group Name 1": "Tag Name 1",
+              "Tag Group Name 2": "Tag Name 2",
+              "location": "New York"
+            },
+            "employees": [
+              {
+                "emailId": "sshikha@abcd.com"
+              }
+            ],
+            "externalId": "ABC123",
+            "emailPreferences": {
+              "marketingOptin": true,
+              "feedbackOptin": true,
+              "serviceOptin": true
+            },
+            "smsPreferences": {
+              "marketingOptin": true,
+              "feedbackOptin": true,
+              "serviceOptin": true
+            }
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/contact/external/preferences/change-permission",
+          "clean_path": "/v1/contact/external/preferences/change-permission",
+          "resource_name": "Update Communication Preferences",
+          "action_name": "Update Communication Preferences",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/contact/external/preferences/update-feed",
+          "clean_path": "/v1/contact/external/preferences/update-feed",
+          "resource_name": "Retrieve Opted-Out Contacts",
+          "action_name": "Retrieve Opted-Out Contacts",
+          "query_parameters": [],
+          "request_body_example": {
+            "end": 1693657040000,
+            "start": 1693570640000,
+            "subscriptionStatus": [
+              "blocked",
+              "opted-out"
+            ]
+          },
+          "response_status": 200
+        }
+      ]
+    },
+    "Campaign": {
+      "endpoint_count": 2,
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/campaign/external/campaign-request-url",
+          "clean_path": "/v1/campaign/external/campaign-request-url",
+          "resource_name": "Fetch Request URL",
+          "action_name": "Fetch Request URL",
+          "query_parameters": [],
+          "request_body_example": {
+            "businessId": "100018055",
+            "customerId": 39870987,
+            "surveyId": 6102,
+            "templateId": 1133204,
+            "checkinId": 123456
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/campaign/external/default-review-sources",
+          "clean_path": "/v1/campaign/external/default-review-sources",
+          "resource_name": "Set Defaullt Review Sources",
+          "action_name": "Set Defaullt Review Sources",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        }
+      ]
+    },
+    "Aggregation": {
+      "endpoint_count": 4,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/aggregation/business/{businessId}",
+          "clean_path": "/v1/aggregation/business/{businessId}",
+          "resource_name": "Get source list",
+          "action_name": "Get all aggregation source",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/survey/reviewsites-alias{?businessId}",
+          "clean_path": "/v1/survey/reviewsites-alias",
+          "resource_name": "Get Source List-lite",
+          "action_name": "Get all aggregation source",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/aggregation/business/{business_id}",
+          "clean_path": "/v1/aggregation/business/{business_id}",
+          "resource_name": "Add Aggregation Link",
+          "action_name": "Add aggregation URL",
+          "query_parameters": [],
+          "request_body_example": {
+            "sourceAlias": "citysearch ",
+            "url": "http://www.citysearch.com/biz/maria-da-vittorio-san-francisco"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/aggregation/business/{businessID}/aggregation/{aggregationID}",
+          "clean_path": "/v1/aggregation/business/{businessID}/aggregation/{aggregationID}",
+          "resource_name": "Delete",
+          "action_name": "Delete aggregation URL",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        }
+      ]
+    },
+    "Report": {
+      "endpoint_count": 17,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/reports/smb{?bid}",
+          "clean_path": "/v1/reports/smb",
+          "resource_name": "Dashboard",
+          "action_name": "Get Dashboard data",
+          "query_parameters": [
+            "bid"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/reports/business/analytics/email{?businessId,fromDate,toDate,days,months}",
+          "clean_path": "/v1/reports/business/analytics/email",
+          "resource_name": "Review conversion report",
+          "action_name": "Get Review conversion report",
+          "query_parameters": [
+            "businessId",
+            "fromDate",
+            "toDate",
+            "days",
+            "months"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/reports/review/analytic/time{?businessId,sortby,sorder}",
+          "clean_path": "/v1/reports/review/analytic/time",
+          "resource_name": "Review and rating over time",
+          "action_name": "Review and rating over time Report",
+          "query_parameters": [
+            "businessId",
+            "sortby",
+            "sorder"
+          ],
+          "request_body_example": {
+            "sourceAliases": [
+              "citysearch ",
+              "google"
+            ],
+            "businessNumbers": [
+              "943967608",
+              "943476803"
+            ],
+            "days": 12
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/reports/rating/location{?businessId,sortby,sorder}",
+          "clean_path": "/v1/reports/rating/location",
+          "resource_name": "Reviews & Rating By Location",
+          "action_name": "Reviews & Rating By Location Report",
+          "query_parameters": [
+            "businessId",
+            "sortby",
+            "sorder"
+          ],
+          "request_body_example": {
+            "sourceAliases": [
+              "citysearch ",
+              "google"
+            ],
+            "businessNumbers": [
+              "943967608",
+              "943476803"
+            ],
+            "months": 12
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/review/report/count-by-rating/{BusinessId}",
+          "clean_path": "/v1/review/report/count-by-rating/{BusinessId}",
+          "resource_name": "Review Count & Rating",
+          "action_name": "Review Count & Rating",
+          "query_parameters": [],
+          "request_body_example": {
+            "businessNumbers": [
+              145308764185002,
+              145308769721320
+            ],
+            "sourceAlias": [
+              "google",
+              "citysearch"
+            ],
+            "fromDate": "04/01/2013",
+            "toDate": "05/3/2015"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/review/report/count-by-rating/employee/{BusinessId}",
+          "clean_path": "/v1/review/report/count-by-rating/employee/{BusinessId}",
+          "resource_name": "Review Count & Rating By Employee",
+          "action_name": "Review Count & Rating By Employee",
+          "query_parameters": [],
+          "request_body_example": {
+            "businessNumbers": [
+              145308764185002,
+              145308769721320
+            ],
+            "sourceAlias": [
+              "google",
+              "citysearch"
+            ],
+            "employees": [
+              {
+                "firstName": "David",
+                "lastName": "Wood",
+                "phone": "4424242424"
+              }
+            ],
+            "fromDate": "04/01/2013",
+            "toDate": "05/3/2015"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/keywords/opmetric/location{?businessId}",
+          "clean_path": "/v1/keywords/opmetric/location",
+          "resource_name": "Insights Category Report by location",
+          "action_name": "Insights Category Report by location report",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "startDate": "04/01/2013",
+            "endDate": "05/3/2015",
+            "reviewSites": [
+              "2",
+              "110",
+              "1",
+              "100",
+              "3",
+              "303",
+              "6",
+              "84",
+              "33",
+              "202",
+              "25",
+              "21",
+              "4",
+              "5",
+              "63"
+            ],
+            "businessNumbers": [
+              "9489687712",
+              "2136910876"
+            ]
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v2/competitive/ranking{?businessId}",
+          "clean_path": "/v2/competitive/ranking",
+          "resource_name": "Competitive Ranking",
+          "action_name": "Competitive Ranking Report",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "startDate": "10/08/2019",
+            "endDate": "01/15/2020",
+            "reviewSites": [
+              "2",
+              "110"
+            ]
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/reports/nps/time/elst{?businessId}",
+          "clean_path": "/v1/reports/nps/time/elst",
+          "resource_name": "NPS Over time",
+          "action_name": "NPS Over time Report",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "startDate": "10/08/2019",
+            "endDate": "01/15/2020",
+            "reviewSites": [
+              "2",
+              "110"
+            ]
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/reports/nps/location/elst{?businessId}",
+          "clean_path": "/v1/reports/nps/location/elst",
+          "resource_name": "NPS By Location",
+          "action_name": "NPS By Location Report",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "startDate": "10/08/2019",
+            "endDate": "01/15/2020",
+            "reviewSites": [
+              "2",
+              "110"
+            ],
+            "businessNumbers": [
+              "9489676910876",
+              "9434065498803"
+            ]
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/reports/count/reviewsite{?businessId}",
+          "clean_path": "/v1/reports/count/reviewsite",
+          "resource_name": "Review By Source",
+          "action_name": "Review By Source Report",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "sourceAliases": [
+              "citysearch ",
+              "google"
+            ],
+            "businessNumbers": [
+              "943967608",
+              "943476803"
+            ],
+            "months": 12
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/reports/count/visitors{?businessId}",
+          "clean_path": "/v1/reports/count/visitors",
+          "resource_name": "Visitor report",
+          "action_name": "Visitor report",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "sourceAliases": [
+              "citysearch ",
+              "google"
+            ],
+            "businessNumbers": [
+              "943967608",
+              "943476803"
+            ],
+            "months": 12
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/reports/usage{?reportType,sindex,count,business_id}",
+          "clean_path": "/v1/reports/usage",
+          "resource_name": "Usage report",
+          "action_name": "Usage report",
+          "query_parameters": [
+            "reportType",
+            "sindex",
+            "count",
+            "business_id"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/review/report/response-rate/time/rate-over-time",
+          "clean_path": "/v1/review/report/response-rate/time/rate-over-time",
+          "resource_name": "Review Response Rate Over Time",
+          "action_name": "Review Response Rate Over Time",
+          "query_parameters": [],
+          "request_body_example": {
+            "reviewSites": [
+              2,
+              1,
+              110,
+              100
+            ],
+            "ratings": [
+              "0",
+              "1",
+              "3",
+              "4",
+              "5"
+            ],
+            "businessNumbers": [
+              172957184851864,
+              174436684666401
+            ],
+            "startDate": "02/25/2025",
+            "endDate": "02/01/2026",
+            "comparisonFilter": {
+              "startDate": "01/01/2025",
+              "endDate": "01/10/2025"
+            }
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/review/report/response-rate/by-location/overview{?order,sortBy,startIndex,size}",
+          "clean_path": "/v1/review/report/response-rate/by-location/overview",
+          "resource_name": "Review Response Rate By Location Overview",
+          "action_name": "Review Response Rate By Location Overview",
+          "query_parameters": [
+            "order",
+            "sortBy",
+            "startIndex",
+            "size"
+          ],
+          "request_body_example": {
+            "reviewSites": [
+              2,
+              1,
+              110,
+              100
+            ],
+            "ratings": [
+              "0",
+              "1",
+              "3",
+              "4",
+              "5"
+            ],
+            "businessNumbers": [
+              172957184851864,
+              174436684666401
+            ],
+            "startDate": "02/25/2025",
+            "endDate": "02/01/2026",
+            "comparisonFilter": {
+              "startDate": "01/01/2025",
+              "endDate": "01/10/2025"
+            }
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/review/report/avg-response-time/by-location{?order,sortBy,startIndex,size}",
+          "clean_path": "/v1/review/report/avg-response-time/by-location",
+          "resource_name": "Average Response Time By Location",
+          "action_name": "Average Response Time By Location",
+          "query_parameters": [
+            "order",
+            "sortBy",
+            "startIndex",
+            "size"
+          ],
+          "request_body_example": {
+            "reviewSites": [
+              2,
+              1,
+              110,
+              100
+            ],
+            "ratings": [
+              "0",
+              "1",
+              "3",
+              "4",
+              "5"
+            ],
+            "businessNumbers": [
+              172957184851864,
+              174436684666401
+            ],
+            "startDate": "02/25/2025",
+            "endDate": "02/01/2026",
+            "comparisonFilter": {
+              "startDate": "01/01/2025",
+              "endDate": "01/10/2025"
+            }
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/review/report/avg-response-time/time",
+          "clean_path": "/v1/review/report/avg-response-time/time",
+          "resource_name": "Average Response Time Over Time",
+          "action_name": "Average Response Time Over Time",
+          "query_parameters": [],
+          "request_body_example": {
+            "reviewSites": [
+              2,
+              1,
+              110,
+              100
+            ],
+            "ratings": [
+              "0",
+              "1",
+              "3",
+              "4",
+              "5"
+            ],
+            "businessNumbers": [
+              172957184851864,
+              174436684666401
+            ],
+            "startDate": "02/25/2025",
+            "endDate": "02/01/2026",
+            "comparisonFilter": {
+              "startDate": "01/01/2025",
+              "endDate": "01/10/2025"
+            }
+          },
+          "response_status": 200
+        }
+      ]
+    },
+    "Survey": {
+      "endpoint_count": 6,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/survey/{survey_id}{?businessId,lang}",
+          "clean_path": "/v1/survey/{survey_id}",
+          "resource_name": "Get",
+          "action_name": "Get Survey",
+          "query_parameters": [
+            "businessId",
+            "lang"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/survey/{survey_id}/submit{?businessId}",
+          "clean_path": "/v1/survey/{survey_id}/submit",
+          "resource_name": "Submit",
+          "action_name": "Post a survey response",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "surveyId": 535,
+            "logoUrl": "https://d2xt3xymj142xp.cloudfront.net/145301531829695/logo%2F57db1409813c70.82884191.png",
+            "name": "JetBlue Customer Satisfaction Survey",
+            "status": "new",
+            "created": 1484941995000,
+            "lastModified": 1484941995000,
+            "responses": 0,
+            "questionCount": 4,
+            "pages": [
+              {
+                "name": "Introduction",
+                "id": 2316,
+                "order": 0,
+                "showQuestionNumbers": 1,
+                "visible": false,
+                "questions": [
+                  {
+                    "title": "Thank you for traveling with JetBlue Airways! We\u2019d love to hear about your recent trip with us.  Your feedback will help us improve the way we serve you",
+                    "name": "Question name",
+                    "showQuestionNumbers": 1,
+                    "id": 10315,
+                    "skipQuestion": false,
+                    "displayQuestion": false,
+                    "minimumValue": 0,
+                    "maximumValue": 0,
+                    "order": 0,
+                    "visible": true,
+                    "isRequired": true,
+                    "type": "label",
+                    "reactElementId": 493,
+                    "value": [],
+                    "choices": [],
+                    "rows": [],
+                    "skipLogic": [],
+                    "displayLogic": []
+                  },
+                  {
+                    "title": "How was your trip today",
+                    "name": "Question name",
+                    "showQuestionNumbers": 1,
+                    "id": 10314,
+                    "skipQuestion": false,
+                    "displayQuestion": false,
+                    "minimumValue": 0,
+                    "maximumValue": 0,
+                    "order": 1,
+                    "visible": true,
+                    "isRequired": true,
+                    "type": "radio",
+                    "reactElementId": 840,
+                    "value": [
+                      "22856"
+                    ],
+                    "choices": [
+                      {
+                        "id": 22854,
+                        "title": "Satified",
+                        "order": 0
+                      },
+                      {
+                        "id": 22856,
+                        "title": "Needs Improvement",
+                        "order": 1
+                      },
+                      {
+                        "id": 22855,
+                        "title": "Dissatiffied",
+                        "order": 2
+                      }
+                    ],
+                    "rows": [],
+                    "skipLogic": [],
+                    "displayLogic": []
+                  },
+                  {
+                    "title": "Please rate us based on your experience",
+                    "name": "Question name",
+                    "showQuestionNumbers": 1,
+                    "id": 10316,
+                    "skipQuestion": false,
+                    "displayQuestion": false,
+                    "maximumRateDescription": "Excellent",
+                    "minimumRateDescription": "Poor",
+                    "minimumValue": 1,
+                    "maximumValue": 10,
+                    "order": 2,
+                    "visible": true,
+                    "isRequired": true,
+                    "type": "rating",
+                    "reactElementId": 101,
+                    "value": [
+                      "9"
+                    ],
+                    "choices": [],
+                    "rows": [],
+                    "skipLogic": [],
+                    "displayLogic": []
+                  },
+                  {
+                    "title": "Thanks for your feedback! Please let us know how we can serve you better",
+                    "name": "Question name",
+                    "showQuestionNumbers": 1,
+                    "id": 10317,
+                    "skipQuestion": false,
+                    "displayQuestion": false,
+                    "minimumValue": 0,
+                    "maximumValue": 0,
+                    "order": 3,
+                    "visible": true,
+                    "isRequired": true,
+                    "type": "textarea",
+                    "reactElementId": 813,
+                    "value": [
+                      "I'm happy with the service! Wi-Fi can be better"
+                    ],
+                    "choices": [],
+                    "rows": [],
+                    "skipLogic": [],
+                    "displayLogic": []
+                  }
+                ]
+              }
+            ],
+            "businessId": 145301531829695,
+            "isComplete": 1
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/survey/ext/list/responses/{survey_id}{?businessNumber,page,size,sortby,sorder,includeTicketId}",
+          "clean_path": "/v1/survey/ext/list/responses/{survey_id}",
+          "resource_name": "List Responses",
+          "action_name": "List Responses for a Survey",
+          "query_parameters": [
+            "businessNumber",
+            "page",
+            "size",
+            "sortby",
+            "sorder",
+            "includeTicketId"
+          ],
+          "request_body_example": {
+            "startDate": "07/03/2018 06:30:00",
+            "endDate": "07/23/2018 06:45:00"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/survey/business/{business_id}/all{?sortby,sorder,searchStr}",
+          "clean_path": "/v1/survey/business/{business_id}/all",
+          "resource_name": "Get All",
+          "action_name": "Get All Surveys",
+          "query_parameters": [
+            "sortby",
+            "sorder",
+            "searchStr"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/survey/external/create/{businessId}",
+          "clean_path": "/v1/survey/external/create/{businessId}",
+          "resource_name": "Create Survey",
+          "action_name": "Create Survey",
+          "query_parameters": [],
+          "request_body_example": {
+            "surveyName": "Experience Survey",
+            "thankYouMessage": "Thank you for taking the survey!",
+            "surveyType": "traditional",
+            "ownerEmailId": "testmail@gmail.com",
+            "pages": [
+              {
+                "questions": [
+                  {
+                    "title": "Text1",
+                    "type": "text"
+                  },
+                  {
+                    "title": "Paragraph",
+                    "type": "textarea"
+                  }
+                ]
+              },
+              {
+                "title": "Page 2-optional",
+                "questions": [
+                  {
+                    "title": "Questionnumber1",
+                    "type": "checkbox",
+                    "required": true,
+                    "choices": [
+                      "Choice 1",
+                      "Choice 2",
+                      "Choice 3"
+                    ]
+                  },
+                  {
+                    "title": "Q2",
+                    "type": "dropdown",
+                    "choices": [
+                      "Dropdown 1",
+                      "Dropdown 2",
+                      "Dropdown 3"
+                    ]
+                  },
+                  {
+                    "title": "ratingQn",
+                    "type": "rating",
+                    "minLabel": "Strongly Disagree",
+                    "maxLabel": "Strongly Agree",
+                    "maxValue": 10
+                  }
+                ]
+              },
+              {
+                "questions": [
+                  {
+                    "title": "P3-Q1-Radio",
+                    "type": "radio",
+                    "choices": [
+                      "radio 1",
+                      "radio 2",
+                      "radio 3"
+                    ]
+                  },
+                  {
+                    "title": "npsQn",
+                    "type": "nps",
+                    "minLabel": "Strongly Disagree"
+                  }
+                ]
+              },
+              {
+                "questions": [
+                  {
+                    "title": "Datetime question",
+                    "type": "datetime",
+                    "required": true,
+                    "showTime": true,
+                    "showDate": true,
+                    "interval": 60,
+                    "minValue": "12",
+                    "maxValue": "36"
+                  },
+                  {
+                    "title": "Please enter your contact information",
+                    "type": "contact",
+                    "required": true,
+                    "contactRows": [
+                      {
+                        "required": true,
+                        "title": "First name",
+                        "type": "text"
+                      },
+                      {
+                        "required": true,
+                        "title": "Email",
+                        "type": "email"
+                      },
+                      {
+                        "required": true,
+                        "title": "Phone",
+                        "type": "phone"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "title": "Page 4",
+                "questions": [
+                  {
+                    "title": "P4-Q1",
+                    "type": "matrixrating",
+                    "minLabel": "Strongly Disagree",
+                    "maxLabel": "Strongly Agree",
+                    "maxValue": 5,
+                    "rows": [
+                      "Row label 1",
+                      "Row label 2"
+                    ]
+                  },
+                  {
+                    "title": "P4-Q2",
+                    "type": "matrixradio",
+                    "required": true,
+                    "choices": [
+                      "c1",
+                      "c2",
+                      "c3"
+                    ],
+                    "rows": [
+                      "Row 1",
+                      "Row2"
+                    ]
+                  },
+                  {
+                    "title": "p4-Q3",
+                    "type": "matrixdropdown",
+                    "required": true,
+                    "choices": [
+                      "c1",
+                      "c2",
+                      "c3"
+                    ],
+                    "rows": [
+                      "Row label 1",
+                      "Row label 2"
+                    ]
+                  },
+                  {
+                    "title": "Label type ques",
+                    "type": "label"
+                  }
+                ]
+              },
+              {
+                "questions": [
+                  {
+                    "title": "please review us on one of these sites",
+                    "type": "review",
+                    "required": true,
+                    "contactUsMessage": "ContactUs test message",
+                    "reviewSources": [
+                      "Google",
+                      "Facebook",
+                      "CitySearch"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/survey/{surveyId}/settings/update{?businessId}",
+          "clean_path": "/v1/survey/{surveyId}/settings/update",
+          "resource_name": "Update Settings",
+          "action_name": "Update Survey Settings",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "surveySettings": {
+              "showSurveyTitle": false,
+              "showQuestionNumber": false,
+              "showProgressBar": false,
+              "progressbarPosition": "Bottom",
+              "showLogo": "ON",
+              "showTitle": "CUSTOM",
+              "customTitle": "Welcome to Tennessee!",
+              "themeColor": "#1976d2",
+              "themeTextColor": "#ffffff",
+              "subject": "Thank you for taking the survey",
+              "message": "Hi , \nThank you for taking the time to give your inputs on the survey.",
+              "signature": "Sincerely, \nBMW_Survey \n",
+              "enableThankyouEmail": true
+            },
+            "accessControl": {
+              "userAccessList": [
+                {
+                  "userEmail": "abc@test.com",
+                  "role": "viewer"
+                },
+                {
+                  "userEmail": "def@test.com",
+                  "delete": true
+                }
+              ],
+              "surveyAccess": {
+                "role": "editor"
+              }
+            }
+          },
+          "response_status": 200
+        }
+      ]
+    },
+    "Business Media": {
+      "endpoint_count": 4,
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/business/{businessNumber}/upload/media",
+          "clean_path": "/v1/business/{businessNumber}/upload/media",
+          "resource_name": "Add Media",
+          "action_name": "Add Media",
+          "query_parameters": [],
+          "request_body_example": {
+            "media": [
+              {
+                "url": "https://images.pexels.com/photos/12128533/pexels-photo-12128533.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                "mediaCategory": "TEAMS",
+                "description": "Image of the team",
+                "mediaFormat": "PHOTO"
+              },
+              {
+                "url": "https://videos.pexels.com/video/123123/pexelsvideo-12323.mp4",
+                "mediaCategory": "ADDITIONAL",
+                "description": "Introductory video",
+                "mediaFormat": "VIDEO"
+              }
+            ]
+          },
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/business/{businessNumber}/media/get",
+          "clean_path": "/v1/business/{businessNumber}/media/get",
+          "resource_name": "Get Media",
+          "action_name": "Get Media",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/business/{businessNumber}/update/media/{mediaId}",
+          "clean_path": "/v1/business/{businessNumber}/update/media/{mediaId}",
+          "resource_name": "Update Media",
+          "action_name": "Update Media",
+          "query_parameters": [],
+          "request_body_example": {
+            "mediaCategory": "INTERIOR"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/business/{businessNumber}/media/delete",
+          "clean_path": "/v1/business/{businessNumber}/media/delete",
+          "resource_name": "Delete Media",
+          "action_name": "Delete Media",
+          "query_parameters": [],
+          "request_body_example": {
+            "mediaIds": [
+              "987654321123",
+              "7654321123"
+            ]
+          },
+          "response_status": 200
+        }
+      ]
+    },
+    "Social": {
+      "endpoint_count": 6,
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/social/{accountNumber}/schedule",
+          "clean_path": "/v1/social/{accountNumber}/schedule",
+          "resource_name": "Schedule Social Post",
+          "action_name": "Schedule Social Post",
+          "query_parameters": [],
+          "request_body_example": {
+            "text": "Check out the latest collection",
+            "socialSite": "GOOGLEMYBUSINESS",
+            "subBusinessNumbers": [
+              123456780,
+              123456781
+            ],
+            "scheduleTimestamp": 1677759962528,
+            "media": [
+              {
+                "type": "IMAGE",
+                "mediaUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/Google_Logo.png"
+              },
+              {
+                "type": "IMAGE",
+                "mediaUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/Google_Logo.png"
+              }
+            ],
+            "additionalMetaData": {
+              "callToActionType": "LEARN_MORE",
+              "callToActionUrl": "https://app.birdeye.com/"
+            }
+          },
+          "response_status": 401
+        },
+        {
+          "method": "POST",
+          "path": "/v1/social/post/public/scheduled/edit/{accountNumber}",
+          "clean_path": "/v1/social/post/public/scheduled/edit/{accountNumber}",
+          "resource_name": "Edit scheduled Social Post",
+          "action_name": "Edit Scheduled Social Post",
+          "query_parameters": [],
+          "request_body_example": {
+            "trackingId": "4ece211b82162d1101d2d82a24876a92",
+            "text": "Check out the latest collection",
+            "socialSite": "GOOGLEMYBUSINESS",
+            "subBusinessNumbers": [
+              123456780,
+              123456781
+            ],
+            "scheduleTimestamp": 1677759962528,
+            "media": [
+              {
+                "type": "IMAGE",
+                "mediaUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/Google_Logo.png"
+              },
+              {
+                "type": "IMAGE",
+                "mediaUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/Google_Logo.png"
+              }
+            ],
+            "additionalMetaData": {
+              "callToActionType": "LEARN_MORE",
+              "callToActionUrl": "https://app.birdeye.com/"
+            }
+          },
+          "response_status": 401
+        },
+        {
+          "method": "POST",
+          "path": "/v1/social/post/public/published/edit/{accountNumber}",
+          "clean_path": "/v1/social/post/public/published/edit/{accountNumber}",
+          "resource_name": "Edit published social Post",
+          "action_name": "Edit Published social Post",
+          "query_parameters": [],
+          "request_body_example": {
+            "trackingId": "4ece211b82162d1101d2d82a24876a92",
+            "text": "Check out the latest collection",
+            "socialSite": "GOOGLEMYBUSINESS",
+            "subBusinessNumbers": [
+              123456780,
+              123456781
+            ]
+          },
+          "response_status": 401
+        },
+        {
+          "method": "POST",
+          "path": "/v1/social/post/public/delete/{accountNumber}",
+          "clean_path": "/v1/social/post/public/delete/{accountNumber}",
+          "resource_name": "Delete public social Post",
+          "action_name": "Delete public social Post",
+          "query_parameters": [],
+          "request_body_example": {
+            "trackingId": "4ece211b82162d1101d2d82a24876a92",
+            "subBusinessNumbers": [
+              123456780,
+              123456781
+            ]
+          },
+          "response_status": 401
+        },
+        {
+          "method": "GET",
+          "path": "/v1/social/{accountNumber}/post/track/{trackingId}",
+          "clean_path": "/v1/social/{accountNumber}/post/track/{trackingId}",
+          "resource_name": "Track Social Post",
+          "action_name": "Track Social Post",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/social/open-url/performance/report",
+          "clean_path": "/v1/social/open-url/performance/report",
+          "resource_name": "Social Open URL Performance Report",
+          "action_name": "Social Open URL Performance Report",
+          "query_parameters": [],
+          "request_body_example": {
+            "startDate": "02/03/2021",
+            "endDate": "02/10/2026",
+            "sourceNames": [
+              "Instagram",
+              "Tiktok",
+              "Facebook",
+              "Linkedin"
+            ],
+            "businessNumbers": [],
+            "comparisonFilter": {
+              "startDate": "01/01/2020",
+              "endDate": "01/10/2020"
+            },
+            "page": 1,
+            "size": 50
+          },
+          "response_status": 200
+        }
+      ]
+    },
+    "Employee": {
+      "endpoint_count": 1,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/employee/{businessId}",
+          "clean_path": "/v1/employee/{businessId}",
+          "resource_name": "Get",
+          "action_name": "Get details of Employees",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        }
+      ]
+    },
+    "Conversation": {
+      "endpoint_count": 1,
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/messenger/export",
+          "clean_path": "/v1/messenger/export",
+          "resource_name": "List Conversations",
+          "action_name": "List Conversations",
+          "query_parameters": [],
+          "request_body_example": {
+            "businessNumber": "755009344",
+            "apiKey": "abcdefgh",
+            "startDate": "04/06/2020",
+            "endDate": "05/30/2020",
+            "offset": "0",
+            "size": "100",
+            "contact": {
+              "phone": "(650)492-3456",
+              "email": "abc@test.com"
+            },
+            "excludeCampaignMessages": 1
+          },
+          "response_status": 200
+        }
+      ]
+    },
+    "Subscription": {
+      "endpoint_count": 2,
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/subscriptions/subscribe{?businessId}",
+          "clean_path": "/v1/subscriptions/subscribe",
+          "resource_name": "Subscribe",
+          "action_name": "Create subscription",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "webhookUrl": "https://webhook.site/2036c967-0174-4604-8b38-8d5493ed6d65",
+            "emails": [
+              "test@xyz.com"
+            ],
+            "eventName": "APPOINTMENT_BOOKED",
+            "auth": {
+              "username": "testUser",
+              "password": "userpassword"
+            }
+          },
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/subscriptions/unsubscribe/{subscriptionId}{?businessId}",
+          "clean_path": "/v1/subscriptions/unsubscribe/{subscriptionId}",
+          "resource_name": "Unsubscribe",
+          "action_name": "Unsubscribe subscription",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        }
+      ]
+    },
+    "Webhook": {
+      "endpoint_count": 2,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/messenger/webhook/event",
+          "clean_path": "/v1/messenger/webhook/event",
+          "resource_name": "List webhook events",
+          "action_name": "Get events",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/messenger/subscribe/webhook/event",
+          "clean_path": "/v1/messenger/subscribe/webhook/event",
+          "resource_name": "Create webhook subscription",
+          "action_name": "Create webhook subscription",
+          "query_parameters": [],
+          "request_body_example": {
+            "businessNumber": "755009344",
+            "apiKey": "92bcd6e0-c102-43fd-8a67-1a7be5258451",
+            "events": [
+              "conversation.created",
+              "conversation.updated",
+              "message.added",
+              "message.closed"
+            ],
+            "endpoint": "https://webhook.site/0c27e14d-f833-4589-b201-86b41a651464"
+          },
+          "response_status": 200
+        }
+      ]
+    },
+    "Competitor": {
+      "endpoint_count": 10,
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v1/business/{EnterpriseBusinessNumber}/child{?isCompetitor}",
+          "clean_path": "/v1/business/{EnterpriseBusinessNumber}/child",
+          "resource_name": "Competitor of Enterprise Business",
+          "action_name": "Get Competitor Business",
+          "query_parameters": [
+            "isCompetitor"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/business/{EnterpriseCompetitorBusinessId}/child{?isCompetitor}",
+          "clean_path": "/v1/business/{EnterpriseCompetitorBusinessId}/child",
+          "resource_name": "Child Business of Competitor",
+          "action_name": "Get Competitor Child Business",
+          "query_parameters": [
+            "isCompetitor"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/business/{businessId}/competitors",
+          "clean_path": "/v1/business/{businessId}/competitors",
+          "resource_name": "Get Competitors",
+          "action_name": "Get Business Competitors",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/signup/competitor/{businessNumber}",
+          "clean_path": "/v1/signup/competitor/{businessNumber}",
+          "resource_name": "Create Competitor Enterprise",
+          "action_name": "Create New Competitor Enterprise",
+          "query_parameters": [],
+          "request_body_example": {
+            "businessName": "Location_compca",
+            "userEmailId": "ron@test.com",
+            "countryCode": "CA",
+            "phone": "408-234-5272",
+            "zip": "95035",
+            "competitorId": 100037693,
+            "type": "Product"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/signup/competitor/{businessId}",
+          "clean_path": "/v1/signup/competitor/{businessId}",
+          "resource_name": "Create Child Business",
+          "action_name": "Create New Child Business in Competitor Enterprise",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/aggregation/competitor/{compAccountId}/{businessNumber}",
+          "clean_path": "/v1/aggregation/competitor/{compAccountId}/{businessNumber}",
+          "resource_name": "Add Aggregation Link",
+          "action_name": "Add new Competitor Aggregation URL",
+          "query_parameters": [],
+          "request_body_example": {
+            "sourceAlias": "citysearch ",
+            "url": "http://www.citysearch.com/biz/maria-da-vittorio-san-francisco"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/review/businessId/{CompetitorEnterpriseBusinessId}{?sindex,count,isCompetitor}",
+          "clean_path": "/v1/review/businessId/{CompetitorEnterpriseBusinessId}",
+          "resource_name": "Get Competitor Review",
+          "action_name": "Get Competitor Reviews",
+          "query_parameters": [
+            "sindex",
+            "count",
+            "isCompetitor"
+          ],
+          "request_body_example": {
+            "fromDate": "04/01/2013",
+            "toDate": "05/3/2015",
+            "updateFromDate": "04/01/2013",
+            "updateToDate": "05/3/2015",
+            "sources": [
+              "google",
+              "citysearch"
+            ],
+            "ratings": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              0
+            ],
+            "searchStr": "test string",
+            "subBusinessIds": [
+              145308764185002,
+              145308769721320,
+              145308702026610
+            ],
+            "statuses": [
+              "published",
+              "parked"
+            ]
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/competitors/competitive-insight/categories/{businessNumber}",
+          "clean_path": "/v1/competitors/competitive-insight/categories/{businessNumber}",
+          "resource_name": "Competitive Insight Category",
+          "action_name": "Get Score",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/competitors/competitive-insight/themes/{businessNumber}",
+          "clean_path": "/v1/competitors/competitive-insight/themes/{businessNumber}",
+          "resource_name": "Competitive Insight Themes",
+          "action_name": "Get Theme Statistics",
+          "query_parameters": [],
+          "request_body_example": {
+            "sourceType": "review",
+            "sources": [
+              "google",
+              "citysearch"
+            ],
+            "startDate": "11/02/2020",
+            "endDate": "01/06/2021",
+            "competitors": [
+              {
+                "competitorId": 530846,
+                "compAccountIds": [
+                  162426,
+                  144352
+                ]
+              },
+              {
+                "competitorId": 720708,
+                "compAccountIds": [
+                  165432
+                ]
+              }
+            ],
+            "topThm": 25,
+            "orderBy": "occurrence",
+            "sentiment": -1
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/competitors/competitive-insight/keywords/{businessNumber}",
+          "clean_path": "/v1/competitors/competitive-insight/keywords/{businessNumber}",
+          "resource_name": "Competitive Insight Keywords",
+          "action_name": "Get Keyword Statistics",
+          "query_parameters": [],
+          "request_body_example": {
+            "sourceType": "review",
+            "sources": [
+              "google",
+              "citysearch"
+            ],
+            "startDate": "11/02/2020",
+            "endDate": "01/06/2021",
+            "competitors": [
+              {
+                "competitorId": 530846,
+                "compAccountIds": [
+                  162426,
+                  144352
+                ]
+              },
+              {
+                "competitorId": 720708,
+                "compAccountIds": [
+                  165432
+                ]
+              }
+            ],
+            "topKW": 25,
+            "topAd": 10,
+            "orderBy": "ztoa",
+            "sentiment": -1
+          },
+          "response_status": 200
+        }
+      ]
+    },
+    "Competitor AI": {
+      "endpoint_count": 2,
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/competitors/review{?startIndex,pageSize,sortOrder}",
+          "clean_path": "/v1/competitors/review",
+          "resource_name": "Retrieve Competitor Reviews",
+          "action_name": "Retrieve Competitor Reviews",
+          "query_parameters": [
+            "startIndex",
+            "pageSize",
+            "sortOrder"
+          ],
+          "request_body_example": {
+            "businessNumbers": [],
+            "fromDate": "04/01/2024",
+            "toDate": "08/03/2025",
+            "sources": [],
+            "brandIds": [],
+            "competitorLocationIds": []
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/competitors/review/metrics{?startIndex,pageSize,sortOrder}",
+          "clean_path": "/v1/competitors/review/metrics",
+          "resource_name": "Retrieve Competitor Review Metrics",
+          "action_name": "Retrieve Competitor Review metrics",
+          "query_parameters": [
+            "startIndex",
+            "pageSize",
+            "sortOrder"
+          ],
+          "request_body_example": {
+            "businessNumbers": [],
+            "fromDate": "04/01/2024",
+            "toDate": "08/03/2025",
+            "sources": [],
+            "brandIds": [],
+            "competitorLocationIds": []
+          },
+          "response_status": 200
+        }
+      ]
+    },
+    "Insight AI": {
+      "endpoint_count": 2,
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/insight/experience/scoreBenchmark",
+          "clean_path": "/v1/insight/experience/scoreBenchmark",
+          "resource_name": "Insight Experience Score Benchmark",
+          "action_name": "Get Insight Experience Score Benchmark",
+          "query_parameters": [],
+          "request_body_example": {
+            "reviewSources": [
+              "Google",
+              "Facebook",
+              "CitySearch"
+            ],
+            "ratings": [
+              "0",
+              "1",
+              "3",
+              "4",
+              "5"
+            ],
+            "businessNumbers": [
+              172957184851864,
+              174436684666401
+            ],
+            "startDate": "02/25/2025",
+            "endDate": "02/01/2026"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/insight/experience/locationInfo",
+          "clean_path": "/v1/insight/experience/locationInfo",
+          "resource_name": "Insight Experience Location Info",
+          "action_name": "Get Insight Experience Location Info",
+          "query_parameters": [],
+          "request_body_example": {
+            "reviewSources": [
+              "Google",
+              "Facebook",
+              "CitySearch"
+            ],
+            "ratings": [
+              "0",
+              "1",
+              "3",
+              "4",
+              "5"
+            ],
+            "businessNumbers": [
+              172957184851864,
+              174436684666401
+            ],
+            "startDate": "02/25/2025",
+            "endDate": "02/01/2026"
+          },
+          "response_status": 200
+        }
+      ]
+    },
+    "Google Q&A": {
+      "endpoint_count": 9,
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/qna/question/create{?businessId}",
+          "clean_path": "/v1/qna/question/create",
+          "resource_name": "Create Question",
+          "action_name": "Create Question",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "question": "Enter question here",
+            "answer": "Enter answer here"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/qna/answer/create{?businessId}",
+          "clean_path": "/v1/qna/answer/create",
+          "resource_name": "Create Answer",
+          "action_name": "Create Answer",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "questionId": 7812,
+            "answer": "Enter answer here"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/qna/question/update{?businessId}",
+          "clean_path": "/v1/qna/question/update",
+          "resource_name": "Update Question",
+          "action_name": "Update Question",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "questionId": 7812,
+            "question": "Enter question here"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/qna/answer/update{?businessId}",
+          "clean_path": "/v1/qna/answer/update",
+          "resource_name": "Update Answer",
+          "action_name": "Update Answer",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "questionId": 7812,
+            "answerId": 7813,
+            "question": "Enter answer here"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/qna/question/delete{?businessId}",
+          "clean_path": "/v1/qna/question/delete",
+          "resource_name": "Delete Question",
+          "action_name": "Delete Question",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "questionId": 7812
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/qna/answer/delete{?businessId}",
+          "clean_path": "/v1/qna/answer/delete",
+          "resource_name": "Delete Answer",
+          "action_name": "Delete Answer",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "questionId": 7812,
+            "answerId": 7813
+          },
+          "response_status": 200
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/qna/question/deleteAll{?businessId}",
+          "clean_path": "/v1/qna/question/deleteAll",
+          "resource_name": "Delete All Questions and Answers",
+          "action_name": "Delete All Questions and Answers",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "questionId": 7812,
+            "answerId": 7813
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/qna/get{?businessId}",
+          "clean_path": "/v1/qna/get",
+          "resource_name": "Get All Questions and Answers",
+          "action_name": "Get All Questions and Answers",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "startIndex": 0,
+            "pageSize": 25
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/qna/unanswered/get{?businessId}",
+          "clean_path": "/v1/qna/unanswered/get",
+          "resource_name": "Get All Unanswered Q&A",
+          "action_name": "Get All Unanswered Questions and Answers",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "startIndex": 0,
+            "pageSize": 25
+          },
+          "response_status": 200
+        }
+      ]
+    },
+    "Google Services": {
+      "endpoint_count": 6,
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/google-services/service/create{?businessId}",
+          "clean_path": "/v1/google-services/service/create",
+          "resource_name": "Create Service",
+          "action_name": "Create Service",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "name": "Customer Service",
+            "currencyCode": "USD",
+            "price": 100.5,
+            "description": "We provide 24x7 customer service",
+            "group": "Hair Care",
+            "duration": 90
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/google-services/services{?businessId,startIndex,pageSize,sortBy,sortOrder}",
+          "clean_path": "/v1/google-services/services",
+          "resource_name": "Get All Services",
+          "action_name": "Get All Services",
+          "query_parameters": [
+            "businessId",
+            "startIndex",
+            "pageSize",
+            "sortBy",
+            "sortOrder"
+          ],
+          "request_body_example": {
+            "search": "Customer Service"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/google-services/service/update{?businessId}",
+          "clean_path": "/v1/google-services/service/update",
+          "resource_name": "Update Service",
+          "action_name": "Update Service",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "serviceId": "SERV10021056",
+            "name": "Customer Service",
+            "currencyCode": "USD",
+            "price": 100.5,
+            "description": "We provide 24x7 customer service",
+            "group": "Hair Care",
+            "duration": 90
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/google-services/service/delete{?businessId}",
+          "clean_path": "/v1/google-services/service/delete",
+          "resource_name": "Delete Services",
+          "action_name": "Delete Services",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "serviceIds": [
+              "SERV10021056",
+              "SERV10021057"
+            ]
+          },
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/google-services/service/location-mapping{?businessId}",
+          "clean_path": "/v1/google-services/service/location-mapping",
+          "resource_name": "Get Location Mapping",
+          "action_name": "Get Location Mapping",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/google-services/services/location-mapping{?businessId}",
+          "clean_path": "/v1/google-services/services/location-mapping",
+          "resource_name": "Update Location Mapping",
+          "action_name": "Update Location Mapping",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "Marketing": [
+              "SERV10021056",
+              "SERV10021057"
+            ]
+          },
+          "response_status": 200
+        }
+      ]
+    },
+    "FAQ": {
+      "endpoint_count": 1,
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/quero/external/get-all-qna{?sIndex,count,order}",
+          "clean_path": "/v1/quero/external/get-all-qna",
+          "resource_name": "Get All QnA",
+          "action_name": "Get All QnA",
+          "query_parameters": [
+            "sIndex",
+            "count",
+            "order"
+          ],
+          "request_body_example": {
+            "businessNumbers": [
+              175009059995828,
+              169028735563867,
+              166609110899853,
+              164873686901155,
+              164863775654389,
+              164847076003414
+            ]
+          },
+          "response_status": 200
+        }
+      ]
+    },
+    "Listing": {
+      "endpoint_count": 15,
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/listing/fix{?b_id}",
+          "clean_path": "/v1/listing/fix",
+          "resource_name": "Fix Listing",
+          "action_name": "Fix Listing",
+          "query_parameters": [
+            "b_id"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/listing/status/location{?businessNumber}",
+          "clean_path": "/v1/listing/status/location",
+          "resource_name": "Get Location Status Report",
+          "action_name": "Get Location Status Report",
+          "query_parameters": [
+            "businessNumber"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/listing/insights{?businessId}",
+          "clean_path": "/v1/listing/insights",
+          "resource_name": "Listings Insights",
+          "action_name": "Listings Insights",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "businessNumbers": [
+              156387109031976
+            ],
+            "startDate": "2010-02-01",
+            "endDate": "2022-02-01",
+            "viewMode": [
+              "Mobile",
+              "Desktop"
+            ]
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/listing/report/{reportType}/datapoints{?businessId}",
+          "clean_path": "/v1/listing/report/{reportType}/datapoints",
+          "resource_name": "Listings Insights Datapoints",
+          "action_name": "Listings Insights Datapoints",
+          "query_parameters": [
+            "businessId"
+          ],
+          "request_body_example": {
+            "businessNumbers": [
+              156387109031976
+            ],
+            "startDate": "2010-02-01",
+            "endDate": "2022-02-01",
+            "groupByType": "year",
+            "viewMode": [
+              "Mobile",
+              "Desktop"
+            ]
+          },
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/listing/{businessNumber}/gmb-attributes-list{?categoryId,countryCode}",
+          "clean_path": "/v1/listing/{businessNumber}/gmb-attributes-list",
+          "resource_name": "Get GMB Attributes",
+          "action_name": "Get GMB Attributes",
+          "query_parameters": [
+            "categoryId",
+            "countryCode"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/listing/{businessNumber}/apple-location-attributes-list",
+          "clean_path": "/v1/listing/{businessNumber}/apple-location-attributes-list",
+          "resource_name": "Get Apple Attributes",
+          "action_name": "Get Apple Attributes",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/listing/{businessNumber}/apple-action-links",
+          "clean_path": "/v1/listing/{businessNumber}/apple-action-links",
+          "resource_name": "Get Apple Action Links",
+          "action_name": "Get Apple Action Links",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/listing/{businessNumber}/category-list{?sourceName,countryCode}",
+          "clean_path": "/v1/listing/{businessNumber}/category-list",
+          "resource_name": "Get Category List",
+          "action_name": "Get Category List",
+          "query_parameters": [
+            "sourceName",
+            "countryCode"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/listing/{businessNumber}/create",
+          "clean_path": "/v1/listing/{businessNumber}/create",
+          "resource_name": "Create Listing",
+          "action_name": "Create Listing",
+          "query_parameters": [],
+          "request_body_example": {
+            "businessInfo": {
+              "name": "Dieci Lifestyle Spa",
+              "phone": "(973) 716-0007",
+              "websiteUrl": "http://www.diecispa.org/",
+              "emailId": "example@birdeye.com",
+              "isAddressHidden": "No",
+              "isServiceAreaProvider": "No",
+              "mainBusinessDescription": "A cozy neighborhood caf\u00e9 serving freshly roasted coffee, artisan teas, and homemade pastries in a friendly atmos",
+              "serviceAreas": [
+                {
+                  "description": "Van An, Berryessa Road, San Jose, CA, USA"
+                },
+                {
+                  "description": "Santa Clara, CA, USA"
+                }
+              ],
+              "location": {
+                "address1": "90 W Mount Pleasant Ave",
+                "address2": "(btwn Preston Dr. &amp; N. Mitchell Ave.)",
+                "city": "Livingston",
+                "state": "NJ",
+                "zip": "07039",
+                "countryCode": "US"
+              }
+            },
+            "additionalInfo": {
+              "establishedYear": "2022",
+              "timezone": "America/Los_Angeles",
+              "languages": [
+                "English",
+                "Hindi"
+              ],
+              "moreHours": {
+                "Dinner": [
+                  {
+                    "day": 0,
+                    "isOpen": 0,
+                    "workingHours": [
+                      {
+                        "startHour": "",
+                        "endHour": ""
+                      }
+                    ]
+                  },
+                  {
+                    "day": 1,
+                    "isOpen": 0,
+                    "workingHours": [
+                      {
+                        "startHour": "",
+                        "endHour": ""
+                      }
+                    ]
+                  },
+                  {
+                    "day": 2,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "09:00",
+                        "endHour": "20:10"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 3,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "09:00",
+                        "endHour": "11:30"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 4,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "9:00",
+                        "endHour": "11:30"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 5,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "09:00",
+                        "endHour": "11:30"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 6,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "00:00",
+                        "endHour": "20:30"
+                      }
+                    ]
+                  }
+                ],
+                "Delivery": [
+                  {
+                    "day": 0,
+                    "isOpen": 0,
+                    "workingHours": [
+                      {
+                        "startHour": "",
+                        "endHour": ""
+                      }
+                    ]
+                  },
+                  {
+                    "day": 1,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "7:00",
+                        "endHour": "09:30"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 2,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "02:00",
+                        "endHour": "09:30"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 3,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "00:00",
+                        "endHour": "11:30"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 4,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "0:00",
+                        "endHour": "11:30"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 5,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "0:00",
+                        "endHour": "11:30"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 6,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "1:00",
+                        "endHour": "1:00"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "appleMoreHours": {
+                "Dining Hours": [
+                  {
+                    "day": 0,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "10:00",
+                        "endHour": "16:00"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 1,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "10:00",
+                        "endHour": "16:00"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 2,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "10:00",
+                        "endHour": "16:00"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 3,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "10:00",
+                        "endHour": "16:00"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 4,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "10:00",
+                        "endHour": "16:00"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 5,
+                    "isOpen": 0,
+                    "workingHours": [
+                      {
+                        "startHour": "",
+                        "endHour": ""
+                      }
+                    ]
+                  },
+                  {
+                    "day": 6,
+                    "isOpen": 0,
+                    "workingHours": [
+                      {
+                        "startHour": "",
+                        "endHour": ""
+                      }
+                    ]
+                  }
+                ]
+              },
+              "wholeWeekOperating": 0,
+              "hoursOfOperations": [
+                {
+                  "day": 0,
+                  "isOpen": 1,
+                  "workingHours": [
+                    {
+                      "startHour": "09:00",
+                      "endHour": "13:30"
+                    },
+                    {
+                      "startHour": "14:30",
+                      "endHour": "19:00"
+                    }
+                  ]
+                },
+                {
+                  "day": 1,
+                  "isOpen": 1,
+                  "workingHours": [
+                    {
+                      "startHour": "09:00",
+                      "endHour": "13:30"
+                    },
+                    {
+                      "startHour": "14:30",
+                      "endHour": "19:00"
+                    }
+                  ]
+                },
+                {
+                  "day": 2,
+                  "isOpen": 1,
+                  "workingHours": [
+                    {
+                      "startHour": "09:00",
+                      "endHour": "13:30"
+                    },
+                    {
+                      "startHour": "14:30",
+                      "endHour": "19:00"
+                    }
+                  ]
+                },
+                {
+                  "day": 3,
+                  "isOpen": 1,
+                  "workingHours": [
+                    {
+                      "startHour": "09:00",
+                      "endHour": "13:30"
+                    },
+                    {
+                      "startHour": "14:30",
+                      "endHour": "19:00"
+                    }
+                  ]
+                },
+                {
+                  "day": 4,
+                  "isOpen": 1,
+                  "workingHours": [
+                    {
+                      "startHour": "09:00",
+                      "endHour": "13:30"
+                    },
+                    {
+                      "startHour": "14:30",
+                      "endHour": "19:00"
+                    }
+                  ]
+                },
+                {
+                  "day": 5,
+                  "isOpen": 1,
+                  "workingHours": [
+                    {
+                      "startHour": "09:00",
+                      "endHour": "13:30"
+                    },
+                    {
+                      "startHour": "14:30",
+                      "endHour": "19:00"
+                    }
+                  ]
+                },
+                {
+                  "day": 6,
+                  "isOpen": 1,
+                  "workingHours": [
+                    {
+                      "startHour": "09:00",
+                      "endHour": "13:30"
+                    },
+                    {
+                      "startHour": "14:30",
+                      "endHour": "18:00"
+                    }
+                  ]
+                }
+              ],
+              "specialHours": [
+                {
+                  "specialDate": "12/31/2020",
+                  "startHour": "09:00",
+                  "endHour": "12:00",
+                  "isOpen": 0
+                },
+                {
+                  "specialDate": "01/01/2021",
+                  "startHour": "",
+                  "endHour": "",
+                  "isOpen": 1
+                }
+              ],
+              "businessStatus": "Open",
+              "reopenDate": "01/01/2021",
+              "keywords": "HairSalons,DaySpas,BeautySalon,BeautySalons,Salons, MassageTherapists",
+              "services": "BeautySalon,HairSpa",
+              "products": "LivingProofDryShampoo,KevinMurphyBlondeAngelWash",
+              "appointmentLink": "http://www.gmail.com",
+              "reservationLink": "http://www.gmail.com",
+              "menuLink": "http://www.gmail.com",
+              "orderAheadLink": "http://www.gmail.com",
+              "impressum": "Thisissampleimpressum",
+              "paymentTypes": [
+                "China Union Pay",
+                "Bitcoin",
+                "Cash Accepted",
+                "MasterCard",
+                "PayPal",
+                "Check / Cheque",
+                "Contactless Payment",
+                "Debit Card",
+                "Diners Club",
+                "JCB",
+                "Financing",
+                "Visa",
+                "American Express",
+                "Cash Only",
+                "Rupay",
+                "Credit Card",
+                "Discover"
+              ],
+              "additionalPaymentTypes": "Visa,MasterCard,AmericanExpress,DebitCards,Check",
+              "localPhoneNumber": "(973)716-0102",
+              "tollFreePhoneNumber": "",
+              "iosAppURL": "http://www.gmail.com",
+              "androidAppURL": "http://www.gmail.com"
+            },
+            "media": {
+              "logoUrl": "https://d1py4eyp5hehj0.cloudfront.net/upload/1334812/1718082646457/2816b900140211eb870e7bf4ed6bc766.png",
+              "coverImageUrl": "https://d1py4eyp5hehj0.cloudfront.net/upload/1334812/1718082720956/GustavKlimtExpectationTreeoflifeArboldelaVidaFulfilment.jpeg",
+              "gmbCover": "https://d1py4eyp5hehj0.cloudfront.net/upload/1334812/1718082807649/41cdeb014d36cb35f936152d44c4c77d.jpeg",
+              "facebookCover": "https://d1py4eyp5hehj0.cloudfront.net/upload/1334812/1718082871068/IJ8Sa5.jpeg"
+            },
+            "optOut": {
+              "gmbCoverOptOut": true,
+              "gmbLogoOptOut": true,
+              "fbCoverOptOut": false,
+              "fbLogoOptOut": false,
+              "gmbProfileOptOut": false,
+              "businessProfileOptOut": false
+            },
+            "covidInfo": {
+              "postDescription": "SampleCovidDesc",
+              "covid19SupportLink": "http://www.covidInfo.com",
+              "virtualCareLink": "http://www.covidInfo.com"
+            },
+            "bingListing": {
+              "primaryCategoryBing": "Art Restoration Service",
+              "bingDescription": "Sample Bing Description",
+              "bingCategories": [
+                "Art Restoration Service"
+              ],
+              "bingPhoneNumber": "(415) 673-0868"
+            },
+            "internalListing": {
+              "description": "ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridic ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridic",
+              "category": "Beauty",
+              "subCategories": [
+                "Eyelash Service",
+                "Nail Salons"
+              ],
+              "displayCategory": "Eyelash Service"
+            },
+            "facebookListing": {
+              "facebookDescription": "This is sample facebook description",
+              "facebookPhoneNumber": "(415) 673-0868",
+              "categories": [
+                "Science",
+                "Sports"
+              ]
+            },
+            "thirdPartyListing": {
+              "thirdPartyCategory": "Towing Service",
+              "thirdPartySubCategories": [
+                "Car Dealer",
+                "Auto Glass Shop"
+              ]
+            },
+            "gmbListing": {
+              "googleWebsiteUrl": "http://www.gmail.com",
+              "googleStoreId": "1232133",
+              "googlePhoneNumber": "(973) 716-0007",
+              "primaryCategoryGmb": "Fast Food Restaurant",
+              "googleDescription": "This is sample description for google",
+              "additionalCategories": [
+                "Snack bar"
+              ],
+              "attributes": {
+                "Accessibility": [
+                  {
+                    "attributeId": "has_wheelchair_accessible_elevator",
+                    "attributeName": "Wheelchair accessible elevator",
+                    "value": false
+                  }
+                ],
+                "Crowd": [
+                  {
+                    "attributeId": "welcomes_families",
+                    "attributeName": "Family-friendly",
+                    "value": true
+                  }
+                ]
+              },
+              "foodDelivery": "https://www.ubereats.com",
+              "foodTakeout": "https://www.ubereats.com",
+              "whatsappBusinessLink": "https://wa.me/9737160007",
+              "textMessageNumber": "973716-0007"
+            },
+            "appleListing": {
+              "primaryCategory": "health_care.dentistry.dental_clinic.dentist",
+              "appleWebsiteUrl": "https://www.apple.com",
+              "additionalCategories": [
+                "health_care.dentistry.dental_clinic.dentist.oral_surgeon"
+              ],
+              "appleLocationAttributes": {
+                "crossbusiness.accessibility_features": [
+                  {
+                    "attributeId": "accessible_elevator"
+                  }
+                ],
+                "crossbusiness.family_kids": [
+                  {
+                    "attributeId": "kidsclub"
+                  },
+                  {
+                    "attributeId": "parents_waitingarea"
+                  }
+                ]
+              },
+              "appleActionLinks": [
+                {
+                  "id": "quicklinks.schedule_appointment",
+                  "deepLinkUrl": "https://www.google.com",
+                  "appStoreUrl": "https://apps.apple.com/your_apps_store_url"
+                }
+              ],
+              "phoneNumber": "+1 201-819-7989"
+            },
+            "socialProfileURLs": {
+              "googleUrl": "http://www.google.com/123",
+              "facebookUrl": "http://www.facebook.com/123",
+              "twitterUrl": "http://www.twitter.com/123",
+              "youTubeUrl": "http://www.youtube.com/12",
+              "linkedinUrl": "http://www.linkedin.com/12",
+              "instagramUrl": "http://www.instagram.com/12",
+              "pintrestUrl": "http://www.pinterest.com/12",
+              "bbbUrl": "http://www.bbb.org/12",
+              "lendingtreeUrl": "http://www.lendingtree.com/12"
+            },
+            "healthcare": {
+              "doctorCategories": [
+                "Allergist-Immunologist > Allergy",
+                "Allergist-Immunologist > General",
+                "Addiction Medicine Specialist > General"
+              ],
+              "isProvider": true,
+              "practiceName": "General Medicine",
+              "firstName": "John",
+              "middleName": "Jack",
+              "surName": "Doe",
+              "npi": "1245319599",
+              "credentials": "MD",
+              "university": "Sample text",
+              "hospitalAffiliations": "Sample text",
+              "insurancesAccepted": "Sample text"
+            }
+          },
+          "response_status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/listing/{businessNumber}/update",
+          "clean_path": "/v1/listing/{businessNumber}/update",
+          "resource_name": "Update Listing",
+          "action_name": "Update Listing",
+          "query_parameters": [],
+          "request_body_example": {
+            "businessInfo": {
+              "name": "Dieci Lifestyle Spa",
+              "phone": "(973) 716-0007",
+              "websiteUrl": "http://www.diecispa.org/",
+              "emailId": "example@birdeye.com",
+              "isAddressHidden": "No",
+              "isServiceAreaProvider": "No",
+              "mainBusinessDescription": "A cozy neighborhood caf\u00e9 serving freshly roasted coffee, artisan teas, and homemade pastries in a friendly atmos",
+              "serviceAreas": [
+                {
+                  "description": "Van An, Berryessa Road, San Jose, CA, USA"
+                },
+                {
+                  "description": "Santa Clara, CA, USA"
+                }
+              ],
+              "location": {
+                "address1": "90 W Mount Pleasant Ave",
+                "address2": "(btwn Preston Dr. &amp; N. Mitchell Ave.)",
+                "city": "Livingston",
+                "state": "NJ",
+                "zip": "07039",
+                "countryCode": "US"
+              }
+            },
+            "additionalInfo": {
+              "establishedYear": "2022",
+              "timezone": "America/Los_Angeles",
+              "languages": [
+                "English",
+                "Hindi"
+              ],
+              "moreHours": {
+                "Dinner": [
+                  {
+                    "day": 0,
+                    "isOpen": 0,
+                    "workingHours": [
+                      {
+                        "startHour": "",
+                        "endHour": ""
+                      }
+                    ]
+                  },
+                  {
+                    "day": 1,
+                    "isOpen": 0,
+                    "workingHours": [
+                      {
+                        "startHour": "",
+                        "endHour": ""
+                      }
+                    ]
+                  },
+                  {
+                    "day": 2,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "09:00",
+                        "endHour": "20:10"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 3,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "09:00",
+                        "endHour": "11:30"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 4,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "9:00",
+                        "endHour": "11:30"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 5,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "09:00",
+                        "endHour": "11:30"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 6,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "00:00",
+                        "endHour": "20:30"
+                      }
+                    ]
+                  }
+                ],
+                "Delivery": [
+                  {
+                    "day": 0,
+                    "isOpen": 0,
+                    "workingHours": [
+                      {
+                        "startHour": "",
+                        "endHour": ""
+                      }
+                    ]
+                  },
+                  {
+                    "day": 1,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "7:00",
+                        "endHour": "09:30"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 2,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "02:00",
+                        "endHour": "09:30"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 3,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "00:00",
+                        "endHour": "11:30"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 4,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "0:00",
+                        "endHour": "11:30"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 5,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "0:00",
+                        "endHour": "11:30"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 6,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "1:00",
+                        "endHour": "1:00"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "appleMoreHours": {
+                "Dining Hours": [
+                  {
+                    "day": 0,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "10:00",
+                        "endHour": "16:00"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 1,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "10:00",
+                        "endHour": "16:00"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 2,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "10:00",
+                        "endHour": "16:00"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 3,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "10:00",
+                        "endHour": "16:00"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 4,
+                    "isOpen": 1,
+                    "workingHours": [
+                      {
+                        "startHour": "10:00",
+                        "endHour": "16:00"
+                      }
+                    ]
+                  },
+                  {
+                    "day": 5,
+                    "isOpen": 0,
+                    "workingHours": [
+                      {
+                        "startHour": "",
+                        "endHour": ""
+                      }
+                    ]
+                  },
+                  {
+                    "day": 6,
+                    "isOpen": 0,
+                    "workingHours": [
+                      {
+                        "startHour": "",
+                        "endHour": ""
+                      }
+                    ]
+                  }
+                ]
+              },
+              "wholeWeekOperating": 0,
+              "hoursOfOperations": [
+                {
+                  "day": 0,
+                  "isOpen": 1,
+                  "workingHours": [
+                    {
+                      "startHour": "09:00",
+                      "endHour": "13:30"
+                    },
+                    {
+                      "startHour": "14:30",
+                      "endHour": "19:00"
+                    }
+                  ]
+                },
+                {
+                  "day": 1,
+                  "isOpen": 1,
+                  "workingHours": [
+                    {
+                      "startHour": "09:00",
+                      "endHour": "13:30"
+                    },
+                    {
+                      "startHour": "14:30",
+                      "endHour": "19:00"
+                    }
+                  ]
+                },
+                {
+                  "day": 2,
+                  "isOpen": 1,
+                  "workingHours": [
+                    {
+                      "startHour": "09:00",
+                      "endHour": "13:30"
+                    },
+                    {
+                      "startHour": "14:30",
+                      "endHour": "19:00"
+                    }
+                  ]
+                },
+                {
+                  "day": 3,
+                  "isOpen": 1,
+                  "workingHours": [
+                    {
+                      "startHour": "09:00",
+                      "endHour": "13:30"
+                    },
+                    {
+                      "startHour": "14:30",
+                      "endHour": "19:00"
+                    }
+                  ]
+                },
+                {
+                  "day": 4,
+                  "isOpen": 1,
+                  "workingHours": [
+                    {
+                      "startHour": "09:00",
+                      "endHour": "13:30"
+                    },
+                    {
+                      "startHour": "14:30",
+                      "endHour": "19:00"
+                    }
+                  ]
+                },
+                {
+                  "day": 5,
+                  "isOpen": 1,
+                  "workingHours": [
+                    {
+                      "startHour": "09:00",
+                      "endHour": "13:30"
+                    },
+                    {
+                      "startHour": "14:30",
+                      "endHour": "19:00"
+                    }
+                  ]
+                },
+                {
+                  "day": 6,
+                  "isOpen": 1,
+                  "workingHours": [
+                    {
+                      "startHour": "09:00",
+                      "endHour": "13:30"
+                    },
+                    {
+                      "startHour": "14:30",
+                      "endHour": "18:00"
+                    }
+                  ]
+                }
+              ],
+              "specialHours": [
+                {
+                  "specialDate": "12/31/2020",
+                  "startHour": "09:00",
+                  "endHour": "12:00",
+                  "isOpen": 0
+                },
+                {
+                  "specialDate": "01/01/2021",
+                  "startHour": "",
+                  "endHour": "",
+                  "isOpen": 1
+                }
+              ],
+              "businessStatus": "Open",
+              "reopenDate": "01/01/2021",
+              "keywords": "HairSalons,DaySpas,BeautySalon,BeautySalons,Salons, MassageTherapists",
+              "services": "BeautySalon,HairSpa",
+              "products": "LivingProofDryShampoo,KevinMurphyBlondeAngelWash",
+              "appointmentLink": "http://www.gmail.com",
+              "reservationLink": "http://www.gmail.com",
+              "menuLink": "http://www.gmail.com",
+              "orderAheadLink": "http://www.gmail.com",
+              "impressum": "Thisissampleimpressum",
+              "paymentTypes": [
+                "China Union Pay",
+                "Bitcoin",
+                "Cash Accepted",
+                "MasterCard",
+                "PayPal",
+                "Check / Cheque",
+                "Contactless Payment",
+                "Debit Card",
+                "Diners Club",
+                "JCB",
+                "Financing",
+                "Visa",
+                "American Express",
+                "Cash Only",
+                "Rupay",
+                "Credit Card",
+                "Discover"
+              ],
+              "additionalPaymentTypes": "Visa,MasterCard,AmericanExpress,DebitCards,Check",
+              "localPhoneNumber": "(973)716-0102",
+              "tollFreePhoneNumber": "",
+              "iosAppURL": "http://www.gmail.com",
+              "androidAppURL": "http://www.gmail.com"
+            },
+            "media": {
+              "logoUrl": "https://d1py4eyp5hehj0.cloudfront.net/upload/1334812/1718082646457/2816b900140211eb870e7bf4ed6bc766.png",
+              "coverImageUrl": "https://d1py4eyp5hehj0.cloudfront.net/upload/1334812/1718082720956/GustavKlimtExpectationTreeoflifeArboldelaVidaFulfilment.jpeg",
+              "gmbCover": "https://d1py4eyp5hehj0.cloudfront.net/upload/1334812/1718082807649/41cdeb014d36cb35f936152d44c4c77d.jpeg",
+              "facebookCover": "https://d1py4eyp5hehj0.cloudfront.net/upload/1334812/1718082871068/IJ8Sa5.jpeg"
+            },
+            "optOut": {
+              "gmbCoverOptOut": true,
+              "gmbLogoOptOut": true,
+              "fbCoverOptOut": false,
+              "fbLogoOptOut": false,
+              "gmbProfileOptOut": false,
+              "businessProfileOptOut": false
+            },
+            "covidInfo": {
+              "postDescription": "SampleCovidDesc",
+              "covid19SupportLink": "http://www.covidInfo.com",
+              "virtualCareLink": "http://www.covidInfo.com"
+            },
+            "bingListing": {
+              "primaryCategoryBing": "Art Restoration Service",
+              "bingDescription": "Sample Bing Description",
+              "bingCategories": [
+                "Art Restoration Service"
+              ],
+              "bingPhoneNumber": "(415) 673-0868"
+            },
+            "internalListing": {
+              "description": "ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridic ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridic",
+              "category": "Beauty",
+              "subCategories": [
+                "Eyelash Service",
+                "Nail Salons"
+              ],
+              "displayCategory": "Eyelash Service"
+            },
+            "facebookListing": {
+              "facebookDescription": "This is sample facebook description",
+              "facebookPhoneNumber": "(415) 673-0868",
+              "categories": [
+                "Science",
+                "Sports"
+              ]
+            },
+            "thirdPartyListing": {
+              "thirdPartyCategory": "Towing Service",
+              "thirdPartySubCategories": [
+                "Car Dealer",
+                "Auto Glass Shop"
+              ]
+            },
+            "gmbListing": {
+              "googleWebsiteUrl": "http://www.gmail.com",
+              "googleStoreId": "1232133",
+              "googlePhoneNumber": "(973) 716-0007",
+              "primaryCategoryGmb": "Fast Food Restaurant",
+              "googleDescription": "This is sample description for google",
+              "additionalCategories": [
+                "Snack bar"
+              ],
+              "attributes": {
+                "Accessibility": [
+                  {
+                    "attributeId": "has_wheelchair_accessible_elevator",
+                    "attributeName": "Wheelchair accessible elevator",
+                    "value": false
+                  }
+                ],
+                "Crowd": [
+                  {
+                    "attributeId": "welcomes_families",
+                    "attributeName": "Family-friendly",
+                    "value": true
+                  }
+                ]
+              },
+              "foodDelivery": "https://www.ubereats.com",
+              "foodTakeout": "https://www.ubereats.com",
+              "whatsappBusinessLink": "https://wa.me/9737160007",
+              "textMessageNumber": "973716-0007"
+            },
+            "appleListing": {
+              "primaryCategory": "health_care.dentistry.dental_clinic.dentist",
+              "appleWebsiteUrl": "https://www.apple.com",
+              "additionalCategories": [
+                "health_care.dentistry.dental_clinic.dentist.oral_surgeon"
+              ],
+              "appleLocationAttributes": {
+                "crossbusiness.accessibility_features": [
+                  {
+                    "attributeId": "accessible_elevator"
+                  }
+                ],
+                "crossbusiness.family_kids": [
+                  {
+                    "attributeId": "kidsclub"
+                  },
+                  {
+                    "attributeId": "parents_waitingarea"
+                  }
+                ]
+              },
+              "appleActionLinks": [
+                {
+                  "id": "quicklinks.schedule_appointment",
+                  "deepLinkUrl": "https://www.google.com",
+                  "appStoreUrl": "https://apps.apple.com/your_apps_store_url"
+                }
+              ],
+              "phoneNumber": "+1 201-819-7989"
+            },
+            "socialProfileURLs": {
+              "googleUrl": "http://www.google.com/123",
+              "facebookUrl": "http://www.facebook.com/123",
+              "twitterUrl": "http://www.twitter.com/123",
+              "youTubeUrl": "http://www.youtube.com/12",
+              "linkedinUrl": "http://www.linkedin.com/12",
+              "instagramUrl": "http://www.instagram.com/12",
+              "pintrestUrl": "http://www.pinterest.com/12",
+              "bbbUrl": "http://www.bbb.org/12",
+              "lendingtreeUrl": "http://www.lendingtree.com/12"
+            },
+            "healthcare": {
+              "doctorCategories": [
+                "Allergist-Immunologist > Allergy",
+                "Allergist-Immunologist > General",
+                "Addiction Medicine Specialist > General"
+              ],
+              "isProvider": true,
+              "practiceName": "General Medicine",
+              "firstName": "John",
+              "middleName": "Jack",
+              "surName": "Doe",
+              "npi": "1245319599",
+              "credentials": "MD",
+              "university": "Sample text",
+              "hospitalAffiliations": "Sample text",
+              "insurancesAccepted": "Sample text"
+            }
+          },
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/listing/{businessNumber}/get",
+          "clean_path": "/v1/listing/{businessNumber}/get",
+          "resource_name": "Get Listing",
+          "action_name": "Get Listing",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/listing/{businessNumber}/more-hours-type{?channel}",
+          "clean_path": "/v1/listing/{businessNumber}/more-hours-type",
+          "resource_name": "Get More Hours Type",
+          "action_name": "Get More Hours Type",
+          "query_parameters": [
+            "channel"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/listing/{businessNumber}/gmb/keywords",
+          "clean_path": "/v1/listing/{businessNumber}/gmb/keywords",
+          "resource_name": "Get Google Keywords Count",
+          "action_name": "Get Google Keywords Count",
+          "query_parameters": [],
+          "request_body_example": {
+            "businessNumbers": [
+              147286063579104,
+              147286063579108
+            ],
+            "selectedMonth": [
+              "Oct 2023",
+              "Sep 2023",
+              "Nov 2023"
+            ],
+            "limit": 25,
+            "startIndex": 0,
+            "selectedkeywords": [
+              "prom"
+            ],
+            "sortby": "frequency",
+            "order": "desc",
+            "keywordsSearch": "prom dresses"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/listing/{businessNumber}/deactivate",
+          "clean_path": "/v1/listing/{businessNumber}/deactivate",
+          "resource_name": "Deactivate Listing",
+          "action_name": "Deactivate Listing",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/listing/menu-details",
+          "clean_path": "/v1/listing/menu-details",
+          "resource_name": "Retrieve Menu Details",
+          "action_name": "Retrieve Menu Details",
+          "query_parameters": [],
+          "request_body_example": {
+            "businessNumbers": [
+              175009059995828,
+              169028735563867,
+              166609110899853,
+              164873686901155,
+              164863775654389,
+              164847076003414
+            ]
+          },
+          "response_status": 200
+        }
+      ]
+    },
+    "GMB Products": {
+      "endpoint_count": 8,
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/v1/listing/public/product/setup/googleMerchant{?merchantId}",
+          "clean_path": "/v1/listing/public/product/setup/googleMerchant",
+          "resource_name": "Onboard Google Merchant Account",
+          "action_name": "Onboard Google Merchant Account",
+          "query_parameters": [
+            "merchantId"
+          ],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/listing/public/product",
+          "clean_path": "/v1/listing/public/product",
+          "resource_name": "Create Product Listing",
+          "action_name": "Create Product Listing",
+          "query_parameters": [],
+          "request_body_example": {
+            "businessNumbers": [
+              145308764185002,
+              145308769721320
+            ],
+            "title": "Dental Implant",
+            "description": "The dental procedure for replacing missing teeth using implants.",
+            "imageLink": "https://example.com/images/dental-implant-main.jpg",
+            "additionalImageLinks": [
+              "https://example.com/images/dental-implant-side.jpg",
+              "https://example.com/images/dental-implant-closeup.jpg"
+            ],
+            "brandName": "SmileCare",
+            "googleProductCategoryId": "123",
+            "price": {
+              "amount": "1500.00",
+              "currencyCode": "USD"
+            },
+            "salePrice": {
+              "amount": "1200.00",
+              "currencyCode": "USD"
+            },
+            "productSku": "DENTAL-IMPLANT-001",
+            "productTypes": [
+              "Dental Services",
+              "Implants",
+              "Cosmetic Dentistry"
+            ],
+            "productUrl": "https://example.com/products/dental-implant",
+            "status": "PUBLISH"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/listing/public/product/{productId}",
+          "clean_path": "/v1/listing/public/product/{productId}",
+          "resource_name": "Update Product Listing",
+          "action_name": "Update Product Listing",
+          "query_parameters": [],
+          "request_body_example": {
+            "businessNumbers": [
+              145308764185002,
+              145308769721320
+            ],
+            "title": "Dental Implant",
+            "description": "The dental procedure for replacing missing teeth using implants.",
+            "imageLink": "https://example.com/images/dental-implant-main.jpg",
+            "additionalImageLinks": [
+              "https://example.com/images/dental-implant-side.jpg",
+              "https://example.com/images/dental-implant-closeup.jpg"
+            ],
+            "brandName": "SmileCare",
+            "googleProductCategoryId": "123",
+            "price": {
+              "amount": "1500.00",
+              "currencyCode": "USD"
+            },
+            "salePrice": {
+              "amount": "1200.00",
+              "currencyCode": "USD"
+            },
+            "productTypes": [
+              "Dental Services",
+              "Implants",
+              "Cosmetic Dentistry"
+            ],
+            "productUrl": "https://example.com/products/dental-implant",
+            "status": "PUBLISH"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/v1/listing/public/product/{productIdentifier}",
+          "clean_path": "/v1/listing/public/product/{productIdentifier}",
+          "resource_name": "Get Product Listing",
+          "action_name": "Get Product Listing",
+          "query_parameters": [],
+          "request_body_example": null,
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/listing/public/product/deleteProduct",
+          "clean_path": "/v1/listing/public/product/deleteProduct",
+          "resource_name": "Delete Product Listings",
+          "action_name": "Delete Product Listings",
+          "query_parameters": [],
+          "request_body_example": {
+            "productIds": [
+              "68767cb39ebf51000815ab39",
+              "68767cb39ebf51000815ab39"
+            ]
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/listing/public/product/getList{?pageSize,pageNumber}",
+          "clean_path": "/v1/listing/public/product/getList",
+          "resource_name": "Get List Product Listing",
+          "action_name": "Get List Product Listing",
+          "query_parameters": [
+            "pageSize",
+            "pageNumber"
+          ],
+          "request_body_example": {
+            "search": "Dental",
+            "status": [
+              "DRAFT",
+              "PUBLISH"
+            ],
+            "businessNumbers": []
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/listing/public/product/addProduct",
+          "clean_path": "/v1/listing/public/product/addProduct",
+          "resource_name": "Add Products On a Location",
+          "action_name": "Add Products On a Location",
+          "query_parameters": [],
+          "request_body_example": {
+            "productIds": [
+              "68767cb39ebf51000815ab39",
+              "68767cb39ebf51000815ab39"
+            ]
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/listing/public/product/removeProduct",
+          "clean_path": "/v1/listing/public/product/removeProduct",
+          "resource_name": "Remove Products On a Location",
+          "action_name": "Remove Products On a Location",
+          "query_parameters": [],
+          "request_body_example": {
+            "productIds": [
+              "68767cb39ebf51000815ab39",
+              "68767cb39ebf51000815ab39"
+            ]
+          },
+          "response_status": 200
+        }
+      ]
+    },
+    "Ticketing": {
+      "endpoint_count": 4,
+      "endpoints": [
+        {
+          "method": "PUT",
+          "path": "/v1/ticket/{businessNumber}/create-ticket",
+          "clean_path": "/v1/ticket/{businessNumber}/create-ticket",
+          "resource_name": "Create ticket",
+          "action_name": "Create ticket",
+          "query_parameters": [],
+          "request_body_example": {
+            "externalId": 3943351204239963055,
+            "assignedTo": "pranav.singh@birdeye.com",
+            "ticketType": "review",
+            "customer": {
+              "emailId": "test+4@yopmail.com",
+              "firstName": "Steve",
+              "lastName": "Smith",
+              "location": {
+                "city": "Dallas",
+                "state": "Texas"
+              },
+              "phone": ""
+            },
+            "description": "Issue with the Store service",
+            "sourceType": "internal"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/ticket/{businessNumber}/comment-activity",
+          "clean_path": "/v1/ticket/{businessNumber}/comment-activity",
+          "resource_name": "Add Ticket Comments",
+          "action_name": "Add Ticket Comments",
+          "query_parameters": [],
+          "request_body_example": {
+            "comment": "Had a chat with customer, he will visit again.",
+            "ticketId": "886172",
+            "userEmail": "steve@ymail.com"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/ticket/{businessNumber}/update",
+          "clean_path": "/v1/ticket/{businessNumber}/update",
+          "resource_name": "Update ticket",
+          "action_name": "Update ticket",
+          "query_parameters": [],
+          "request_body_example": {
+            "ticketUpdateMessages": [
+              {
+                "assignedTo": "steve@ymail.com",
+                "ticketId": "882382",
+                "ticketStatus": "assigned"
+              }
+            ],
+            "userEmail": "pranav.singh@birdeye.com"
+          },
+          "response_status": 200
+        },
+        {
+          "method": "POST",
+          "path": "/v1/ticket/{businessNumber}/get/all?{?op,sortOrder,count,sIndex,sortBy,totalCount}",
+          "clean_path": "/v1/ticket/{businessNumber}/get/all?",
+          "resource_name": "Get All Ticket Data",
+          "action_name": "Get All Ticket Data",
+          "query_parameters": [
+            "op",
+            "sortOrder",
+            "count",
+            "sIndex",
+            "sortBy",
+            "totalCount"
+          ],
+          "request_body_example": {
+            "assignees": [],
+            "businessNumbers": [],
+            "fromDate": 1581230064000,
+            "sourceAliases": [
+              ""
+            ],
+            "sourceTypes": [
+              "phone",
+              "socialmedia",
+              "chat",
+              "internal"
+            ],
+            "tagNames": [
+              "newReview"
+            ],
+            "ticketStatuses": [
+              "assigned",
+              "new"
+            ],
+            "ticketTypes": [
+              "review",
+              "survey",
+              "untagged"
+            ],
+            "toDate": 1707460464000
+          },
+          "response_status": 200
+        }
+      ]
+    },
+    "Integration": {
+      "endpoint_count": 1,
+      "endpoints": [
+        {
+          "method": "PUT",
+          "path": "/v1/integrations/add/businessintegrationmapping",
+          "clean_path": "/v1/integrations/add/businessintegrationmapping",
+          "resource_name": "Add Business Integration Mapping",
+          "action_name": "Add locations",
+          "query_parameters": [],
+          "request_body_example": {
+            "businessNumber": 166015909542313,
+            "integrationGroupId": 12345,
+            "active": true,
+            "integrationProperties": [
+              {
+                "propertyKey": "property_key",
+                "propertyValue": "1234567"
+              }
+            ]
+          },
+          "response_status": 200
+        }
+      ]
+    }
+  },
+  "error_codes": {
+    "1023": "No email addresses specified",
+    "1052": "User email id cannot be blank",
+    "1150": "Business already associated with this reseller",
+    "1151": "Business already associated with another reseller",
+    "1040": "Invalid temmplate id.",
+    "1045": "Business name cannot be blank",
+    "1046": "Business name cannot be more than 250 characters",
+    "1047": "Business name cannot be less than 3 characters",
+    "1094": "Postal code cannot be blank.",
+    "1030": "URL cannot be blank",
+    "1031": "Source id cannot be blank",
+    "1032": "Invalid source id",
+    "1039": "Invalid business aggregation id",
+    "1067": "URL is invalid",
+    "1075": "Business location zip cannot be more than 6 numbers",
+    "1025": "Invalid business type",
+    "1161": "Invalid API key",
+    "1167": "API key is missing",
+    "89": "Rate limit exceeded",
+    "1033": "You are not authorized to perform this action",
+    "1175": "No business found with the given id",
+    "1010": "No user found with the given id",
+    "1076": "Business info cannot be blank",
+    "1162": "Either search string or location or both should be specified",
+    "1163": "Invalid start index value",
+    "1164": "Invalid result count value",
+    "1011": "Business id is invalid",
+    "1380": "Api key or session token missing",
+    "1048": "Business email id cannot be blank.",
+    "1049": "Business email id is invalid.",
+    "1050": "Business email id cannot be more than 40 characters.",
+    "1055": "Not a valid US phone number.",
+    "1056": "Not a valid US fax number.",
+    "1069": "Business description cannot be more than 4000 characters.",
+    "1070": "Business keywords cannot be more than 1000 characters.",
+    "1089": "Customer id is invalid.",
+    "1091": "User id not authorized to view this customer.",
+    "1190": "Invalid category",
+    "1184": "Status change is not allowed",
+    "1191": "Invalid status.",
+    "1174": "Reseller can't be removed as it has child accounts.",
+    "1160": "User is already associated with business.",
+    "1053": "User email id is invalid",
+    "1054": "User email id cannot be more than 40 characters",
+    "1014": "User role cannot be blank",
+    "1013": "Unknown user role",
+    "1057": "First name cannot be more than 50 characters",
+    "1059": "Last name cannot be more than 50 characters",
+    "1188": "User is not associated with the business.",
+    "1189": "User with given email id not found.",
+    "1177": "User is not authorized to perform any action on any business",
+    "1081": "Review comment is too long",
+    "1082": "Review rating is missing",
+    "1142": "Customer name cannot be blank",
+    "1086": "Customer email id cannot be blank.",
+    "1087": "Customer email id is invalid.",
+    "1088": "Customer email id cannot be more than 40 characters.",
+    "1170": "SMS Alert flag is invalid. Valid values are 0 or 1.",
+    "1242": "Invalid rating value. Allowed value between 0-5.",
+    "1228": "Invalid updated to date. Allowed format is MM/dd/yyyy",
+    "1227": "Invalid updated from date. Allowed format is MM/dd/yyyy",
+    "1243": "Invalid rating value. Allowed value between 1-5.",
+    "1244": "Maximum 5 keywords can be selected for filter.",
+    "1246": "Customer email or phone number is required.",
+    "1215": "Invalid report month.",
+    "1251": "No review to mark featured/un-featured.",
+    "1042": "Invalid review id",
+    "1252": "Review does not belong to the business.",
+    "1248": "Allowed limit for featured reviews exceeded.",
+    "1186": "Invalid from date. Allowed format is ",
+    "1187": "Invalid to date. Allowed format is ",
+    "1265": "Value for showOnFacebook is mandatory.",
+    "1266": "Value for showOnProfile is mandatory.",
+    "1267": "Value for showOnWebsite is mandatory.",
+    "1268": "TabType is mandatory field.",
+    "1269": "Max length for lable is 30.",
+    "1270": "Max length for URL is 1000.",
+    "1360": "Hierarchy is not supported for this parent type.",
+    "1361": "Hierarchy is not supported for this child type.",
+    "1362": "{Child type} cannot be added under {Parent type}.",
+    "1363": "Invalid parent child mapping.",
+    "1029": "Aggregation source not found",
+    "1315": "Invalid survey.",
+    "1523": "The correct date format should be mm/dd/yyyy.",
+    "1524": "Date entered is invalid.",
+    "2110": "Your review response could not be submitted due to a temporary error on Google. Please try after some time.",
+    "21101": "Google page is not integrated. Kindly integrate it first.",
+    "21103": "Your review response could not be submitted due to a temporary error on Google.",
+    "21104": "Sorry, We could not find this review on Google. Please go to your Google Business page and reply to this review. Thank you.",
+    "2111": "Your review response could not be submitted due to a temporary error on Facebook. Please try after some time.",
+    "21113": "Facebook page is not integrated. Kindly integrate it first.",
+    "21114": "Sorry, We could not find this review on Facebook. Please go to your Facebook page and reply to this review. Thank you.",
+    "21112": "Your review response could not be submitted due to a temporary error on Facebook.",
+    "2222": "Oops! Something is off on our side. We are working on it. Please check later.",
+    "2075": "Error while claiming a provider for Care Dash",
+    "20706": "Error while posting a reply to Care Dash",
+    "2078": "Error while posting a reply to Rent",
+    "1541": "Rate Limit of API has been exceeded.",
+    "1532": "Business id is missing or invalid.",
+    "5008": "RequestBody not found",
+    "5043": "Contact not found for the given request",
+    "2038": "Invalid value of role, expected editor, viewer or no-access",
+    "2041": "Can't modify owner or existing owner's access!",
+    "2039": "User email is missing in user access request!",
+    "2043": "Invalid value of showTitle, accepted values are CUSTOM, LOCATION, OFF",
+    "2090": "Invalid value of showLogo, accepted values are ON, OFF",
+    "2040": "Invalid value of progress bar position, expected Bottom or Top",
+    "2042": "Received no valid inputs in request body!",
+    "2037": "The survey doesn't belong to the account.",
+    "2044": "Survey already completed",
+    "2093": "Survey Field Type passed is unknown",
+    "2045": "Invalid Survey Type",
+    "2046": "Min Value is greater then Max Value",
+    "2047": "Survey Fields Missing!",
+    "2048": "Field Rows Missing",
+    "2049": "Interval can only be 30 min or 60 min",
+    "2050": "More than one location question cannot be present",
+    "2051": "More than one review question cannot be present",
+    "2052": "Review question should be present in the last page of the survey as a single question",
+    "2053": "Contact Fields are not present",
+    "2054": "Min Value out of range",
+    "2055": "Max Value out of range",
+    "2056": "Min and Max values can only be even numbers when the interval is 60 minutes",
+    "2057": "Either one of Min and Max values is missing in datetime type question",
+    "2058": "LocationIds are not present",
+    "2059": "Invalid type of contact question",
+    "2060": "reviewSources are not present for review type question",
+    "2061": "Pickone type of survey can only contain pickone type questions",
+    "2062": "Traditional type survey cannot contain these type questions",
+    "2063": "Pulse(NPS) Survey can only contain radio, text, textarea(paragraph), rating and nps type questions",
+    "2064": "First page of the survey must contain atleast one question except review question",
+    "2065": "There cannot be more than 3 sourceIds for review question",
+    "2066": "BusinessIds passed in the location type question are invalid",
+    "2067": "One of the locations passed in the request is not present",
+    "2068": "The locationIds are Non-Parseable",
+    "2069": "surveyName is Mandatory",
+    "2070": "Question Type cannot be blank",
+    "2071": "Invalid ownerEmailId",
+    "2072": "Choice cannot be a blank string",
+    "2073": "Logic type is Invalid!",
+    "2074": "Cannot contain a logic",
+    "2092": "Invalid Logic!",
+    "2076": "Value of the logic is not present in the choices of Question",
+    "2077": "Value of a questionLogic field cannot be blank",
+    "2091": "Operator Invalid",
+    "2079": "Only one Skip logic is allowed for text and textarea type questions",
+    "2080": "Display Logic Invalid!",
+    "2081": "Skip Logic Invalid!",
+    "2082": "The API returned an empty response.",
+    "2083": "Source is not integrated with the business",
+    "2084": "Opeartor must be present for logics other than the first display logic",
+    "2085": "Condition cannot be null!",
+    "2086": "Question Number cannot be null",
+    "2087": "Duplicate contact sub type question is present",
+    "2088": "Review Source already present",
+    "2094": "ReviewSources passed are invalid",
+    "2095": "ownerEmailId cannot be null",
+    "2096": "Detected conflicting user-access request!",
+    "2347": "Max page size allowed is 1,000",
+    "2348": "Max window size allowed is 60000 for a filter selection",
+    "21122": "Reseller business is not supported in this request",
+    "21120": "Invalid contact type provided in the request. Valid contact types are lead or customer",
+    "21121": "Invalid contact source provided in the request.",
+    "5046": "The customer is blocked",
+    "1021": "Invalid Phone Number.",
+    "1001": "Name of the contact is too long.",
+    "1422": "Api call failed",
+    "5556": "One or few BusinessIds are Invalid",
+    "5557": "Requested Business Ids are empty.",
+    "400": "Page size must not be less than one!",
+    "4011": "Category Id not found",
+    "4012": "Country code not found",
+    "4013": "Invalid country code",
+    "4014": "Source name not found",
+    "4015": "Invalid Source Name",
+    "20083": "End date can't be before start date",
+    "2180": "The recommended Image size for Google media image is 250 pixels wide and 250 pixels tall.",
+    "2181": "Supported video format is MP4.",
+    "2174": "Unsupported media format",
+    "2171": "URL is invalid",
+    "2175": "Provided media category is not supported",
+    "2270": "Unsupported Media Category for the business",
+    "2176": "Category can not be empty",
+    "2457": "Invalid sortby value. Allowed values are 'frequency' or 'keyword'",
+    "2458": "Invalid order value. Allowed values are 'asc' or 'desc'.",
+    "2177": "Invalid media id",
+    "2178": "mediaIds can not be empty",
+    "1093": "HierarchyNode is enabled for this account.",
+    "2150": "Not a valid reseller/enterprise id.",
+    "2151": "Not a valid reseller/enterprise id.",
+    "2152": "Not a valid reseller/enterprise id.",
+    "2153": "Business name should not have the word Birdeye.",
+    "2154": "Business is already an active account.",
+    "2155": "Business is already an in-active account.",
+    "2156": "Business/Location/Product already exists",
+    "2157": "Business already associated with another reseller/enterprise.",
+    "2286": "Zip code is not provided for business",
+    "2166": "Invalid Business Type",
+    "2292": "sortby can only be 'total' or 'location'",
+    "2293": "order can only be 'asc' or 'desc'",
+    "40001": "invalid start date (supported format is yyyy-MM-dd)",
+    "2296": "Invalid Food Delivery link",
+    "2297": "Invalid Food Takeout link",
+    "2290": "Food Takeout/Food Delivery not supported for gmb primary category",
+    "2476": "Question Id cannot be blank",
+    "2477": "Answer Id is required to update existing answer",
+    "2478": "Question is required",
+    "2479": "Answer is required",
+    "2480": "Cannot modify non owner Q&A",
+    "2482": "Question Id is Invalid",
+    "2481": "Q&A cannot be more than 4096 characters",
+    "2485": "Questions should be 10 characters minimum",
+    "2483": "Question should have minimum 3 words",
+    "2484": "Answer Id cannot be blank",
+    "2461": "No question found with provided request",
+    "2462": "Owner answer already added please edit answer",
+    "2466": "Invalid input request",
+    "2486": "Business Id missing or invalid",
+    "2487": "Invalid input request data",
+    "2488": "Invalid GBP Service name",
+    "2489": "Invalid GBP Service description",
+    "2490": "Invalid GBP Service price type",
+    "2491": "Invalid GBP Service price",
+    "2492": "Invalid GBP Service currency code",
+    "2493": "Duplicate Google Service is not allowed",
+    "2494": "Invalid GBP Service Id",
+    "2495": "Invalid GBP Service Id",
+    "2496": "Missing GBP category for given location",
+    "3333": "Business should be either SMB or Enterprise sub account",
+    "3334": "Primary category can not be included in additional category.",
+    "3335": "Please add upto 9 GBP additional categories only.",
+    "3336": "Duplicate GBP categories are not allowed.",
+    "3337": "Primary GBP category is not allowed in additional GBP categories.",
+    "3348": "Reopen date should not be less than current date.",
+    "2511": "Cannot update business status when listing is already fixed.",
+    "2512": "Cannot update opening soon date when listing is already fixed.",
+    "2513": "Opened On date can not be in future.",
+    "2514": "Opening Soon date is mandatory when business is marked as Opening soon.",
+    "2515": "Reopen date is not supported for this date.",
+    "2516": "Opening Soon Date can not be more than 1 year from now.",
+    "2517": "Opening Soon date should not be less than current date.",
+    "2518": "Business Status is mandatory to pass with reopen, opened on and opening soon date.",
+    "2519": "Third party categories change for opening soon business is not allowed.",
+    "2520": "Open Date is not supported for this date",
+    "2521": "Invalid text message number",
+    "2522": "Invalid whatsapp business link",
+    "5022": "Another custom field with same name already present.",
+    "5023": "Custom field request dto cannot be null.",
+    "5024": "Custom field creation failed.",
+    "5025": "Custom field not found.",
+    "5026": "Custom field updation failed.",
+    "5028": "Custom field delete failed.",
+    "5031": "Method not implemented for unknown custom field type.",
+    "5039": "Custom field name cannot be a reserved keyword.",
+    "5040": "Max limit reached for custom fields.",
+    "1027": "Invalid business number.",
+    "2003": "businessNumbers are mandatory"
+  }
+}
