@@ -9,17 +9,29 @@ from birdeye._transport import AsyncTransport, SyncTransport
 from birdeye.resources.aggregation import AggregationResource, AsyncAggregationResource
 from birdeye.resources.business import AsyncBusinessResource, BusinessResource
 from birdeye.resources.campaign import AsyncCampaignResource, CampaignResource
+from birdeye.resources.competitor import AsyncCompetitorResource, CompetitorResource
+from birdeye.resources.competitor_ai import AsyncCompetitorAIResource, CompetitorAIResource
 from birdeye.resources.contact import AsyncContactResource, ContactResource
 from birdeye.resources.contact_v2 import AsyncContactV2Resource, ContactV2Resource
 from birdeye.resources.conversation import AsyncConversationResource, ConversationResource
 from birdeye.resources.custom_fields import AsyncCustomFieldsResource, CustomFieldsResource
 from birdeye.resources.employee import AsyncEmployeeResource, EmployeeResource
+from birdeye.resources.faq import AsyncFAQResource, FAQResource
+from birdeye.resources.gmb_products import AsyncGmbProductsResource, GmbProductsResource
+from birdeye.resources.google_qna import AsyncGoogleQnAResource, GoogleQnAResource
+from birdeye.resources.google_services import AsyncGoogleServicesResource, GoogleServicesResource
+from birdeye.resources.insight_ai import AsyncInsightAIResource, InsightAIResource
+from birdeye.resources.integration import AsyncIntegrationResource, IntegrationResource
+from birdeye.resources.listing import AsyncListingResource, ListingResource
 from birdeye.resources.media import AsyncMediaResource, MediaResource
 from birdeye.resources.report import AsyncReportResource, ReportResource
 from birdeye.resources.reviews import AsyncReviewsResource, ReviewsResource
 from birdeye.resources.social import AsyncSocialResource, SocialResource
+from birdeye.resources.subscription import AsyncSubscriptionResource, SubscriptionResource
 from birdeye.resources.survey import AsyncSurveyResource, SurveyResource
+from birdeye.resources.ticketing import AsyncTicketingResource, TicketingResource
 from birdeye.resources.user import AsyncUserResource, UserResource
+from birdeye.resources.webhook import AsyncWebhookResource, WebhookResource
 
 
 class BirdEye:
@@ -45,6 +57,18 @@ class BirdEye:
         self.social = SocialResource(self._transport)
         self.employee = EmployeeResource(self._transport)
         self.conversation = ConversationResource(self._transport)
+        self.subscription = SubscriptionResource(self._transport)
+        self.webhook = WebhookResource(self._transport)
+        self.competitor = CompetitorResource(self._transport)
+        self.competitor_ai = CompetitorAIResource(self._transport)
+        self.insight_ai = InsightAIResource(self._transport)
+        self.google_qna = GoogleQnAResource(self._transport)
+        self.google_services = GoogleServicesResource(self._transport)
+        self.faq = FAQResource(self._transport)
+        self.listing = ListingResource(self._transport)
+        self.gmb_products = GmbProductsResource(self._transport)
+        self.ticketing = TicketingResource(self._transport)
+        self.integration = IntegrationResource(self._transport)
 
     def close(self) -> None:
         self._transport.close()
@@ -79,6 +103,18 @@ class AsyncBirdEye:
         self.social = AsyncSocialResource(self._transport)
         self.employee = AsyncEmployeeResource(self._transport)
         self.conversation = AsyncConversationResource(self._transport)
+        self.subscription = AsyncSubscriptionResource(self._transport)
+        self.webhook = AsyncWebhookResource(self._transport)
+        self.competitor = AsyncCompetitorResource(self._transport)
+        self.competitor_ai = AsyncCompetitorAIResource(self._transport)
+        self.insight_ai = AsyncInsightAIResource(self._transport)
+        self.google_qna = AsyncGoogleQnAResource(self._transport)
+        self.google_services = AsyncGoogleServicesResource(self._transport)
+        self.faq = AsyncFAQResource(self._transport)
+        self.listing = AsyncListingResource(self._transport)
+        self.gmb_products = AsyncGmbProductsResource(self._transport)
+        self.ticketing = AsyncTicketingResource(self._transport)
+        self.integration = AsyncIntegrationResource(self._transport)
 
     async def close(self) -> None:
         await self._transport.close()
