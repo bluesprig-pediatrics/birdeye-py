@@ -12,6 +12,7 @@ class SubscriptionResource(SyncResource):
     """Synchronous subscription operations."""
 
     def subscribe(self, *, business_id: str, data: CreateSubscriptionRequest) -> Any:
+        """Subscribe to event notifications for a business."""
         return self._post(
             "/v1/subscriptions/subscribe",
             params={"businessId": business_id},
@@ -19,6 +20,7 @@ class SubscriptionResource(SyncResource):
         )
 
     def unsubscribe(self, *, subscription_id: str, business_id: str) -> Any:
+        """Unsubscribe from event notifications for a business."""
         return self._get(
             f"/v1/subscriptions/unsubscribe/{subscription_id}",
             params={"businessId": business_id},
@@ -29,6 +31,7 @@ class AsyncSubscriptionResource(AsyncResource):
     """Asynchronous subscription operations."""
 
     async def subscribe(self, *, business_id: str, data: CreateSubscriptionRequest) -> Any:
+        """Subscribe to event notifications for a business."""
         return await self._post(
             "/v1/subscriptions/subscribe",
             params={"businessId": business_id},
@@ -36,6 +39,7 @@ class AsyncSubscriptionResource(AsyncResource):
         )
 
     async def unsubscribe(self, *, subscription_id: str, business_id: str) -> Any:
+        """Unsubscribe from event notifications for a business."""
         return await self._get(
             f"/v1/subscriptions/unsubscribe/{subscription_id}",
             params={"businessId": business_id},

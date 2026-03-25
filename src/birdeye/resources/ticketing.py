@@ -17,18 +17,21 @@ class TicketingResource(SyncResource):
     """Synchronous ticketing operations."""
 
     def create_ticket(self, *, business_number: str, data: CreateTicketRequest) -> Any:
+        """Create a new support ticket for a business."""
         return self._put(
             f"/v1/ticket/{business_number}/create-ticket",
             json=data.model_dump(by_alias=True, exclude_none=True),
         )
 
     def add_comment(self, *, business_number: str, data: AddTicketCommentRequest) -> Any:
+        """Add a comment to a support ticket."""
         return self._post(
             f"/v1/ticket/{business_number}/comment-activity",
             json=data.model_dump(by_alias=True, exclude_none=True),
         )
 
     def update_ticket(self, *, business_number: str, data: UpdateTicketRequest) -> Any:
+        """Update the status or assignee of a support ticket."""
         return self._put(
             f"/v1/ticket/{business_number}/update",
             json=data.model_dump(by_alias=True, exclude_none=True),
@@ -46,6 +49,7 @@ class TicketingResource(SyncResource):
         sort_by: str | None = None,
         total_count: bool | None = None,
     ) -> Any:
+        """Get all support tickets for a business."""
         params: dict[str, Any] = {}
         if op is not None:
             params["op"] = op
@@ -70,18 +74,21 @@ class AsyncTicketingResource(AsyncResource):
     """Asynchronous ticketing operations."""
 
     async def create_ticket(self, *, business_number: str, data: CreateTicketRequest) -> Any:
+        """Create a new support ticket for a business."""
         return await self._put(
             f"/v1/ticket/{business_number}/create-ticket",
             json=data.model_dump(by_alias=True, exclude_none=True),
         )
 
     async def add_comment(self, *, business_number: str, data: AddTicketCommentRequest) -> Any:
+        """Add a comment to a support ticket."""
         return await self._post(
             f"/v1/ticket/{business_number}/comment-activity",
             json=data.model_dump(by_alias=True, exclude_none=True),
         )
 
     async def update_ticket(self, *, business_number: str, data: UpdateTicketRequest) -> Any:
+        """Update the status or assignee of a support ticket."""
         return await self._put(
             f"/v1/ticket/{business_number}/update",
             json=data.model_dump(by_alias=True, exclude_none=True),
@@ -99,6 +106,7 @@ class AsyncTicketingResource(AsyncResource):
         sort_by: str | None = None,
         total_count: bool | None = None,
     ) -> Any:
+        """Get all support tickets for a business."""
         params: dict[str, Any] = {}
         if op is not None:
             params["op"] = op

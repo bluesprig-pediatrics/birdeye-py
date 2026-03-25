@@ -19,6 +19,7 @@ class FAQResource(SyncResource):
         count: int | None = None,
         order: str | None = None,
     ) -> Any:
+        """Get all Q&A entries for the specified businesses."""
         params: dict[str, Any] = {}
         if s_index is not None:
             params["sIndex"] = s_index
@@ -44,6 +45,7 @@ class AsyncFAQResource(AsyncResource):
         count: int | None = None,
         order: str | None = None,
     ) -> Any:
+        """Get all Q&A entries for the specified businesses."""
         params: dict[str, Any] = {}
         if s_index is not None:
             params["sIndex"] = s_index

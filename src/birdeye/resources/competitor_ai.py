@@ -22,6 +22,7 @@ class CompetitorAIResource(SyncResource):
         page_size: int | None = None,
         sort_order: str | None = None,
     ) -> Any:
+        """Get competitor reviews from the AI competitive intelligence service."""
         params: dict[str, Any] = {}
         if start_index is not None:
             params["startIndex"] = start_index
@@ -43,6 +44,7 @@ class CompetitorAIResource(SyncResource):
         page_size: int | None = None,
         sort_order: str | None = None,
     ) -> Any:
+        """Get competitor review metrics from the AI competitive intelligence service."""
         params: dict[str, Any] = {}
         if start_index is not None:
             params["startIndex"] = start_index
@@ -68,6 +70,7 @@ class AsyncCompetitorAIResource(AsyncResource):
         page_size: int | None = None,
         sort_order: str | None = None,
     ) -> Any:
+        """Get competitor reviews from the AI competitive intelligence service."""
         params: dict[str, Any] = {}
         if start_index is not None:
             params["startIndex"] = start_index
@@ -89,6 +92,7 @@ class AsyncCompetitorAIResource(AsyncResource):
         page_size: int | None = None,
         sort_order: str | None = None,
     ) -> Any:
+        """Get competitor review metrics from the AI competitive intelligence service."""
         params: dict[str, Any] = {}
         if start_index is not None:
             params["startIndex"] = start_index

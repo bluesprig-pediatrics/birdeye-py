@@ -17,6 +17,7 @@ class GoogleServicesResource(SyncResource):
     """Synchronous Google Services operations."""
 
     def create_service(self, *, business_id: str, data: CreateServiceRequest) -> Any:
+        """Create a new Google service for a business."""
         return self._post(
             "/v1/google-services/service/create",
             params={"businessId": business_id},
@@ -33,6 +34,7 @@ class GoogleServicesResource(SyncResource):
         sort_by: str | None = None,
         sort_order: str | None = None,
     ) -> Any:
+        """List Google services for a business."""
         params: dict[str, Any] = {"businessId": business_id}
         if start_index is not None:
             params["startIndex"] = start_index
@@ -49,6 +51,7 @@ class GoogleServicesResource(SyncResource):
         )
 
     def update_service(self, *, business_id: str, data: UpdateServiceRequest) -> Any:
+        """Update an existing Google service for a business."""
         return self._post(
             "/v1/google-services/service/update",
             params={"businessId": business_id},
@@ -56,6 +59,7 @@ class GoogleServicesResource(SyncResource):
         )
 
     def delete_services(self, *, business_id: str, data: DeleteServicesRequest) -> Any:
+        """Delete one or more Google services from a business."""
         return self._post(
             "/v1/google-services/service/delete",
             params={"businessId": business_id},
@@ -63,12 +67,14 @@ class GoogleServicesResource(SyncResource):
         )
 
     def get_location_mapping(self, *, business_id: str) -> Any:
+        """Get the Google services location mapping for a business."""
         return self._get(
             "/v1/google-services/service/location-mapping",
             params={"businessId": business_id},
         )
 
     def update_location_mapping(self, *, business_id: str, mapping: dict[str, Any]) -> Any:
+        """Update the Google services location mapping for a business."""
         return self._post(
             "/v1/google-services/services/location-mapping",
             params={"businessId": business_id},
@@ -80,6 +86,7 @@ class AsyncGoogleServicesResource(AsyncResource):
     """Asynchronous Google Services operations."""
 
     async def create_service(self, *, business_id: str, data: CreateServiceRequest) -> Any:
+        """Create a new Google service for a business."""
         return await self._post(
             "/v1/google-services/service/create",
             params={"businessId": business_id},
@@ -96,6 +103,7 @@ class AsyncGoogleServicesResource(AsyncResource):
         sort_by: str | None = None,
         sort_order: str | None = None,
     ) -> Any:
+        """List Google services for a business."""
         params: dict[str, Any] = {"businessId": business_id}
         if start_index is not None:
             params["startIndex"] = start_index
@@ -112,6 +120,7 @@ class AsyncGoogleServicesResource(AsyncResource):
         )
 
     async def update_service(self, *, business_id: str, data: UpdateServiceRequest) -> Any:
+        """Update an existing Google service for a business."""
         return await self._post(
             "/v1/google-services/service/update",
             params={"businessId": business_id},
@@ -119,6 +128,7 @@ class AsyncGoogleServicesResource(AsyncResource):
         )
 
     async def delete_services(self, *, business_id: str, data: DeleteServicesRequest) -> Any:
+        """Delete one or more Google services from a business."""
         return await self._post(
             "/v1/google-services/service/delete",
             params={"businessId": business_id},
@@ -126,12 +136,14 @@ class AsyncGoogleServicesResource(AsyncResource):
         )
 
     async def get_location_mapping(self, *, business_id: str) -> Any:
+        """Get the Google services location mapping for a business."""
         return await self._get(
             "/v1/google-services/service/location-mapping",
             params={"businessId": business_id},
         )
 
     async def update_location_mapping(self, *, business_id: str, mapping: dict[str, Any]) -> Any:
+        """Update the Google services location mapping for a business."""
         return await self._post(
             "/v1/google-services/services/location-mapping",
             params={"businessId": business_id},

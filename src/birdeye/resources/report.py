@@ -18,6 +18,7 @@ class ReportResource(SyncResource):
     """Synchronous report operations."""
 
     def get_dashboard(self, *, bid: str) -> Any:
+        """Get the SMB dashboard report for a business."""
         return self._get("/v1/reports/smb", params={"bid": bid})
 
     def get_email_analytics(
@@ -29,6 +30,7 @@ class ReportResource(SyncResource):
         days: int | None = None,
         months: int | None = None,
     ) -> Any:
+        """Get email analytics for a business."""
         params: dict[str, Any] = {"businessId": business_id}
         if from_date:
             params["fromDate"] = from_date
@@ -43,6 +45,7 @@ class ReportResource(SyncResource):
     def get_reviews_over_time(
         self, *, business_id: str, sortby: str | None = None, sorder: str | None = None, data: ReportRequest | None = None
     ) -> Any:
+        """Get reviews over time analytics for a business."""
         params: dict[str, Any] = {"businessId": business_id}
         if sortby:
             params["sortby"] = sortby
@@ -54,6 +57,7 @@ class ReportResource(SyncResource):
     def get_ratings_by_location(
         self, *, business_id: str, sortby: str | None = None, sorder: str | None = None, data: ReportRequest | None = None
     ) -> Any:
+        """Get ratings broken down by location for a business."""
         params: dict[str, Any] = {"businessId": business_id}
         if sortby:
             params["sortby"] = sortby
@@ -63,18 +67,21 @@ class ReportResource(SyncResource):
         return self._post("/v1/reports/rating/location", params=params, json=body or None)
 
     def get_review_count_by_rating(self, *, business_id: str, data: ReviewCountRatingRequest) -> Any:
+        """Get review counts grouped by star rating for a business."""
         return self._post(
             f"/v1/review/report/count-by-rating/{business_id}",
             json=data.model_dump(by_alias=True, exclude_none=True),
         )
 
     def get_review_count_by_rating_employee(self, *, business_id: str, data: ReviewCountRatingByEmployeeRequest) -> Any:
+        """Get review counts by rating broken down by employee."""
         return self._post(
             f"/v1/review/report/count-by-rating/employee/{business_id}",
             json=data.model_dump(by_alias=True, exclude_none=True),
         )
 
     def get_insights_by_location(self, *, business_id: str, data: ReviewSiteReportRequest) -> Any:
+        """Get review insights broken down by location."""
         return self._post(
             "/v1/keywords/opmetric/location",
             params={"businessId": business_id},
@@ -82,6 +89,7 @@ class ReportResource(SyncResource):
         )
 
     def get_competitive_ranking(self, *, business_id: str, data: ReviewSiteReportRequest) -> Any:
+        """Get competitive ranking data for a business."""
         return self._post(
             "/v2/competitive/ranking",
             params={"businessId": business_id},
@@ -89,6 +97,7 @@ class ReportResource(SyncResource):
         )
 
     def get_nps_over_time(self, *, business_id: str, data: ReviewSiteReportRequest) -> Any:
+        """Get NPS scores over time for a business."""
         return self._post(
             "/v1/reports/nps/time/elst",
             params={"businessId": business_id},
@@ -96,6 +105,7 @@ class ReportResource(SyncResource):
         )
 
     def get_nps_by_location(self, *, business_id: str, data: ReviewSiteReportRequest) -> Any:
+        """Get NPS scores broken down by location."""
         return self._post(
             "/v1/reports/nps/location/elst",
             params={"businessId": business_id},
@@ -103,6 +113,7 @@ class ReportResource(SyncResource):
         )
 
     def get_reviews_by_source(self, *, business_id: str, data: ReportRequest) -> Any:
+        """Get review counts grouped by review source."""
         return self._post(
             "/v1/reports/count/reviewsite",
             params={"businessId": business_id},
@@ -110,6 +121,7 @@ class ReportResource(SyncResource):
         )
 
     def get_visitor_report(self, *, business_id: str, data: ReportRequest) -> Any:
+        """Get visitor count report for a business."""
         return self._post(
             "/v1/reports/count/visitors",
             params={"businessId": business_id},
@@ -124,6 +136,7 @@ class ReportResource(SyncResource):
         count: int | None = None,
         business_id: str | None = None,
     ) -> Any:
+        """Get usage report data with optional type and pagination filters."""
         params: dict[str, Any] = {}
         if report_type:
             params["reportType"] = report_type
@@ -136,6 +149,7 @@ class ReportResource(SyncResource):
         return self._post("/v1/reports/usage", params=params or None)
 
     def get_response_rate_over_time(self, *, data: ResponseRateReportRequest) -> Any:
+        """Get review response rate over time."""
         return self._post(
             "/v1/review/report/response-rate/time/rate-over-time",
             json=data.model_dump(by_alias=True, exclude_none=True),
@@ -150,6 +164,7 @@ class ReportResource(SyncResource):
         start_index: int | None = None,
         size: int | None = None,
     ) -> Any:
+        """Get review response rate broken down by location."""
         params: dict[str, Any] = {}
         if order:
             params["order"] = order
@@ -174,6 +189,7 @@ class ReportResource(SyncResource):
         start_index: int | None = None,
         size: int | None = None,
     ) -> Any:
+        """Get average review response time broken down by location."""
         params: dict[str, Any] = {}
         if order:
             params["order"] = order
@@ -190,6 +206,7 @@ class ReportResource(SyncResource):
         )
 
     def get_avg_response_time_over_time(self, *, data: ResponseRateReportRequest) -> Any:
+        """Get average review response time over time."""
         return self._post(
             "/v1/review/report/avg-response-time/time",
             json=data.model_dump(by_alias=True, exclude_none=True),
@@ -200,6 +217,7 @@ class AsyncReportResource(AsyncResource):
     """Asynchronous report operations."""
 
     async def get_dashboard(self, *, bid: str) -> Any:
+        """Get the SMB dashboard report for a business."""
         return await self._get("/v1/reports/smb", params={"bid": bid})
 
     async def get_email_analytics(
@@ -211,6 +229,7 @@ class AsyncReportResource(AsyncResource):
         days: int | None = None,
         months: int | None = None,
     ) -> Any:
+        """Get email analytics for a business."""
         params: dict[str, Any] = {"businessId": business_id}
         if from_date:
             params["fromDate"] = from_date
@@ -225,6 +244,7 @@ class AsyncReportResource(AsyncResource):
     async def get_reviews_over_time(
         self, *, business_id: str, sortby: str | None = None, sorder: str | None = None, data: ReportRequest | None = None
     ) -> Any:
+        """Get reviews over time analytics for a business."""
         params: dict[str, Any] = {"businessId": business_id}
         if sortby:
             params["sortby"] = sortby
@@ -236,6 +256,7 @@ class AsyncReportResource(AsyncResource):
     async def get_ratings_by_location(
         self, *, business_id: str, sortby: str | None = None, sorder: str | None = None, data: ReportRequest | None = None
     ) -> Any:
+        """Get ratings broken down by location for a business."""
         params: dict[str, Any] = {"businessId": business_id}
         if sortby:
             params["sortby"] = sortby
@@ -245,18 +266,21 @@ class AsyncReportResource(AsyncResource):
         return await self._post("/v1/reports/rating/location", params=params, json=body or None)
 
     async def get_review_count_by_rating(self, *, business_id: str, data: ReviewCountRatingRequest) -> Any:
+        """Get review counts grouped by star rating for a business."""
         return await self._post(
             f"/v1/review/report/count-by-rating/{business_id}",
             json=data.model_dump(by_alias=True, exclude_none=True),
         )
 
     async def get_review_count_by_rating_employee(self, *, business_id: str, data: ReviewCountRatingByEmployeeRequest) -> Any:
+        """Get review counts by rating broken down by employee."""
         return await self._post(
             f"/v1/review/report/count-by-rating/employee/{business_id}",
             json=data.model_dump(by_alias=True, exclude_none=True),
         )
 
     async def get_insights_by_location(self, *, business_id: str, data: ReviewSiteReportRequest) -> Any:
+        """Get review insights broken down by location."""
         return await self._post(
             "/v1/keywords/opmetric/location",
             params={"businessId": business_id},
@@ -264,6 +288,7 @@ class AsyncReportResource(AsyncResource):
         )
 
     async def get_competitive_ranking(self, *, business_id: str, data: ReviewSiteReportRequest) -> Any:
+        """Get competitive ranking data for a business."""
         return await self._post(
             "/v2/competitive/ranking",
             params={"businessId": business_id},
@@ -271,6 +296,7 @@ class AsyncReportResource(AsyncResource):
         )
 
     async def get_nps_over_time(self, *, business_id: str, data: ReviewSiteReportRequest) -> Any:
+        """Get NPS scores over time for a business."""
         return await self._post(
             "/v1/reports/nps/time/elst",
             params={"businessId": business_id},
@@ -278,6 +304,7 @@ class AsyncReportResource(AsyncResource):
         )
 
     async def get_nps_by_location(self, *, business_id: str, data: ReviewSiteReportRequest) -> Any:
+        """Get NPS scores broken down by location."""
         return await self._post(
             "/v1/reports/nps/location/elst",
             params={"businessId": business_id},
@@ -285,6 +312,7 @@ class AsyncReportResource(AsyncResource):
         )
 
     async def get_reviews_by_source(self, *, business_id: str, data: ReportRequest) -> Any:
+        """Get review counts grouped by review source."""
         return await self._post(
             "/v1/reports/count/reviewsite",
             params={"businessId": business_id},
@@ -292,6 +320,7 @@ class AsyncReportResource(AsyncResource):
         )
 
     async def get_visitor_report(self, *, business_id: str, data: ReportRequest) -> Any:
+        """Get visitor count report for a business."""
         return await self._post(
             "/v1/reports/count/visitors",
             params={"businessId": business_id},
@@ -306,6 +335,7 @@ class AsyncReportResource(AsyncResource):
         count: int | None = None,
         business_id: str | None = None,
     ) -> Any:
+        """Get usage report data with optional type and pagination filters."""
         params: dict[str, Any] = {}
         if report_type:
             params["reportType"] = report_type
@@ -318,6 +348,7 @@ class AsyncReportResource(AsyncResource):
         return await self._post("/v1/reports/usage", params=params or None)
 
     async def get_response_rate_over_time(self, *, data: ResponseRateReportRequest) -> Any:
+        """Get review response rate over time."""
         return await self._post(
             "/v1/review/report/response-rate/time/rate-over-time",
             json=data.model_dump(by_alias=True, exclude_none=True),
@@ -332,6 +363,7 @@ class AsyncReportResource(AsyncResource):
         start_index: int | None = None,
         size: int | None = None,
     ) -> Any:
+        """Get review response rate broken down by location."""
         params: dict[str, Any] = {}
         if order:
             params["order"] = order
@@ -356,6 +388,7 @@ class AsyncReportResource(AsyncResource):
         start_index: int | None = None,
         size: int | None = None,
     ) -> Any:
+        """Get average review response time broken down by location."""
         params: dict[str, Any] = {}
         if order:
             params["order"] = order
@@ -372,6 +405,7 @@ class AsyncReportResource(AsyncResource):
         )
 
     async def get_avg_response_time_over_time(self, *, data: ResponseRateReportRequest) -> Any:
+        """Get average review response time over time."""
         return await self._post(
             "/v1/review/report/avg-response-time/time",
             json=data.model_dump(by_alias=True, exclude_none=True),
