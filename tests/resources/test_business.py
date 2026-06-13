@@ -2,6 +2,7 @@ import respx
 
 from birdeye._transport import AsyncTransport, SyncTransport
 from birdeye.models.business import (
+    Address,
     Business,
     BusinessSearchResult,
     CreateBusinessRequest,
@@ -64,6 +65,48 @@ class TestBusinessResourceSync:
         result = resource.get_children(parent_id="999")
         assert isinstance(result, list)
 
+    @respx.mock
+    def test_get_children_live_shape(self):
+        # Mirrors the live /v1/business/child/all payload: integer `id`,
+        # a nested `address` object, and an `alias`.
+        respx.get(f"{BASE_URL}/v1/business/child/all").respond(
+            200,
+            json=[
+                {
+                    "id": 174958056794547,
+                    "name": "Trumpet Behavioral Health, a division of BlueSprig",
+                    "alias": "Brentwood",
+                    "address": {
+                        "address1": "8650 Brentwood Blvd",
+                        "city": "Brentwood",
+                        "state": "CA",
+                        "zip": "94513",
+                        "countryCode": "US",
+                        "latitude": 3792624470,
+                        "longitude": -12168957270,
+                    },
+                    "status": "active",
+                }
+            ],
+        )
+        resource = BusinessResource(_sync_transport())
+        result = resource.get_children(parent_id="169350687609016")
+        assert len(result) == 1
+        child = result[0]
+        assert child.business_id == "174958056794547"
+        assert child.alias == "Brentwood"
+        assert isinstance(child.address, Address)
+        assert child.address.city == "Brentwood"
+
+    @respx.mock
+    def test_get_live_int_business_id(self):
+        # The live single-business endpoint returns businessId as an integer.
+        respx.get(f"{BASE_URL}/v1/business/172246121535419").respond(
+            200, json={"businessId": 172246121535419, "name": "BlueSprig Kingwood"}
+        )
+        resource = BusinessResource(_sync_transport())
+        result = resource.get(business_id="172246121535419")
+        assert result.business_id == "172246121535419"
 
     @respx.mock
     def test_create(self):

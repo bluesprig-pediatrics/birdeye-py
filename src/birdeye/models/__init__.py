@@ -3,6 +3,7 @@
 from birdeye.models._base import BirdEyeModel
 from birdeye.models.aggregation import AggregationSource, AddAggregationLinkRequest
 from birdeye.models.business import (
+    Address,
     Business,
     BusinessSearchResult,
     CreateBusinessRequest,
@@ -60,6 +61,7 @@ __all__ = [
     "AggregationSource",
     "AddAggregationLinkRequest",
     # business
+    "Address",
     "Business",
     "BusinessSearchResult",
     "CreateBusinessRequest",

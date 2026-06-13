@@ -2,16 +2,46 @@
 
 from __future__ import annotations
 
+from pydantic import AliasChoices, Field, field_validator
+
 from birdeye.models._base import BirdEyeModel
 
 
-class Business(BirdEyeModel):
-    """A BirdEye business entity."""
+class Address(BirdEyeModel):
+    """A structured business address.
 
-    business_id: str | None = None
+    Returned as a nested object by the child-business list endpoint
+    (``/v1/business/child/all``).
+    """
+
+    address1: str | None = None
+    address2: str | None = None
+    city: str | None = None
+    state: str | None = None
+    zip: str | None = None
+    country_code: str | None = None
+    country_name: str | None = None
+    latitude: float | None = None
+    longitude: float | None = None
+
+
+class Business(BirdEyeModel):
+    """A BirdEye business entity.
+
+    The identifier arrives as ``businessId`` from the single-business
+    endpoint and as ``id`` from the child-business list; both are integers
+    in the live API and are normalized to ``str`` here. ``address`` is a
+    plain string on some payloads and a nested object on others.
+    """
+
+    business_id: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("businessId", "id", "business_id"),
+    )
     name: str | None = None
+    alias: str | None = None
     phone: str | None = None
-    address: str | None = None
+    address: str | Address | None = None
     address2: str | None = None
     city: str | None = None
     state: str | None = None
@@ -21,6 +51,12 @@ class Business(BirdEyeModel):
     email_id: str | None = None
     type: str | None = None
     status: str | None = None
+
+    @field_validator("business_id", mode="before")
+    @classmethod
+    def _stringify_business_id(cls, value: object) -> str | None:
+        """Coerce integer identifiers from the API to strings."""
+        return None if value is None else str(value)
 
 
 class CreateBusinessRequest(BirdEyeModel):
