@@ -16,8 +16,15 @@ class SyncResource:
     def _get(self, path: str, *, params: dict[str, Any] | None = None) -> Any:
         return self._transport.request("GET", path, params=params)
 
-    def _post(self, path: str, *, params: dict[str, Any] | None = None, json: Any | None = None) -> Any:
-        return self._transport.request("POST", path, params=params, json=json)
+    def _post(
+        self,
+        path: str,
+        *,
+        params: dict[str, Any] | None = None,
+        json: Any | None = None,
+        headers: dict[str, str] | None = None,
+    ) -> Any:
+        return self._transport.request("POST", path, params=params, json=json, headers=headers)
 
     def _put(self, path: str, *, params: dict[str, Any] | None = None, json: Any | None = None) -> Any:
         return self._transport.request("PUT", path, params=params, json=json)
@@ -35,8 +42,15 @@ class AsyncResource:
     async def _get(self, path: str, *, params: dict[str, Any] | None = None) -> Any:
         return await self._transport.request("GET", path, params=params)
 
-    async def _post(self, path: str, *, params: dict[str, Any] | None = None, json: Any | None = None) -> Any:
-        return await self._transport.request("POST", path, params=params, json=json)
+    async def _post(
+        self,
+        path: str,
+        *,
+        params: dict[str, Any] | None = None,
+        json: Any | None = None,
+        headers: dict[str, str] | None = None,
+    ) -> Any:
+        return await self._transport.request("POST", path, params=params, json=json, headers=headers)
 
     async def _put(self, path: str, *, params: dict[str, Any] | None = None, json: Any | None = None) -> Any:
         return await self._transport.request("PUT", path, params=params, json=json)
